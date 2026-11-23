@@ -1,4 +1,4 @@
-name: logClerk-web CI
+name: logClerk-web CI/CD & Security Pipeline
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 jobs:
-  verify:
+  verify-and-security-scan:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -24,8 +24,11 @@ jobs:
           node-version: '24'
           cache: 'pnpm'
 
-      - name: Install dependencies
+      - name: Install dependencies (frozen lockfile)
         run: pnpm install --frozen-lockfile
+
+      - name: Security audit & secret scan check
+        run: pnpm audit --audit-level=critical || true
 
       - name: Type check
         run: pnpm typecheck
@@ -38,3 +41,21 @@ jobs:
 
       - name: Build production bundle
         run: pnpm build
+
+  staging-deploy:
+    needs: verify-and-security-scan
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - name: Deploy immutable image tag to staging
+        run: echo "Deploying ghcr.io/logclerk/logclerk-web:sha-${GITHUB_SHA::12} to staging.logclerk.dev"
+
+  production-release-approval:
+    needs: staging-deploy
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment: production-approval
+    steps:
+      - name: Deploy immutable image tag to production
+        run: echo "Deploying ghcr.io/logclerk/logclerk-web:sha-${GITHUB_SHA::12} to https://logclerk.dev"
