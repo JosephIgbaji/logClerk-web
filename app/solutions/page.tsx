@@ -1,0 +1,196 @@
+import type { Metadata } from 'next';
+import * as React from 'react';
+import Link from 'next/link';
+import {
+  Building2,
+  CheckCircle2,
+  Cpu,
+  GraduationCap,
+  Landmark,
+  Layers,
+} from 'lucide-react';
+import {
+  Container,
+  StatusBadge,
+  SurfaceCard,
+} from '@/components/ui/primitives';
+import { getWebEnv } from '@/lib/env';
+
+export const metadata: Metadata = {
+  title: 'Solutions by Industry & Organization Size',
+  description:
+    'Cybersecurity monitoring and automated incident response solutions for small businesses, technology companies, financial services, educational institutions, and enterprises.',
+  alternates: {
+    canonical: '/solutions',
+  },
+};
+
+const SOLUTIONS_LIST = [
+  {
+    id: 'small-businesses',
+    title: 'Small & Medium Businesses',
+    badge: 'Shared Managed Infrastructure',
+    icon: Building2,
+    challenge:
+      'SMEs face the same automated ransomware, phishing, and credential brute-force attacks as large corporations, but lack the budget to hire internal SIEM engineers.',
+    solution:
+      'logClerk provides an instant, multi-tenant managed Wazuh and Shuffle environment. Enroll Windows and Linux endpoints in minutes using short-lived tokens and receive clear email notifications and monthly executive summaries.',
+    capabilities: [
+      'Guided Windows & Linux agent enrollment without manual SIEM server setup',
+      'Automated brute-force and unauthorized file change detection',
+      'Predictable NGN subscription billing via Paystack',
+      'Clear monthly PDF security posture summaries',
+    ],
+  },
+  {
+    id: 'technology-companies',
+    title: 'Technology & SaaS Companies',
+    badge: 'Shared or Dedicated Infrastructure',
+    icon: Cpu,
+    challenge:
+      'Engineering organizations manage dynamic Linux servers, cloud VMs, and developer endpoints where unpatched packages or unauthorized SSH/file changes can expose customer data.',
+    solution:
+      'logClerk monitors SSH authentication logs, sudo escalations, critical file integrity (FIM), and installed package CVEs across Linux and Windows fleets, correlating related alerts into actionable incidents.',
+    capabilities: [
+      'Linux & Windows file integrity monitoring (FIM) on critical configuration paths',
+      'Package vulnerability (CVE) inventory per endpoint',
+      'Role-based access for Security Managers, IT Administrators, and Auditors',
+      '3-tier Shuffle SOAR automation with human approval gates for production servers',
+    ],
+  },
+  {
+    id: 'financial-services',
+    title: 'Financial & Professional Services',
+    badge: 'High-Isolation & Audit Governance',
+    icon: Landmark,
+    challenge:
+      'Fintechs, microfinance institutions, law firms, and accounting practices require strict access governance, separation of duties, and verifiable audit trails for internal and external reviews.',
+    solution:
+      'logClerk enforces TOTP Multi-Factor Authentication, granular permission checks, and an append-only audit trail recording every login, role change, policy update, and incident containment action.',
+    capabilities: [
+      'Immutable AuditLog for all administrative and SOAR response actions',
+      'Dedicated Auditor role with read-only access to reports and audit logs',
+      'Mandatory human approval workflow before high-impact endpoint isolation',
+      'Downloadable PDF & CSV incident and vulnerability reports',
+    ],
+  },
+  {
+    id: 'education',
+    title: 'Educational Institutions',
+    badge: 'Endpoint Group Segmentation',
+    icon: GraduationCap,
+    challenge:
+      'Universities and schools operate diverse networks spanning administrative registries, finance workstations, and campus servers with limited central security staffing.',
+    solution:
+      'Organize endpoints into logical groups (e.g., Registry, Finance, Campus Servers), track online/offline agent health, and isolate brute-force or malware alerts before they spread across campus networks.',
+    capabilities: [
+      'Logical Endpoint Group segmentation by department or campus role',
+      'Centralized alert filtering by severity, hostname, and rule category',
+      'Automated email alerts when critical servers disconnect',
+      'Structured incident notes and timeline tracking for IT administrators',
+    ],
+  },
+  {
+    id: 'enterprise',
+    title: 'Enterprise Organizations',
+    badge: 'Dedicated Single-Tenant Security Pod',
+    icon: Layers,
+    challenge:
+      'Large enterprises and regulated institutions require dedicated SIEM/SOAR compute, isolated data indexes, and custom retention policies without losing the usability of a modern SaaS control plane.',
+    solution:
+      'logClerk provisions dedicated Wazuh Manager, Wazuh Indexer, and Shuffle SOAR environments mapped exclusively to your organization, managed seamlessly through the centralized logClerk control plane.',
+    capabilities: [
+      'Dedicated Wazuh Manager, Wazuh Indexer & Shuffle SOAR instances',
+      'Customer-specific Vault secret paths and snapshot backup policies',
+      'Managed SOC Analyst workspace support with fully audited support access',
+      'Custom endpoint allowances, log retention windows, and private network connectivity',
+    ],
+  },
+] as const;
+
+export default function SolutionsPage(): React.JSX.Element {
+  const env = getWebEnv();
+  const baseSoc = env.NEXT_PUBLIC_SOC_CONSOLE_URL.replace(/\/$/, '');
+
+  return (
+    <div className="divide-y divide-[var(--border)]">
+      <section className="py-14 sm:py-20">
+        <Container className="space-y-4">
+          <StatusBadge variant="info">Industry Solutions</StatusBadge>
+          <h1 className="max-w-3xl text-3xl font-semibold tracking-tight sm:text-4xl">
+            Security monitoring and automated response adapted to your operational model
+          </h1>
+          <p className="max-w-2xl text-base text-[var(--muted-foreground)]">
+            Whether you manage 10 workstations in a growing business or 500
+            servers across a regulated enterprise, logClerk delivers the right
+            isolation and automation tier.
+          </p>
+        </Container>
+      </section>
+
+      <section className="py-14 sm:py-20">
+        <Container className="space-y-8">
+          {SOLUTIONS_LIST.map((item) => {
+            const Icon = item.icon;
+            return (
+              <SurfaceCard
+                key={item.id}
+                id={item.id}
+                className="grid gap-8 p-6 sm:p-8 lg:grid-cols-12"
+              >
+                <div className="space-y-3 lg:col-span-5">
+                  <div className="flex items-center gap-2.5">
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-md bg-[var(--surface-muted)] text-[var(--accent)]">
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <StatusBadge variant="neutral">{item.badge}</StatusBadge>
+                  </div>
+                  <h2 className="text-xl font-semibold text-[var(--foreground)]">
+                    {item.title}
+                  </h2>
+                  <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
+                    <strong className="text-[var(--foreground)]">
+                      The Challenge:{' '}
+                    </strong>
+                    {item.challenge}
+                  </p>
+                </div>
+
+                <div className="space-y-4 lg:col-span-7">
+                  <p className="text-sm leading-relaxed text-[var(--foreground)]">
+                    {item.solution}
+                  </p>
+                  <ul className="grid gap-2.5 sm:grid-cols-2 text-xs">
+                    {item.capabilities.map((cap) => (
+                      <li key={cap} className="flex items-start gap-2">
+                        <CheckCircle2
+                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--success)]"
+                          aria-hidden="true"
+                        />
+                        <span>{cap}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="flex flex-wrap gap-3 pt-2">
+                    <a
+                      href={`${baseSoc}/register`}
+                      className="inline-flex h-9 items-center justify-center rounded-md bg-[var(--primary)] px-4 text-xs font-semibold text-[var(--primary-foreground)]"
+                    >
+                      Deploy for {item.title}
+                    </a>
+                    <Link
+                      href="/contact"
+                      className="inline-flex h-9 items-center justify-center rounded-md border border-[var(--border)] px-4 text-xs font-semibold text-[var(--foreground)] hover:bg-[var(--surface-muted)]"
+                    >
+                      Speak with Architecture Team
+                    </Link>
+                  </div>
+                </div>
+              </SurfaceCard>
+            );
+          })}
+        </Container>
+      </section>
+    </div>
+  );
+}

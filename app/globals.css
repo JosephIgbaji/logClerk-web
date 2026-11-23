@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f6f6f5;
+  --foreground: #14171a;
+  --surface: #ffffff;
+  --surface-muted: #ebebea;
+  --muted-foreground: #5c646d;
+  --primary: #1c2024;
+  --primary-foreground: #ffffff;
+  --secondary: #e6e7e8;
+  --secondary-foreground: #14171a;
+  --accent: #0284c7;
+  --accent-foreground: #ffffff;
+  --border: #e4e5e7;
+  --input: #d1d5db;
+  --ring: #1c2024;
+  --destructive: #b91c1c;
+  --destructive-surface: #fef2f2;
+  --destructive-border: #fecaca;
+  --success: #15803d;
+  --success-surface: #ecfdf3;
+  --success-border: #bbf7d0;
+  --warning: #a16207;
+  --warning-surface: #fefce8;
+  --warning-border: #fef08a;
+  --info: #0369a1;
+  --info-surface: #f0f9ff;
+  --info-border: #bae6fd;
+  --dot-grid-color: rgba(20, 23, 26, 0.07);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+}
+
+.dark {
+  --background: #090d16;
+  --foreground: #f1f5f9;
+  --surface: #111827;
+  --surface-muted: #1e293b;
+  --muted-foreground: #94a3b8;
+  --primary: #38bdf8;
+  --primary-foreground: #090d16;
+  --secondary: #1e293b;
+  --secondary-foreground: #f1f5f9;
+  --accent: #38bdf8;
+  --accent-foreground: #090d16;
+  --border: #1e293b;
+  --input: #334155;
+  --ring: #38bdf8;
+  --destructive: #f87171;
+  --destructive-surface: #450a0a;
+  --destructive-border: #7f1d1d;
+  --success: #4ade80;
+  --success-surface: #052e16;
+  --success-border: #14532d;
+  --warning: #facc15;
+  --warning-surface: #422006;
+  --warning-border: #713f12;
+  --info: #38bdf8;
+  --info-surface: #082f49;
+  --info-border: #0369a1;
+  --dot-grid-color: rgba(255, 255, 255, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+  border-color: var(--border);
+}
+
+html,
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.bg-dot-grid {
+  background-image: radial-gradient(var(--dot-grid-color) 1.25px, transparent 1.25px);
+  background-size: 18px 18px;
+}
+
+code,
+pre,
+.font-mono {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}

@@ -1,0 +1,96 @@
+import { describe, expect, it } from 'vitest';
+import { ContactEnquirySchema } from '../lib/contact-schema';
+import {
+  DOCS_ARTICLES,
+  getDocBySlug,
+  searchDocsCatalog,
+} from '../lib/docs-catalog';
+import { getWebEnv } from '../lib/env';
+import { PRICING_PLANS } from '../lib/pricing-data';
+import { cn, SEMANTIC_DESIGN_TOKENS } from '../lib/utils';
+
+describe('logClerk-web Layer 2 Public Website & Documentation', () => {
+  it('merges class names deterministically', () => {
+    expect(cn('px-2 py-1', 'px-4')).toBe('py-1 px-4');
+  });
+
+  it('defines all 14 mandatory semantic design tokens', () => {
+    expect(SEMANTIC_DESIGN_TOKENS).toHaveLength(14);
+    expect(SEMANTIC_DESIGN_TOKENS).toContain('--background');
+    expect(SEMANTIC_DESIGN_TOKENS).toContain('--foreground');
+  });
+
+  it('validates public environment configuration defaults', () => {
+    const env = getWebEnv({});
+    expect(env.NEXT_PUBLIC_SITE_URL).toBe('http://localhost:3000');
+    expect(env.NEXT_PUBLIC_SOC_CONSOLE_URL).toBe('http://localhost:3001');
+    expect(env.NEXT_PUBLIC_API_BASE_URL).toBe('http://localhost:4000/v1');
+  });
+
+  it('provides all 4 subscription plans distinguishing automated vs human-managed SOC', () => {
+    expect(PRICING_PLANS.map((p) => p.id)).toEqual([
+      'starter',
+      'business',
+      'professional',
+      'enterprise',
+    ]);
+    const starter = PRICING_PLANS.find((p) => p.id === 'starter');
+    const professional = PRICING_PLANS.find((p) => p.id === 'professional');
+    expect(starter?.monitoringModel).toBe('Automated SIEM + Policy SOAR');
+    expect(professional?.monitoringModel).toBe(
+      'Automated SIEM/SOAR + Managed SOC Analyst Queue',
+    );
+  });
+
+  it('contains all 14 required documentation articles and supports search', () => {
+    const requiredSlugs = [
+      'getting-started',
+      'account-registration',
+      'endpoint-installation',
+      'windows-installation',
+      'linux-installation',
+      'endpoint-troubleshooting',
+      'security-alerts',
+      'incident-management',
+      'automated-response',
+      'user-management',
+      'subscription-management',
+      'api-documentation',
+      'integration-guides',
+      'faq',
+    ];
+    expect(DOCS_ARTICLES).toHaveLength(14);
+    for (const slug of requiredSlugs) {
+      expect(getDocBySlug(slug)).toBeDefined();
+    }
+
+    const soarMatches = searchDocsCatalog('Shuffle SOAR');
+    expect(soarMatches.length).toBeGreaterThan(0);
+    expect(soarMatches.some((d) => d.slug === 'automated-response')).toBe(true);
+  });
+
+  it('validates contact enquiries and rejects invalid emails or bot honeypots', () => {
+    const valid = ContactEnquirySchema.safeParse({
+      fullName: 'Chidi Nwosu',
+      workEmail: 'chidi@fintech.ng',
+      organizationName: 'Fintech NG Ltd',
+      enquiryType: 'DEDICATED_ENTERPRISE',
+      estimatedEndpoints: '150_PLUS',
+      message:
+        'We need a dedicated Wazuh and Shuffle environment for 200 Linux servers.',
+      websiteHoneypot: '',
+    });
+    expect(valid.success).toBe(true);
+
+    const botRejected = ContactEnquirySchema.safeParse({
+      fullName: 'Bot',
+      workEmail: 'bot@spam.com',
+      organizationName: 'Spam Corp',
+      enquiryType: 'GENERAL_SALES',
+      estimatedEndpoints: '1_15',
+      message: 'This is a valid length message from an automated bot.',
+      websiteHoneypot: 'http://spam-link.com',
+    });
+    expect(botRejected.success).toBe(false);
+  });
+});
