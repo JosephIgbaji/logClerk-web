@@ -15,15 +15,23 @@ import {
   StatusBadge,
   SurfaceCard,
 } from '@/components/ui/primitives';
+import { buildPageMetadata } from '@/lib/seo-config';
 
-export const metadata: Metadata = {
-  title: 'Integrations Directory & Telemetry Sources',
+export const metadata: Metadata = buildPageMetadata({
+  title:
+    'SIEM & SOAR Integrations: Windows, Linux, Active Directory, FortiGate & Microsoft 365',
   description:
-    'Explore what logClerk monitors across Windows and Linux endpoints, network firewalls, identity platforms, virtualization hypervisors, and cloud infrastructure—with honest availability labels.',
-  alternates: {
-    canonical: '/integrations',
-  },
-};
+    'Explore what logClerk monitors across Windows and Linux servers, Active Directory Domain Controllers, Proxmox VE, Syslog, Fortinet FortiGate, Cisco ASA, Microsoft 365 / Entra ID, and AWS/Azure/GCP cloud logs.',
+  canonicalPath: '/integrations',
+  keywords: [
+    'FortiGate SIEM integration Nigeria',
+    'Active Directory security monitoring Africa',
+    'Microsoft 365 Entra ID SIEM monitoring',
+    'Proxmox VE security log monitoring',
+    'Windows Server and Ubuntu Wazuh agent monitoring',
+    'Cisco ASA syslog threat detection',
+  ],
+});
 
 export type IntegrationAvailability =
   | 'AVAILABLE_NOW'

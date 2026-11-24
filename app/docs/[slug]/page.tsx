@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { StatusBadge, SurfaceCard } from '@/components/ui/primitives';
 import { DOCS_ARTICLES, getDocBySlug } from '@/lib/docs-catalog';
+import { buildPageMetadata } from '@/lib/seo-config';
 
 export function generateStaticParams(): { slug: string }[] {
   return DOCS_ARTICLES.map((doc) => ({ slug: doc.slug }));
@@ -20,13 +21,13 @@ export async function generateMetadata({
   if (!doc) {
     return { title: 'Documentation Not Found' };
   }
-  return {
-    title: `${doc.title} — Documentation`,
-    description: doc.summary,
-    alternates: {
-      canonical: `/docs/${doc.slug}`,
-    },
-  };
+  return buildPageMetadata({
+    title: `${doc.title} — ${doc.category} Guide`,
+    description: `${doc.summary} Step-by-step operator guide for logClerk Managed Security Operations (Wazuh SIEM & Shuffle SOAR).`,
+    canonicalPath: `/docs/${doc.slug}`,
+    ogType: 'article',
+    keywords: [doc.title, doc.category, `logClerk ${doc.slug.replace(/-/g, ' ')}`],
+  });
 }
 
 export default async function DocArticlePage({

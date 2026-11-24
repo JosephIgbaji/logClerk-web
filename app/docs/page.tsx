@@ -4,15 +4,21 @@ import Link from 'next/link';
 import { ArrowRight, BookOpen } from 'lucide-react';
 import { StatusBadge, SurfaceCard } from '@/components/ui/primitives';
 import { DOCS_ARTICLES } from '@/lib/docs-catalog';
+import { buildPageMetadata } from '@/lib/seo-config';
 
-export const metadata: Metadata = {
-  title: 'Documentation & Knowledge Base',
+export const metadata: Metadata = buildPageMetadata({
+  title:
+    'Documentation & Operator Knowledge Base (Wazuh SIEM, Shuffle SOAR & API)',
   description:
-    'Complete technical documentation for logClerk: account registration, Windows & Linux endpoint installation, security alerts, incident management, Shuffle SOAR policies, and REST API v1.',
-  alternates: {
-    canonical: '/docs',
-  },
-};
+    'Complete 14-guide technical documentation for logClerk: account registration, TOTP MFA, Windows & Linux endpoint installation, alert triage, incident correlation, Shuffle SOAR approval policies, and REST API v1.',
+  canonicalPath: '/docs',
+  keywords: [
+    'logClerk documentation',
+    'how to install Wazuh agent on Ubuntu and Windows Server',
+    'how to configure Shuffle SOAR automated response',
+    'incident correlation and triage guide',
+  ],
+});
 
 export default function DocsIndexPage(): React.JSX.Element {
   return (

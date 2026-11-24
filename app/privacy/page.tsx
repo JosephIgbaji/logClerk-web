@@ -5,15 +5,20 @@ import {
   StatusBadge,
   SurfaceCard,
 } from '@/components/ui/primitives';
+import { buildPageMetadata } from '@/lib/seo-config';
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy & Data Protection',
+export const metadata: Metadata = buildPageMetadata({
+  title:
+    'Privacy Policy & Nigeria Data Protection Act (NDPA 2023) Governance',
   description:
-    'How logClerk collects, processes, minimizes, and retains organizational and security telemetry data in alignment with the Nigeria Data Protection Act (NDPA).',
-  alternates: {
-    canonical: '/privacy',
-  },
-};
+    'How logClerk collects, processes, minimizes, and retains organizational and security telemetry data in alignment with the Nigeria Data Protection Act (NDPA 2023).',
+  canonicalPath: '/privacy',
+  keywords: [
+    'NDPA 2023 privacy policy Nigeria',
+    'cybersecurity telemetry data protection',
+    'logClerk data processing agreement',
+  ],
+});
 
 export default function PrivacyPage(): React.JSX.Element {
   return (

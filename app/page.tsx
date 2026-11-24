@@ -33,6 +33,10 @@ import {
 } from '@/components/ui/primitives';
 import { getWebEnv } from '@/lib/env';
 import { PRICING_PLANS } from '@/lib/pricing-data';
+import {
+  COMPETITOR_COMPARISON_MATRIX,
+  LANDING_FAQ_ITEMS,
+} from '@/lib/seo-config';
 
 const BUSINESS_PROBLEMS = [
   {
@@ -1333,6 +1337,89 @@ export default function LandingPage(): React.JSX.Element {
                 in another customer’s environment.
               </p>
             </SurfaceCard>
+          </div>
+        </Container>
+      </section>
+
+      {/* 11.5 COMPETITOR & ALTERNATIVE COMPARISON + SEARCH FAQ SECTION */}
+      <section
+        id="compare-alternatives"
+        className="py-16 sm:py-20"
+        aria-labelledby="compare-heading"
+      >
+        <Container className="space-y-12">
+          <div className="max-w-3xl space-y-3">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+              How We Compare
+            </p>
+            <h2
+              id="compare-heading"
+              className="text-2xl font-semibold tracking-tight sm:text-3xl"
+            >
+              Comparing logClerk against Wazuh Cloud, global MDR platforms, and DIY SIEM
+            </h2>
+            <p className="text-sm text-[var(--muted-foreground)] sm:text-base">
+              Evaluating Wazuh Cloud, Huntress, Blumira, Arctic Wolf, or local
+              managed SOC providers? Here is how logClerk fits organizations
+              that need actionable incident response and predictable Naira
+              pricing.
+            </p>
+          </div>
+
+          <div className="overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--surface)]">
+            <table className="w-full border-collapse text-left text-xs">
+              <thead>
+                <tr className="border-b border-[var(--border)] bg-[var(--surface-muted)]">
+                  <th className="p-3.5 font-semibold">Option / Provider</th>
+                  <th className="p-3.5 font-semibold">Primary Focus</th>
+                  <th className="p-3.5 font-semibold">Commercial Model</th>
+                  <th className="p-3.5 font-semibold">
+                    Who Monitors &amp; Responds?
+                  </th>
+                  <th className="p-3.5 font-semibold">Why Choose logClerk</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--border)]">
+                {COMPETITOR_COMPARISON_MATRIX.map((row) => (
+                  <tr key={row.provider}>
+                    <td className="p-3.5 font-semibold text-[var(--foreground)]">
+                      {row.provider}
+                    </td>
+                    <td className="p-3.5 text-[var(--muted-foreground)]">
+                      {row.category}
+                    </td>
+                    <td className="p-3.5 text-[var(--muted-foreground)]">
+                      {row.pricingModel}
+                    </td>
+                    <td className="p-3.5 text-[var(--muted-foreground)]">
+                      {row.whoMonitorsAndResponds}
+                    </td>
+                    <td className="p-3.5 text-[var(--foreground)]">
+                      {row.logClerkAdvantage}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Search-Optimized FAQ Block (Matches JSON-LD FAQPage Schema) */}
+          <div className="space-y-6 pt-4">
+            <h3 className="text-xl font-semibold tracking-tight">
+              Frequently Asked Questions: Managed SIEM, SOAR &amp; SOC Alternatives
+            </h3>
+            <div className="grid gap-4 md:grid-cols-2">
+              {LANDING_FAQ_ITEMS.map((faq) => (
+                <SurfaceCard key={faq.question} className="space-y-2">
+                  <h4 className="text-sm font-semibold text-[var(--foreground)]">
+                    {faq.question}
+                  </h4>
+                  <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
+                    {faq.answer}
+                  </p>
+                </SurfaceCard>
+              ))}
+            </div>
           </div>
         </Container>
       </section>

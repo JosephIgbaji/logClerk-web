@@ -7,15 +7,21 @@ import {
   StatusBadge,
   SurfaceCard,
 } from '@/components/ui/primitives';
+import { buildPageMetadata } from '@/lib/seo-config';
 
-export const metadata: Metadata = {
-  title: 'Contact & Enterprise Sales Enquiry',
+export const metadata: Metadata = buildPageMetadata({
+  title:
+    'Book a Free Business Security Assessment & Managed SOC Consultation',
   description:
-    'Contact the logClerk security engineering and sales team for shared managed plans, dedicated single-tenant Wazuh/Shuffle deployments, or technical onboarding.',
-  alternates: {
-    canonical: '/contact',
-  },
-};
+    'Schedule a 30-minute security assessment with logClerk engineers to evaluate your Windows/Linux servers, Active Directory, firewalls, and incident response readiness—or enquire about MSP and Enterprise deployments.',
+  canonicalPath: '/contact',
+  keywords: [
+    'free cybersecurity assessment Nigeria',
+    'book SOC consultation Lagos',
+    'enterprise SIEM quotation Nigeria',
+    'MSP security partnership enquiry',
+  ],
+});
 
 export default function ContactPage(): React.JSX.Element {
   return (

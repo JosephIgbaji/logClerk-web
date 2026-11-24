@@ -15,15 +15,22 @@ import {
   StatusBadge,
   SurfaceCard,
 } from '@/components/ui/primitives';
+import { buildPageMetadata } from '@/lib/seo-config';
 
-export const metadata: Metadata = {
-  title: 'MSP & IT Service Provider Partner Programme',
+export const metadata: Metadata = buildPageMetadata({
+  title:
+    'MSP & IT Service Provider Cybersecurity Partner Programme (Multi-Tenant SOC)',
   description:
-    'Security operations for the IT providers who protect Nigerian and African businesses. Deliver multi-tenant security monitoring, isolated customer workspaces, and monthly security reports.',
-  alternates: {
-    canonical: '/partners',
-  },
-};
+    'Security operations for Nigerian and African MSPs and IT consultants. Deliver multi-tenant SIEM & SOAR monitoring, isolated client dashboards, and co-branded monthly executive PDF security reports—an African Naira alternative to Huntress for MSPs.',
+  canonicalPath: '/partners',
+  keywords: [
+    'MSP cybersecurity partner program Nigeria',
+    'multi-tenant SIEM for IT service providers Africa',
+    'Huntress MSP alternative Nigeria',
+    'white label SOC reports for IT consultants',
+    'managed security services provider MSSP platform Africa',
+  ],
+});
 
 const PARTNER_CAPABILITIES = [
   {

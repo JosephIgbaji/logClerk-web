@@ -15,15 +15,22 @@ import {
   SurfaceCard,
 } from '@/components/ui/primitives';
 import { getWebEnv } from '@/lib/env';
+import { buildPageMetadata } from '@/lib/seo-config';
 
-export const metadata: Metadata = {
-  title: 'Solutions by Industry & Organization Size',
+export const metadata: Metadata = buildPageMetadata({
+  title:
+    'Cybersecurity & Managed SOC Solutions for SMEs, FinTechs, Schools & Enterprises',
   description:
-    'Cybersecurity monitoring and automated incident response solutions for small businesses, technology companies, financial services, educational institutions, and enterprises.',
-  alternates: {
-    canonical: '/solutions',
-  },
-};
+    'Managed SIEM threat detection and Shuffle SOAR incident response tailored for Nigerian and African SMEs, SaaS & FinTech engineering teams, microfinance banks, universities, and regulated enterprises.',
+  canonicalPath: '/solutions',
+  keywords: [
+    'fintech cybersecurity compliance Nigeria',
+    'microfinance bank SOC monitoring Nigeria',
+    'SME ransomware and brute force protection Africa',
+    'university and school network security monitoring',
+    'dedicated single-tenant Wazuh SIEM enterprise deployment',
+  ],
+});
 
 const SOLUTIONS_LIST = [
   {

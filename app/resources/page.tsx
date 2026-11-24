@@ -7,15 +7,21 @@ import {
   StatusBadge,
   SurfaceCard,
 } from '@/components/ui/primitives';
+import { buildPageMetadata } from '@/lib/seo-config';
 
-export const metadata: Metadata = {
-  title: 'Developer & Security Resources',
+export const metadata: Metadata = buildPageMetadata({
+  title:
+    'Cybersecurity Guides, SIEM/SOAR Playbooks & OpenAPI v1 Developer Resources',
   description:
-    'Technical guides, OpenAPI 3.1 contract specifications, endpoint onboarding playbooks, and security architecture references for logClerk.',
-  alternates: {
-    canonical: '/resources',
-  },
-};
+    'Technical guides, Windows & Linux Wazuh agent onboarding playbooks, Shuffle SOAR 3-tier response policy blueprints, and OpenAPI 3.1 REST API references for logClerk.',
+  canonicalPath: '/resources',
+  keywords: [
+    'Wazuh agent installation guide Windows Linux',
+    'Shuffle SOAR incident response playbooks',
+    'cybersecurity posture report template',
+    'SIEM REST API documentation',
+  ],
+});
 
 const RESOURCE_CARDS = [
   {

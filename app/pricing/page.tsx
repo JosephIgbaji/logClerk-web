@@ -16,15 +16,24 @@ import {
 } from '@/components/ui/primitives';
 import { getWebEnv } from '@/lib/env';
 import { PRICING_PLANS } from '@/lib/pricing-data';
+import { buildPageMetadata } from '@/lib/seo-config';
 
-export const metadata: Metadata = {
-  title: 'Pricing, Endpoint Definitions & Retention Tiers',
+export const metadata: Metadata = buildPageMetadata({
+  title:
+    'Managed SOC, SIEM & SOAR Pricing in Naira (₦85,000 – ₦580,000/mo)',
   description:
-    'Transparent Naira subscription plans for logClerk Managed Security Operations. Compare Essential, Growth, Managed, and Enterprise tiers with explicit endpoint definitions, fair-use ingestion, and analyst coverage hours.',
-  alternates: {
-    canonical: '/pricing',
-  },
-};
+    'Transparent Naira subscription plans for logClerk Managed Security Operations. Compare Essential (₦85k), Growth (₦240k), Managed (₦580k), and Enterprise tiers against Wazuh Cloud, Blumira, Huntress, and Troan Digital.',
+  canonicalPath: '/pricing',
+  keywords: [
+    'managed SOC pricing Nigeria',
+    'SIEM pricing in Naira',
+    'Wazuh Cloud pricing vs logClerk',
+    'Blumira pricing alternative Africa',
+    'Huntress MDR pricing alternative Nigeria',
+    'Troan Digital SOC pricing comparison',
+    'affordable cybersecurity subscription SME Nigeria',
+  ],
+});
 
 const COMPARISON_ROWS = [
   {

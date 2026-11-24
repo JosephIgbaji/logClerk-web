@@ -5,6 +5,12 @@ import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
 import { ThemeProvider } from '@/components/theme-provider';
 import { getWebEnv } from '@/lib/env';
+import {
+  ALL_GLOBAL_SEO_KEYWORDS,
+  buildGlobalJsonLdGraph,
+  SITE_NAME,
+  SITE_URL,
+} from '@/lib/seo-config';
 import './globals.css';
 
 const fontSans = Inter({
@@ -20,34 +26,54 @@ const fontMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://logclerk.dev'),
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
   title: {
-    default: 'logClerk — Cybersecurity Without the Complexity',
-    template: '%s | logClerk',
+    default:
+      'logClerk — Managed Security Operations, SIEM & SOAR for Growing Businesses in Nigeria & Africa',
+    template: '%s | logClerk Managed SOC, SIEM & SOAR',
   },
   description:
-    'Monitor, detect and respond to cyber threats with intelligent security monitoring and automated incident response. Protect your business without building your own Security Operations Centre.',
+    'Know when your business is under attack and what to do next. Continuous Windows & Linux security monitoring, plain-English incident correlation, and approval-gated Shuffle SOAR response—an affordable Naira alternative to Wazuh Cloud, Huntress, Blumira, and Arctic Wolf.',
+  keywords: ALL_GLOBAL_SEO_KEYWORDS,
+  authors: [{ name: 'logClerk Security Engineering', url: SITE_URL }],
+  creator: 'logClerk Technologies',
+  publisher: 'logClerk Technologies',
+  category: 'Cybersecurity, Managed SOC, SIEM, SOAR',
   alternates: {
     canonical: '/',
+    languages: {
+      'en-NG': '/',
+      en: '/',
+    },
   },
   openGraph: {
     type: 'website',
     locale: 'en_NG',
-    url: 'https://logclerk.dev',
-    siteName: 'logClerk',
-    title: 'logClerk — Cybersecurity Without the Complexity',
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title:
+      'logClerk — Managed Security Operations (SIEM + SOAR) for Growing Businesses',
     description:
-      'Multi-tenant Cybersecurity-as-a-Service platform powered by Wazuh SIEM and Shuffle SOAR.',
+      'Continuous threat detection, 48-to-1 alert noise reduction, plain-English incident reports, and policy-controlled response for Nigerian & African SMEs and MSPs.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'logClerk — Cybersecurity Without the Complexity',
+    title:
+      'logClerk — Managed Security Operations, SIEM & SOAR for Growing Businesses',
     description:
-      'Managed security monitoring, threat detection, and policy-controlled automated incident response.',
+      'Continuous security monitoring, clear incident reports, and guided threat response in Naira — without the cost of building an in-house SOC.',
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
   },
 };
 
@@ -57,23 +83,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }): React.JSX.Element {
   const env = getWebEnv();
-
-  const structuredData = {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: 'logClerk',
-    applicationCategory: 'SecurityApplication',
-    operatingSystem: 'Windows, Linux, Cloud Web',
-    url: 'https://logclerk.dev',
-    description:
-      'Cybersecurity-as-a-Service (CaaS) and Managed SIEM/SOAR platform powered by Wazuh and Shuffle.',
-    offers: {
-      '@type': 'AggregateOffer',
-      priceCurrency: 'NGN',
-      lowPrice: '85000',
-      offerCount: '4',
-    },
-  };
+  const structuredDataGraph = buildGlobalJsonLdGraph();
 
   return (
     <html
@@ -90,7 +100,9 @@ export default function RootLayout({
         </a>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredDataGraph),
+          }}
         />
         <ThemeProvider>
           <SiteHeader socConsoleUrl={env.NEXT_PUBLIC_SOC_CONSOLE_URL} />

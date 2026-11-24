@@ -7,6 +7,13 @@ import {
 } from '../lib/docs-catalog';
 import { getWebEnv } from '../lib/env';
 import { PRICING_PLANS } from '../lib/pricing-data';
+import {
+  ALL_GLOBAL_SEO_KEYWORDS,
+  buildGlobalJsonLdGraph,
+  buildPageMetadata,
+  COMPETITOR_COMPARISON_MATRIX,
+  LANDING_FAQ_ITEMS,
+} from '../lib/seo-config';
 import { cn, SEMANTIC_DESIGN_TOKENS } from '../lib/utils';
 
 describe('logClerk-web Layer 2 Public Website & Documentation', () => {
@@ -100,5 +107,35 @@ describe('logClerk-web Layer 2 Public Website & Documentation', () => {
       websiteHoneypot: 'http://spam-link.com',
     });
     expect(botRejected.success).toBe(false);
+  });
+
+  it('configures competitive SEO metadata, service & competitor keywords, and JSON-LD structured data graph', () => {
+    expect(ALL_GLOBAL_SEO_KEYWORDS.length).toBeGreaterThanOrEqual(20);
+    expect(
+      ALL_GLOBAL_SEO_KEYWORDS.some((k) => k.toLowerCase().includes('wazuh cloud')),
+    ).toBe(true);
+    expect(
+      ALL_GLOBAL_SEO_KEYWORDS.some((k) => k.toLowerCase().includes('huntress')),
+    ).toBe(true);
+    expect(
+      ALL_GLOBAL_SEO_KEYWORDS.some((k) => k.toLowerCase().includes('blumira')),
+    ).toBe(true);
+    expect(
+      ALL_GLOBAL_SEO_KEYWORDS.some((k) => k.toLowerCase().includes('arctic wolf')),
+    ).toBe(true);
+
+    const meta = buildPageMetadata({
+      title: 'Managed SOC Pricing',
+      description: 'Predictable Naira pricing.',
+      canonicalPath: '/pricing',
+      keywords: ['custom pricing keyword'],
+    });
+    expect(meta.alternates?.canonical).toBe('/pricing');
+    expect(Array.isArray(meta.keywords)).toBe(true);
+
+    const jsonLd = buildGlobalJsonLdGraph();
+    expect(jsonLd['@graph']).toHaveLength(5);
+    expect(COMPETITOR_COMPARISON_MATRIX.length).toBeGreaterThanOrEqual(4);
+    expect(LANDING_FAQ_ITEMS.length).toBeGreaterThanOrEqual(5);
   });
 });

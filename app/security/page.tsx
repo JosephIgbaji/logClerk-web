@@ -6,15 +6,22 @@ import {
   StatusBadge,
   SurfaceCard,
 } from '@/components/ui/primitives';
+import { buildPageMetadata } from '@/lib/seo-config';
 
-export const metadata: Metadata = {
-  title: 'Security Architecture, 5-Layer Isolation & NDPA Governance',
+export const metadata: Metadata = buildPageMetadata({
+  title:
+    'Security Architecture, 5-Layer Tenant Isolation & NDPA 2023 Data Protection',
   description:
-    'Review logClerk’s simplified security architecture, 5-layer tenant isolation, tamper-evident audit logging, incident escalation process, NDPA data-handling responsibilities, and vulnerability disclosure policy.',
-  alternates: {
-    canonical: '/security',
-  },
-};
+    'Review logClerk’s end-to-end Wazuh SIEM and Shuffle SOAR architecture, 5-layer multi-tenant isolation model, tamper-evident audit logging, Nigeria Data Protection Act (NDPA 2023) technical safeguards, and vulnerability disclosure policy.',
+  canonicalPath: '/security',
+  keywords: [
+    'NDPA 2023 cybersecurity compliance Nigeria',
+    'multi-tenant SIEM security architecture',
+    'tamper-evident security audit trail',
+    'Wazuh and Shuffle SOAR security governance',
+    'Approval-gated host containment',
+  ],
+});
 
 export default function SecurityPage(): React.JSX.Element {
   return (

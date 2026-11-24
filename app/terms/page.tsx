@@ -5,15 +5,18 @@ import {
   StatusBadge,
   SurfaceCard,
 } from '@/components/ui/primitives';
+import { buildPageMetadata } from '@/lib/seo-config';
 
-export const metadata: Metadata = {
-  title: 'Terms of Service',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Terms of Service & Managed Security Operations Agreement',
   description:
-    'Terms governing the use of the logClerk Cybersecurity-as-a-Service platform, endpoint agents, SOAR automation policies, and subscription billing.',
-  alternates: {
-    canonical: '/terms',
-  },
-};
+    'Terms governing the use of the logClerk Managed Security Operations (SIEM & SOAR) platform, endpoint agents, 3-tier SOAR automation policies, and Paystack subscription billing.',
+  canonicalPath: '/terms',
+  keywords: [
+    'logClerk terms of service',
+    'managed SOC subscription agreement Nigeria',
+  ],
+});
 
 export default function TermsPage(): React.JSX.Element {
   return (
