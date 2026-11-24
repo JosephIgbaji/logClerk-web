@@ -17,7 +17,9 @@ export const ContactEnquirySchema = z.object({
     .min(2, 'Organization name must be at least 2 characters.')
     .max(120),
   enquiryType: z.enum([
+    'SECURITY_ASSESSMENT',
     'GENERAL_SALES',
+    'MSP_PARTNER',
     'DEDICATED_ENTERPRISE',
     'MANAGED_SOC',
     'TECHNICAL_SUPPORT',

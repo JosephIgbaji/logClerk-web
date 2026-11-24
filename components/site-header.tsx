@@ -9,18 +9,19 @@ import { Container } from '@/components/ui/primitives';
 import { cn } from '@/lib/utils';
 
 const PRIMARY_NAV_ITEMS = [
-  { href: '/', label: 'Home' },
-  { href: '/#product', label: 'Platform' },
+  { href: '/#platform', label: 'Platform' },
   { href: '/solutions', label: 'Solutions' },
-  { href: '/resources', label: 'Resources' },
+  { href: '/integrations', label: 'Integrations' },
   { href: '/pricing', label: 'Pricing' },
+  { href: '/resources', label: 'Resources' },
+  { href: '/partners', label: 'Partners' },
 ] as const;
 
 const MORE_MENU_ITEMS = [
-  { href: '/docs', label: 'Documentation & Guides' },
+  { href: '/docs', label: 'Documentation & Guides (14)' },
   { href: '/docs/api-documentation', label: 'REST API Reference (/v1)' },
-  { href: '/security', label: 'Security Architecture' },
-  { href: '/contact', label: 'Contact & Sales' },
+  { href: '/security', label: 'Security, Trust & NDPA' },
+  { href: '/contact', label: 'Book a Security Assessment' },
 ] as const;
 
 export function SiteHeader({
@@ -33,10 +34,10 @@ export function SiteHeader({
   const [moreOpen, setMoreOpen] = React.useState(false);
 
   const signInUrl = `${socConsoleUrl.replace(/\/$/, '')}/login`;
-  const getStartedUrl = `${socConsoleUrl.replace(/\/$/, '')}/register`;
+  const registerUrl = `${socConsoleUrl.replace(/\/$/, '')}/register`;
 
   return (
-    <header className="sticky top-0 z-40 bg-[var(--background)]/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[var(--border)]/60 bg-[var(--background)]/90 backdrop-blur-md">
       <Container className="flex h-20 items-center justify-between gap-4">
         {/* Left: Shield Half-Split Logo Mark + Brand Name */}
         <Link
@@ -65,24 +66,21 @@ export function SiteHeader({
         </Link>
 
         {/* Center-Right Desktop Navigation */}
-        <div className="hidden lg:flex items-center gap-2">
+        <div className="hidden lg:flex items-center gap-1.5">
           <nav
             aria-label="Main navigation"
-            className="flex items-center gap-1.5"
+            className="flex items-center gap-1"
           >
             {PRIMARY_NAV_ITEMS.map((item) => {
               const isActive =
-                item.href === '/'
-                  ? pathname === '/'
-                  : item.href !== '/#product' &&
-                    pathname.startsWith(item.href);
+                item.href !== '/#platform' && pathname.startsWith(item.href);
 
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    'rounded-xl px-4 py-2 text-sm font-medium transition-all',
+                    'rounded-xl px-3.5 py-2 text-sm font-medium transition-all',
                     isActive
                       ? 'bg-[var(--surface)] text-[var(--foreground)] shadow-xs'
                       : 'text-[var(--muted-foreground)] hover:bg-[var(--surface)]/60 hover:text-[var(--foreground)]',
@@ -93,7 +91,7 @@ export function SiteHeader({
               );
             })}
 
-            {/* More Dropdown (Docs, API, Security, Contact, Sign In) */}
+            {/* More Dropdown (Docs, API, Security, Sign In) */}
             <div
               className="relative"
               onMouseEnter={() => setMoreOpen(true)}
@@ -104,20 +102,19 @@ export function SiteHeader({
                 onClick={() => setMoreOpen((p) => !p)}
                 aria-expanded={moreOpen}
                 className={cn(
-                  'inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-medium transition-colors',
+                  'inline-flex items-center gap-1 rounded-xl px-3 py-2 text-sm font-medium transition-colors',
                   pathname.startsWith('/docs') ||
-                    pathname.startsWith('/security') ||
-                    pathname.startsWith('/contact')
+                    pathname.startsWith('/security')
                     ? 'bg-[var(--surface)] text-[var(--foreground)] shadow-xs'
                     : 'text-[var(--muted-foreground)] hover:bg-[var(--surface)]/60 hover:text-[var(--foreground)]',
                 )}
               >
-                <span>More</span>
+                <span>Docs &amp; Trust</span>
                 <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
 
               {moreOpen && (
-                <div className="absolute right-0 top-full pt-2 w-60 z-50">
+                <div className="absolute right-0 top-full pt-2 w-64 z-50">
                   <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-1.5 shadow-xl">
                     {MORE_MENU_ITEMS.map((sub) => (
                       <Link
@@ -136,20 +133,26 @@ export function SiteHeader({
                     >
                       Sign in to SOC Console →
                     </a>
+                    <a
+                      href={registerUrl}
+                      className="block rounded-lg px-3 py-2 text-xs font-medium text-[var(--muted-foreground)] hover:bg-[var(--surface-muted)] hover:text-[var(--foreground)]"
+                    >
+                      Self-Service Onboarding →
+                    </a>
                   </div>
                 </div>
               )}
             </div>
           </nav>
 
-          <div className="ml-3 flex items-center gap-3">
+          <div className="ml-3 flex items-center gap-2.5">
             <ThemeToggle />
-            <a
-              href={getStartedUrl}
-              className="inline-flex h-10 items-center justify-center rounded-xl bg-[var(--primary)] px-5 text-sm font-semibold text-[var(--primary-foreground)] shadow-xs transition-opacity hover:opacity-90"
+            <Link
+              href="/contact?type=SECURITY_ASSESSMENT"
+              className="inline-flex h-10 items-center justify-center rounded-xl bg-[var(--primary)] px-4 text-xs font-semibold text-[var(--primary-foreground)] shadow-xs transition-opacity hover:opacity-90"
             >
-              Get Started
-            </a>
+              Get a Security Assessment
+            </Link>
           </div>
         </div>
 
@@ -201,19 +204,20 @@ export function SiteHeader({
               ))}
             </nav>
 
-            <div className="flex items-center justify-end gap-2 border-t border-[var(--border)] pt-3">
+            <div className="flex flex-wrap items-center justify-end gap-2 border-t border-[var(--border)] pt-3">
               <a
                 href={signInUrl}
-                className="rounded-xl border border-[var(--border)] px-4 py-2 text-xs font-semibold text-[var(--foreground)]"
+                className="rounded-xl border border-[var(--border)] px-3.5 py-2 text-xs font-semibold text-[var(--foreground)]"
               >
-                Sign in
+                SOC Sign In
               </a>
-              <a
-                href={getStartedUrl}
+              <Link
+                href="/contact?type=SECURITY_ASSESSMENT"
+                onClick={() => setMobileOpen(false)}
                 className="rounded-xl bg-[var(--primary)] px-4 py-2 text-xs font-semibold text-[var(--primary-foreground)]"
               >
-                Get Started
-              </a>
+                Get a Security Assessment
+              </Link>
             </div>
           </Container>
         </div>

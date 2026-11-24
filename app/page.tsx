@@ -1,13 +1,12 @@
 import * as React from 'react';
 import Link from 'next/link';
 import {
-  Activity,
-  AlertTriangle,
   ArrowRight,
   Building2,
   CheckCircle2,
   ChevronRight,
   Clock,
+  Cloud,
   Code2,
   Cpu,
   EyeOff,
@@ -15,11 +14,11 @@ import {
   FileText,
   GraduationCap,
   Info,
+  KeyRound,
   Landmark,
   Layers,
   Lock,
   Network,
-  Radar,
   Server,
   Shield,
   ShieldAlert,
@@ -35,170 +34,265 @@ import {
 import { getWebEnv } from '@/lib/env';
 import { PRICING_PLANS } from '@/lib/pricing-data';
 
-const SECURITY_CHALLENGES = [
+const BUSINESS_PROBLEMS = [
   {
-    title: 'Escalating Cyberattacks',
+    title: 'Ransomware & Extortion Attacks',
     description:
-      'Credential stuffing, ransomware, unauthorized file tampering, and automated brute-force attacks target organizations of every size around the clock.',
+      'Attackers encrypt critical business databases and file shares after slipping in through unmonitored servers or remote desktop connections.',
     icon: ShieldAlert,
   },
   {
-    title: 'Insufficient Security Personnel',
+    title: 'Compromised Staff & Admin Accounts',
     description:
-      'Recruiting and retaining full-time SIEM engineers, threat hunters, and 24/7 SOC analysts is beyond the budget of most growing organizations.',
-    icon: Users,
+      'Stolen passwords and repeated brute-force login attempts let intruders impersonate legitimate staff across your servers and business applications.',
+    icon: KeyRound,
   },
   {
-    title: 'Expensive Security Infrastructure',
+    title: 'Exposed & Unpatched Servers',
     description:
-      'Self-hosting and tuning enterprise SIEM clusters, log indexers, and SOAR orchestration servers requires dedicated hardware and ongoing maintenance.',
+      'Internet-facing Linux and Windows servers often run outdated packages with known vulnerabilities that automated bots scan and exploit within hours.',
     icon: Server,
   },
   {
-    title: 'Fragmented Security Monitoring',
+    title: 'Unauthorized File & Config Tampering',
     description:
-      'Disconnected Windows event logs, Linux syslogs, and cloud alerts leave critical blind spots when an intrusion spans multiple hosts.',
-    icon: Network,
+      'Subtle changes to system permissions, sudoers rules, or payment application files go unnoticed until funds or customer records are compromised.',
+    icon: FileCheck,
   },
   {
-    title: 'Slow Incident Response',
+    title: 'Alert Noise & Slow Response',
     description:
-      'Manual log review delays containment. Without policy-driven automation, attackers can pivot across internal systems before an alert is triaged.',
+      'Raw server logs generate thousands of cryptic lines. Without automated correlation, your IT team cannot tell a routine warning from an active breach.',
     icon: Clock,
   },
   {
-    title: 'Lack of Security Visibility',
+    title: 'No Visibility for Leadership or Clients',
     description:
-      'Leadership and auditors lack clear, verifiable reports showing which endpoints are online, vulnerable, or actively generating security alerts.',
+      'Business owners, financial partners, and enterprise customers increasingly ask for proof that your systems are monitored and incidents are tracked.',
     icon: EyeOff,
   },
 ] as const;
 
-const PRODUCT_CAPABILITIES = [
+const WHAT_LOGCLERK_PROTECTS = [
   {
-    title: 'Security Monitoring',
+    title: 'Windows & Linux Endpoints & Servers',
+    status: 'Available Now',
+    statusVariant: 'success' as const,
     description:
-      'Continuous collection and analysis of system logs, authentication telemetry, and process events across enrolled Windows and Linux endpoints.',
-    icon: Activity,
-  },
-  {
-    title: 'Threat Detection',
-    description:
-      'Rule-based and behavioral correlation powered by Wazuh SIEM to detect brute-force attempts, privilege escalation, and suspicious binary execution.',
-    icon: Radar,
-  },
-  {
-    title: 'Endpoint Visibility',
-    description:
-      'Centralized inventory of every enrolled host with live connectivity status, OS metadata, agent version tracking, and logical group segmentation.',
+      'Continuous agent-based monitoring for Windows Server, Windows 10/11, Ubuntu, Debian, and RHEL hosts—covering logins, files, processes, and CVEs.',
     icon: Cpu,
   },
   {
-    title: 'Vulnerability Monitoring',
+    title: 'Active Directory & Identity Infrastructure',
+    status: 'Available Now',
+    statusVariant: 'success' as const,
     description:
-      'Automated correlation of installed endpoint packages against known CVE advisories so IT teams can prioritize patching by severity.',
-    icon: AlertTriangle,
+      'Monitor Domain Controller authentication bursts, privileged group changes, and account lockouts; Microsoft 365 & Entra ID connectors in active development.',
+    icon: KeyRound,
   },
   {
-    title: 'Incident Management',
+    title: 'Virtualization & On-Premise Infrastructure',
+    status: 'Available Now',
+    statusVariant: 'success' as const,
     description:
-      'Deduplicated, multi-signal incidents with structured investigation timelines, analyst assignment, immutable notes, and linked evidence references.',
-    icon: Shield,
+      'Protect Proxmox VE, Linux KVM hypervisors, and standard RFC 5424 syslog infrastructure hosts with configuration integrity and SSH access monitoring.',
+    icon: Layers,
   },
   {
-    title: 'Automated Response (SOAR)',
+    title: 'Network Firewalls & VPN Gateways',
+    status: 'In Development',
+    statusVariant: 'info' as const,
     description:
-      'Shuffle SOAR orchestration governed by a 3-tier response policy engine—automating low-risk enrichment while requiring explicit approval for high-impact containment.',
-    icon: Workflow,
+      'Standard syslog collection supported today, with dedicated Fortinet FortiGate and Cisco ASA/Firepower VPN and perimeter detection packs in development.',
+    icon: Network,
   },
   {
-    title: 'Security Reporting',
+    title: 'Cloud Infrastructure Audit Logs',
+    status: 'Planned',
+    statusVariant: 'neutral' as const,
     description:
-      'On-demand and monthly PDF/CSV executive summaries, endpoint health audits, incident histories, and vulnerability posture exports.',
-    icon: FileText,
+      'Planned control-plane connectors for AWS CloudTrail, Microsoft Azure Activity Logs, and Google Cloud Audit Logs to unify hybrid cloud visibility.',
+    icon: Cloud,
   },
   {
-    title: 'Managed SOC Services',
+    title: 'MSP & Multi-Client Environments',
+    status: 'Available Now',
+    statusVariant: 'success' as const,
     description:
-      'Optional human-assisted SOC analyst review and escalation workflows for organizations requiring expert support alongside automated monitoring.',
-    icon: ShieldCheck,
+      'IT service providers can protect multiple SME client organizations from a single account with strict tenant isolation and monthly client reports.',
+    icon: Users,
   },
 ] as const;
 
-const HOW_IT_WORKS_STEPS = [
+const INCIDENT_WALKTHROUGH_STEPS = [
   {
     step: '01',
-    title: 'Create an Account',
-    description:
-      'Register your organization on soc.logclerk.dev, configure Multi-Factor Authentication (MFA), and select a subscription plan.',
+    stage: 'Threat Detected',
+    title: 'Repeated failed SSH logins hit your Linux production server',
+    detail:
+      'At 02:14 WAT, an external IP (198.51.100.44) launches 48 rapid failed root and admin login attempts against payment-core-01.',
+    badge: 'Wazuh Rule 5712 • High Severity',
   },
   {
     step: '02',
-    title: 'Connect Endpoints',
-    description:
-      'Generate short-lived, tenant-scoped enrollment tokens and deploy the lightweight agent on your Windows and Linux servers or workstations.',
+    stage: 'Events Correlated',
+    title: 'logClerk groups raw log spikes into one clear incident',
+    detail:
+      'Instead of flooding your inbox with 48 separate emails, logClerk correlates the events by tenant, server hostname, attacker IP, and time window.',
+    badge: '48 Raw Alerts → 1 Correlated Incident',
   },
   {
     step: '03',
-    title: 'Monitor Security Events',
-    description:
-      'Endpoints stream encrypted telemetry to your assigned Wazuh SIEM environment for continuous log analysis and file integrity monitoring.',
+    stage: 'Incident Created',
+    title: 'You receive a plain-English severity rating & action plan',
+    detail:
+      'Your dashboard and email notification show exactly which server is targeted, the attacker’s reputation score, and what action is recommended next.',
+    badge: 'INC-2026-0419 • Assigned & Notified',
   },
   {
     step: '04',
-    title: 'Detect Threats',
-    description:
-      'logClerk authenticates, normalizes, and correlates qualifying security alerts into structured, tenant-isolated incident timelines.',
+    stage: 'Response Authorized',
+    title: 'Low-risk actions run automatically; high-impact waits for you',
+    detail:
+      'Threat-intel enrichment and a temporary reversible IP block run via policy, while full production server isolation waits for your one-click approval.',
+    badge: '3-Tier Policy Gate Enforced',
   },
   {
     step: '05',
-    title: 'Automate Response',
-    description:
-      'Your configured response policies trigger Shuffle SOAR workflows—or route high-impact containment actions to your approval queue.',
+    stage: 'Outcome Recorded',
+    title: 'Tamper-evident timeline & monthly report updated',
+    detail:
+      'The incident record logs the Shuffle SOAR execution result, who approved it, and includes the resolved incident in your monthly executive PDF report.',
+    badge: 'Audited & Ready for Review',
+  },
+] as const;
+
+const INTEGRATIONS_PREVIEW = [
+  {
+    name: 'Ubuntu, Debian & RHEL Linux',
+    category: 'Servers & Endpoints',
+    status: 'Available Now',
+    variant: 'success' as const,
   },
   {
-    step: '06',
-    title: 'Review Security Reports',
-    description:
-      'Track resolution metrics in real time and export PDF or CSV reports for leadership, clients, and internal audits.',
+    name: 'Windows Server & Windows 10/11',
+    category: 'Servers & Endpoints',
+    status: 'Available Now',
+    variant: 'success' as const,
+  },
+  {
+    name: 'Active Directory Domain Controllers',
+    category: 'Identity & Access',
+    status: 'Available Now',
+    variant: 'success' as const,
+  },
+  {
+    name: 'Proxmox VE & Standard Syslog',
+    category: 'Infrastructure',
+    status: 'Available Now',
+    variant: 'success' as const,
+  },
+  {
+    name: 'Fortinet FortiGate & Cisco ASA',
+    category: 'Network Firewalls',
+    status: 'In Development',
+    variant: 'info' as const,
+  },
+  {
+    name: 'Microsoft 365 & Microsoft Entra ID',
+    category: 'Cloud Identity',
+    status: 'In Development',
+    variant: 'info' as const,
+  },
+  {
+    name: 'VMware ESXi & vCenter',
+    category: 'Virtualization',
+    status: 'In Development',
+    variant: 'info' as const,
+  },
+  {
+    name: 'AWS CloudTrail, Azure & GCP Audit',
+    category: 'Cloud Infrastructure',
+    status: 'Planned',
+    variant: 'neutral' as const,
   },
 ] as const;
 
 const AUDIENCE_SEGMENTS = [
   {
-    title: 'Small & Medium Businesses',
+    title: 'Small & Medium Businesses (SMEs)',
     description:
-      'Deploy enterprise-grade endpoint monitoring and automated threat alerting on shared managed infrastructure without hiring a dedicated security team.',
+      'Get continuous security monitoring, clear incident guidance, and predictable Naira pricing without hiring an internal security team.',
     icon: Building2,
     href: '/solutions#small-businesses',
   },
   {
-    title: 'Technology & SaaS Companies',
+    title: 'MSPs & IT Service Providers',
     description:
-      'Protect Linux production fleets, developer workstations, and CI/CD hosts with file integrity monitoring, CVE tracking, and API-driven visibility.',
+      'Protect dozens of client businesses from one partner console with isolated tenant workspaces, partner pricing, and monthly client reports.',
+    icon: Users,
+    href: '/partners',
+  },
+  {
+    title: 'Technology, FinTech & SaaS Teams',
+    description:
+      'Secure Linux production fleets, payment databases, and developer hosts with file integrity monitoring, CVE tracking, and approval-gated containment.',
     icon: Cpu,
     href: '/solutions#technology-companies',
   },
   {
     title: 'Financial & Professional Services',
     description:
-      'Enforce strict role-based access control, immutable audit trails, mandatory high-impact response approvals, and structured incident reporting.',
+      'Enforce granular role-based access control, tamper-evident audit trails, mandatory high-impact response approvals, and executive audit exports.',
     icon: Landmark,
     href: '/solutions#financial-services',
   },
   {
-    title: 'Educational Institutions',
+    title: 'Schools & Educational Institutions',
     description:
-      'Segment campus servers, administrative endpoints, and research labs into logical endpoint groups with centralized alert triage.',
+      'Segment campus servers, administrative systems, and computer labs into logical endpoint groups with centralized threat visibility.',
     icon: GraduationCap,
     href: '/solutions#education',
   },
   {
-    title: 'Enterprise Organizations',
+    title: 'Regulated Enterprise Organizations',
     description:
-      'Provision dedicated single-tenant Wazuh Manager, Wazuh Indexer, and Shuffle SOAR instances managed through the centralized logClerk control plane.',
+      'Upgrade to a dedicated single-tenant SIEM and SOAR stack with custom retention, private networking, and agreed response SLAs.',
     icon: Layers,
     href: '/solutions#enterprise',
+  },
+] as const;
+
+const FIVE_COMPETITIVE_PILLARS = [
+  {
+    number: '01',
+    title: 'Built for African SMEs',
+    description:
+      'Transparent, predictable Naira (₦) pricing via Paystack, local business-hours and escalation support, and practical onboarding that respects lean IT teams.',
+  },
+  {
+    number: '02',
+    title: 'Visibility Beyond Endpoints',
+    description:
+      'Start with Windows and Linux servers today and expand into Active Directory, syslog appliances, firewalls, and cloud identity from one console.',
+  },
+  {
+    number: '03',
+    title: 'Actionable Intelligence, Not Log Noise',
+    description:
+      'We translate cryptic Wazuh rule triggers into plain-English incident records with severity, supporting evidence, and clear recommended actions.',
+  },
+  {
+    number: '04',
+    title: 'Controlled, Approval-Gated Automation',
+    description:
+      'Automate safe enrichment and reversible IP blocks while requiring your explicit human approval before isolating a production server or disabling an account.',
+  },
+  {
+    number: '05',
+    title: 'Partner-Ready for Local IT Providers',
+    description:
+      'Built-in multi-organization switching lets Nigerian IT consultants and MSPs deliver managed security monitoring to their existing client base.',
   },
 ] as const;
 
@@ -225,116 +319,124 @@ export default function LandingPage(): React.JSX.Element {
 
   return (
     <div className="divide-y divide-[var(--border)]">
-      {/* B. HERO SECTION (Upgraded to match uploaded reference layout) */}
+      {/* 1. HERO SECTION — SME-Focused Outcome Proposition + Clearly Labelled Demo Preview */}
       <section className="bg-dot-grid relative overflow-hidden pt-10 pb-0 sm:pt-16">
         <Container className="pb-16 sm:pb-24">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             {/* Left Hero Column */}
-            <div className="space-y-7 lg:col-span-6">
-              {/* Avatar / Operator Stack + Trust Label */}
-              <div className="inline-flex items-center gap-3">
-                <div className="flex -space-x-2" aria-hidden="true">
-                  <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border-2 border-[var(--background)] bg-[#1C2024] text-[10px] font-bold text-white">
-                    SI
-                  </span>
-                  <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border-2 border-[var(--background)] bg-[#0284C7] text-[10px] font-bold text-white">
-                    SO
-                  </span>
-                  <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border-2 border-[var(--background)] bg-[#15803D] text-[10px] font-bold text-white">
-                    WZ
-                  </span>
-                </div>
-                <span className="text-xs font-medium text-[var(--muted-foreground)]">
-                  Managed SIEM &amp; SOAR built for modern security teams
+            <div className="space-y-6 lg:col-span-6">
+              {/* Positioning Pill */}
+              <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5 shadow-2xs">
+                <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs font-semibold text-[var(--foreground)]">
+                  Managed Security Operations for Growing Businesses
                 </span>
               </div>
 
-              {/* Display Headline */}
-              <h1 className="text-4xl font-semibold tracking-tight text-[var(--foreground)] sm:text-5xl lg:text-[54px] lg:leading-[1.08]">
-                Cybersecurity Without the Complexity
+              {/* Recommended Outcome Headline */}
+              <h1 className="text-4xl font-semibold tracking-tight text-[var(--foreground)] sm:text-5xl lg:text-[52px] lg:leading-[1.08]">
+                Know when your business is under attack. Know what to do next.
               </h1>
 
               {/* Supporting Copy */}
               <p className="max-w-xl text-base leading-relaxed text-[var(--muted-foreground)]">
-                Monitor, detect and respond to cyber threats with intelligent
-                security monitoring and automated incident response. Protect
-                your business without building your own Security Operations
-                Centre.
+                Get continuous security monitoring, clear incident reports, and
+                guided threat response for your business — without the cost of
+                building an in-house SOC.
               </p>
 
-              {/* Side-by-Side Pill Buttons (Light Secondary Left, Dark Primary Right) */}
+              {/* Trust Context Badges */}
+              <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[var(--foreground)]">
+                <span className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1">
+                  Built for African SMEs
+                </span>
+                <span className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1">
+                  Windows &amp; Linux Servers
+                </span>
+                <span className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1">
+                  Managed Security Operations
+                </span>
+              </div>
+
+              {/* Primary & Secondary CTAs */}
               <div className="flex flex-wrap items-center gap-3.5 pt-1">
                 <Link
-                  href="/docs/getting-started"
-                  className="inline-flex h-12 items-center justify-center rounded-xl bg-[var(--secondary)] px-6 text-sm font-semibold text-[var(--secondary-foreground)] transition-opacity hover:opacity-85"
-                >
-                  Explore Platform
-                </Link>
-                <a
-                  href={`${baseSoc}/register`}
+                  href="/contact?type=SECURITY_ASSESSMENT"
                   className="inline-flex h-12 items-center justify-center rounded-xl bg-[var(--primary)] px-7 text-sm font-semibold text-[var(--primary-foreground)] shadow-sm transition-opacity hover:opacity-90"
                 >
-                  Get Started
+                  Get a Security Assessment
+                </Link>
+                <a
+                  href="#how-logclerk-responds"
+                  className="inline-flex h-12 items-center justify-center rounded-xl bg-[var(--secondary)] px-6 text-sm font-semibold text-[var(--secondary-foreground)] transition-opacity hover:opacity-85"
+                >
+                  See How It Works
                 </a>
               </div>
 
-              {/* 3-Column Divided Key Architecture Pillars */}
-              <div className="grid max-w-lg grid-cols-3 pt-4">
-                <div className="pr-5">
-                  <p className="font-mono text-2xl font-semibold tracking-tight text-[var(--foreground)] sm:text-3xl">
-                    24/7
+              {/* 3-Column Precise Operational Pillars (Replacing ambiguous 24/7 claim) */}
+              <div className="grid max-w-xl grid-cols-3 pt-4">
+                <div className="pr-4">
+                  <p className="text-sm font-semibold tracking-tight text-[var(--foreground)]">
+                    Continuous
                   </p>
                   <p className="mt-1 text-xs text-[var(--muted-foreground)]">
-                    Continuous SIEM
+                    Security event monitoring
                   </p>
                 </div>
-                <div className="border-x border-[var(--border)] px-5">
-                  <p className="font-mono text-2xl font-semibold tracking-tight text-[var(--foreground)] sm:text-3xl">
-                    3-Tier
+                <div className="border-x border-[var(--border)] px-4">
+                  <p className="text-sm font-semibold tracking-tight text-[var(--foreground)]">
+                    Automated
                   </p>
                   <p className="mt-1 text-xs text-[var(--muted-foreground)]">
-                    Policy-Gated SOAR
+                    Threat &amp; anomaly detection
                   </p>
                 </div>
-                <div className="pl-5">
-                  <p className="font-mono text-2xl font-semibold tracking-tight text-[var(--foreground)] sm:text-3xl">
-                    5-Layer
+                <div className="pl-4">
+                  <p className="text-sm font-semibold tracking-tight text-[var(--foreground)]">
+                    Policy-Controlled
                   </p>
                   <p className="mt-1 text-xs text-[var(--muted-foreground)]">
-                    Tenant Isolation
+                    Approval-gated response
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Right Hero Column — Layered macOS Window + Floating Cards */}
+            {/* Right Hero Column — Layered macOS Window (Explicitly Labelled as Interactive Demo Telemetry) */}
             <div className="relative lg:col-span-6">
-              {/* Outer Browser Frame */}
-              <div className="relative mx-auto max-w-xl rounded-2xl border border-[var(--border)] bg-[var(--surface)]/80 p-5 shadow-xl backdrop-blur-md sm:p-6">
+              <div className="relative mx-auto max-w-xl rounded-2xl border border-[var(--border)] bg-[var(--surface)]/85 p-5 shadow-xl backdrop-blur-md sm:p-6">
                 {/* Traffic Lights & Address Bar */}
-                <div className="flex items-center gap-3 pb-5">
+                <div className="flex items-center justify-between gap-3 pb-5">
                   <div className="flex items-center gap-1.5" aria-hidden="true">
                     <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F56]" />
                     <span className="h-2.5 w-2.5 rounded-full bg-[#FFBD2E]" />
                     <span className="h-2.5 w-2.5 rounded-full bg-[#27C93F]" />
                   </div>
-                  <div className="h-2.5 flex-1 rounded-full bg-[var(--surface-muted)]" />
+                  <div className="rounded-full bg-[var(--surface-muted)] px-3 py-0.5 font-mono text-[10px] text-[var(--muted-foreground)]">
+                    soc.logclerk.dev • Illustrative Demo Workspace
+                  </div>
                 </div>
 
                 {/* Window Title Row */}
                 <div className="flex items-center justify-between pb-5">
-                  <h2 className="text-base font-semibold text-[var(--foreground)]">
-                    Security Overview
-                  </h2>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--success-surface)] px-2.5 py-0.5 text-xs font-medium text-[var(--success)]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--success)]" />
-                    Live
+                  <div>
+                    <h2 className="text-base font-semibold text-[var(--foreground)]">
+                      Business Security Overview
+                    </h2>
+                    <p className="text-[11px] text-[var(--muted-foreground)]">
+                      Sample SME environment (32 protected endpoints)
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface-muted)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--muted-foreground)]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+                    Demo Data
                   </span>
                 </div>
 
-                {/* Overlapping Split Cards: Posture Score (Left) + Threat Prevention (Tilted Right) */}
+                {/* Overlapping Split Cards */}
                 <div className="grid gap-4 sm:grid-cols-12">
-                  {/* Left Card: Protection Score */}
+                  {/* Left Card: Posture Score */}
                   <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm sm:col-span-6">
                     <div className="flex items-center gap-1.5 text-xs font-medium text-[var(--muted-foreground)]">
                       <span>Protection Posture</span>
@@ -343,14 +445,13 @@ export default function LandingPage(): React.JSX.Element {
 
                     <div className="mt-3 flex items-baseline gap-2.5">
                       <span className="font-mono text-3xl font-semibold tabular-nums text-[var(--foreground)]">
-                        92
+                        92 / 100
                       </span>
-                      <span className="rounded-full bg-[var(--surface-muted)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--foreground)]">
-                        Verified
+                      <span className="rounded-full bg-[var(--surface-muted)] px-2 py-0.5 text-[10px] font-medium text-[var(--muted-foreground)]">
+                        Sample Score
                       </span>
                     </div>
 
-                    {/* Mini Vertical Bar Equalizer */}
                     <div
                       className="mt-4 flex h-10 items-end gap-1.5"
                       aria-hidden="true"
@@ -368,17 +469,14 @@ export default function LandingPage(): React.JSX.Element {
                     </div>
 
                     <p className="mt-3 text-[11px] text-[var(--muted-foreground)]">
-                      Continuous telemetry{' '}
-                      <span className="font-mono font-semibold text-[var(--foreground)]">
-                        | Wazuh 4.14
-                      </span>
+                      31 Online • 1 Action Required
                     </p>
                   </div>
 
-                  {/* Right Card: Threat Prevention (Slightly rotated floating card) */}
-                  <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-lg sm:col-span-6 sm:-rotate-2 sm:scale-[1.03]">
+                  {/* Right Card: Active Incident Response */}
+                  <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-lg sm:col-span-6 sm:-rotate-1">
                     <h3 className="text-xs font-semibold text-[var(--foreground)]">
-                      Threat Prevention
+                      Recent Protection Activity (Demo)
                     </h3>
                     <ul className="mt-3 space-y-2.5 text-[11px]">
                       <li className="flex items-center justify-between gap-2">
@@ -386,10 +484,10 @@ export default function LandingPage(): React.JSX.Element {
                           <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[var(--surface-muted)] text-[var(--foreground)]">
                             <Shield className="h-3.5 w-3.5" />
                           </span>
-                          <span>Brute-Force Blocked</span>
+                          <span>SSH Brute-Force Blocked</span>
                         </div>
-                        <span className="font-mono font-semibold text-[var(--foreground)]">
-                          Tier 2
+                        <span className="font-mono font-semibold text-[var(--success)]">
+                          Contained
                         </span>
                       </li>
                       <li className="flex items-center justify-between gap-2">
@@ -397,10 +495,10 @@ export default function LandingPage(): React.JSX.Element {
                           <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[var(--surface-muted)] text-[var(--foreground)]">
                             <FileCheck className="h-3.5 w-3.5" />
                           </span>
-                          <span>FIM Integrity Guard</span>
+                          <span>/etc/sudoers Change</span>
                         </div>
-                        <span className="font-mono font-semibold text-[var(--foreground)]">
-                          Tier 1
+                        <span className="font-mono font-semibold text-[var(--warning)]">
+                          Triaged
                         </span>
                       </li>
                       <li className="flex items-center justify-between gap-2">
@@ -408,117 +506,72 @@ export default function LandingPage(): React.JSX.Element {
                           <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[var(--surface-muted)] text-[var(--foreground)]">
                             <Lock className="h-3.5 w-3.5" />
                           </span>
-                          <span>Host Containment</span>
+                          <span>Host Network Isolation</span>
                         </div>
-                        <span className="font-mono font-semibold text-[var(--foreground)]">
-                          Tier 3
+                        <span className="font-mono font-semibold text-[var(--accent)]">
+                          Approval Gate
                         </span>
                       </li>
                       <li className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2 text-[var(--muted-foreground)]">
                           <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[var(--surface-muted)] text-[var(--foreground)]">
-                            <AlertTriangle className="h-3.5 w-3.5" />
+                            <FileText className="h-3.5 w-3.5" />
                           </span>
-                          <span>CVE Tracking</span>
+                          <span>Monthly Executive PDF</span>
                         </div>
                         <span className="font-mono font-semibold text-[var(--foreground)]">
-                          Active
+                          Ready
                         </span>
                       </li>
                     </ul>
                   </div>
                 </div>
 
-                {/* Staggered Bottom Floating Strip 1: Code / Endpoint Integrity */}
-                <div className="mt-4 sm:-ml-6 sm:mr-12 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3.5 shadow-md flex items-center justify-between gap-3">
+                {/* Staggered Bottom Strip 1 */}
+                <div className="mt-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3.5 shadow-md flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--surface-muted)] text-[var(--foreground)]">
                       <Code2 className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <div>
                       <p className="text-xs font-semibold text-[var(--foreground)]">
-                        Endpoint &amp; File Integrity
+                        Correlated Incident: Multiple Failed Logins on payment-core-01
                       </p>
                       <p className="text-[11px] text-[var(--muted-foreground)]">
-                        Windows &amp; Linux agents enrolled with short-lived tokens
+                        48 failed SSH attempts from 198.51.100.44 • Recommended: Temporary IP Block
                       </p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[var(--success-surface)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--success)]">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[var(--success)]" />
-                      Active
-                    </span>
-                    <ChevronRight className="h-4 w-4 text-[var(--muted-foreground)]" />
-                  </div>
-                </div>
-
-                {/* Staggered Bottom Floating Strip 2: Data Protection & SOAR */}
-                <div className="mt-3 sm:ml-10 sm:-mr-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3.5 shadow-md flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--surface-muted)] text-[var(--foreground)]">
-                      <Lock className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                    <div>
-                      <p className="text-xs font-semibold text-[var(--foreground)]">
-                        Tenant Isolation &amp; Vault Secrets
-                      </p>
-                      <p className="text-[11px] text-[var(--muted-foreground)]">
-                        Normalized telemetry is encrypted and tenant-scoped
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[var(--success-surface)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--success)]">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[var(--success)]" />
-                      Active
-                    </span>
-                    <ChevronRight className="h-4 w-4 text-[var(--muted-foreground)]" />
-                  </div>
+                  <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted-foreground)]" />
                 </div>
               </div>
             </div>
           </div>
         </Container>
-
-        {/* Bottom Enterprise Architecture Standards Bar (Matching the white bottom strip in uploaded design) */}
-        <div className="border-t border-[var(--border)] bg-[var(--surface)] py-6">
-          <Container className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
-            <p className="text-xs font-medium text-[var(--muted-foreground)]">
-              Built on Enterprise Open Security &amp; Orchestration Standards:
-            </p>
-            <div className="flex flex-wrap items-center gap-8 sm:gap-12 text-sm font-bold tracking-tight text-[var(--foreground)] opacity-80">
-              <span>WAZUH SIEM</span>
-              <span>Shuffle SOAR</span>
-              <span>OpenSearch Indexer</span>
-              <span>HashiCorp Vault</span>
-            </div>
-          </Container>
-        </div>
       </section>
 
-      {/* C. SECURITY PROBLEM SECTION */}
+      {/* 2. THE BUSINESS PROBLEM */}
       <section className="py-16 sm:py-20" aria-labelledby="challenges-heading">
         <Container className="space-y-10">
           <div className="max-w-3xl space-y-3">
             <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
-              The Operational Gap
+              The Business Risk
             </p>
             <h2
               id="challenges-heading"
               className="text-2xl font-semibold tracking-tight sm:text-3xl"
             >
-              Why traditional security operations fail modern businesses
+              Most growing businesses do not know they have been breached until systems go offline
             </h2>
             <p className="text-sm text-[var(--muted-foreground)] sm:text-base">
-              Building an in-house Security Operations Centre requires
-              round-the-clock analysts, complex SIEM infrastructure, and
-              continuous rule tuning. Without it, critical threats go unnoticed.
+              Hiring a full-time 24/7 security team and running your own SIEM
+              servers costs tens of millions of Naira annually. Without
+              monitoring, however, critical attacks hide in everyday server logs.
             </p>
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {SECURITY_CHALLENGES.map((item) => {
+            {BUSINESS_PROBLEMS.map((item) => {
               const Icon = item.icon;
               return (
                 <SurfaceCard key={item.title} className="space-y-3">
@@ -538,42 +591,57 @@ export default function LandingPage(): React.JSX.Element {
         </Container>
       </section>
 
-      {/* D. PRODUCT CAPABILITIES SECTION */}
+      {/* 3. WHAT LOGCLERK PROTECTS */}
       <section
-        id="product"
+        id="platform"
         className="py-16 sm:py-20"
-        aria-labelledby="capabilities-heading"
+        aria-labelledby="protects-heading"
       >
         <Container className="space-y-10">
-          <div className="max-w-3xl space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
-              Platform Capabilities
-            </p>
-            <h2
-              id="capabilities-heading"
-              className="text-2xl font-semibold tracking-tight sm:text-3xl"
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="max-w-3xl space-y-3">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+                What logClerk Protects
+              </p>
+              <h2
+                id="protects-heading"
+                className="text-2xl font-semibold tracking-tight sm:text-3xl"
+              >
+                Visibility across your servers, endpoints, identity, and network perimeter
+              </h2>
+              <p className="text-sm text-[var(--muted-foreground)] sm:text-base">
+                Start immediately with Windows and Linux servers, Active
+                Directory, and Proxmox/Syslog hosts—and expand as our firewall
+                and cloud connectors roll out.
+              </p>
+            </div>
+            <Link
+              href="/integrations"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent)] hover:underline"
             >
-              Unified detection, investigation, and response in one control plane
-            </h2>
-            <p className="text-sm text-[var(--muted-foreground)] sm:text-base">
-              logClerk abstracts the operational overhead of Wazuh SIEM and
-              Shuffle SOAR behind a clean, tenant-isolated SaaS interface.
-            </p>
+              <span>View full integrations roadmap</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {PRODUCT_CAPABILITIES.map((cap) => {
-              const Icon = cap.icon;
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {WHAT_LOGCLERK_PROTECTS.map((item) => {
+              const Icon = item.icon;
               return (
-                <SurfaceCard key={cap.title} className="space-y-3">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-md bg-[var(--surface-muted)] text-[var(--accent)]">
-                    <Icon className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  <h3 className="text-sm font-semibold text-[var(--foreground)]">
-                    {cap.title}
+                <SurfaceCard key={item.title} className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-md bg-[var(--surface-muted)] text-[var(--accent)]">
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <StatusBadge variant={item.statusVariant}>
+                      {item.status}
+                    </StatusBadge>
+                  </div>
+                  <h3 className="text-base font-semibold text-[var(--foreground)]">
+                    {item.title}
                   </h3>
                   <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
-                    {cap.description}
+                    {item.description}
                   </p>
                 </SurfaceCard>
               );
@@ -582,65 +650,336 @@ export default function LandingPage(): React.JSX.Element {
         </Container>
       </section>
 
-      {/* E. HOW LOGCLERK WORKS SECTION */}
+      {/* 4. HOW LOGCLERK RESPONDS — Real Incident Walkthrough */}
       <section
+        id="how-logclerk-responds"
         className="py-16 sm:py-20"
-        aria-labelledby="how-it-works-heading"
+        aria-labelledby="walkthrough-heading"
       >
         <Container className="space-y-10">
           <div className="max-w-3xl space-y-3">
             <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
-              Operational Workflow
+              Real Incident Walkthrough
             </p>
             <h2
-              id="how-it-works-heading"
+              id="walkthrough-heading"
               className="text-2xl font-semibold tracking-tight sm:text-3xl"
             >
-              How logClerk works from onboarding to automated containment
+              What happens when suspicious login activity hits your server
             </h2>
+            <p className="text-sm text-[var(--muted-foreground)] sm:text-base">
+              Instead of dumping raw technical logs on your desk, logClerk
+              guides your team from initial detection to verified containment in
+              five structured steps.
+            </p>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {HOW_IT_WORKS_STEPS.map((item) => (
-              <SurfaceCard key={item.step} className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-semibold text-[var(--accent)]">
-                    STEP {item.step}
-                  </span>
-                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+          <div className="grid gap-4 lg:grid-cols-5">
+            {INCIDENT_WALKTHROUGH_STEPS.map((item) => (
+              <SurfaceCard
+                key={item.step}
+                className="flex flex-col justify-between space-y-4"
+              >
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-xs font-bold text-[var(--accent)]">
+                      STEP {item.step}
+                    </span>
+                    <span className="rounded bg-[var(--surface-muted)] px-2 py-0.5 text-[10px] font-semibold text-[var(--foreground)]">
+                      {item.stage}
+                    </span>
+                  </div>
+                  <h3 className="text-sm font-semibold text-[var(--foreground)]">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
+                    {item.detail}
+                  </p>
                 </div>
-                <h3 className="text-base font-semibold text-[var(--foreground)]">
-                  {item.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-[var(--muted-foreground)]">
-                  {item.description}
-                </p>
+                <div className="border-t border-[var(--border)] pt-2.5 font-mono text-[10px] text-[var(--accent)]">
+                  {item.badge}
+                </div>
               </SurfaceCard>
             ))}
           </div>
         </Container>
       </section>
 
-      {/* F. AUDIENCE & SOLUTIONS SECTION */}
+      {/* 5. CUSTOMER DASHBOARD & INCIDENT DETAIL PREVIEW */}
+      <section
+        className="py-16 sm:py-20"
+        aria-labelledby="dashboard-proof-heading"
+      >
+        <Container className="space-y-10">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="max-w-3xl space-y-3">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+                What You Actually Receive
+              </p>
+              <h2
+                id="dashboard-proof-heading"
+                className="text-2xl font-semibold tracking-tight sm:text-3xl"
+              >
+                One security dashboard. A clearer picture of your business risk.
+              </h2>
+              <p className="text-sm text-[var(--muted-foreground)] sm:text-base">
+                Every customer receives a tenant-isolated workspace at{' '}
+                <code className="font-mono">soc.logclerk.dev</code> showing
+                protected endpoints, plain-English incident details, approval
+                controls, and downloadable executive reports.
+              </p>
+            </div>
+            <StatusBadge variant="neutral">
+              Illustrative Product Preview (Demo Data)
+            </StatusBadge>
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-12">
+            {/* Left: Customer Portal Telemetry Summary */}
+            <SurfaceCard className="space-y-5 p-6 lg:col-span-6">
+              <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
+                <div>
+                  <h3 className="text-sm font-semibold">
+                    1. Customer Security Posture View
+                  </h3>
+                  <p className="text-xs text-[var(--muted-foreground)]">
+                    Immediate visibility across endpoints, vulnerabilities &amp;
+                    open incidents
+                  </p>
+                </div>
+                <StatusBadge variant="info">Dashboard View</StatusBadge>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 text-xs">
+                <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] p-3">
+                  <p className="text-[11px] text-[var(--muted-foreground)]">
+                    Protected Endpoints
+                  </p>
+                  <p className="mt-1 font-mono text-lg font-semibold">
+                    32 / 50
+                  </p>
+                  <p className="text-[10px] text-[var(--success)]">
+                    31 Online • 1 Offline
+                  </p>
+                </div>
+                <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] p-3">
+                  <p className="text-[11px] text-[var(--muted-foreground)]">
+                    Open Incidents
+                  </p>
+                  <p className="mt-1 font-mono text-lg font-semibold">2</p>
+                  <p className="text-[10px] text-[var(--warning)]">
+                    0 Critical • 1 High • 1 Med
+                  </p>
+                </div>
+                <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] p-3">
+                  <p className="text-[11px] text-[var(--muted-foreground)]">
+                    Vulnerable Hosts
+                  </p>
+                  <p className="mt-1 font-mono text-lg font-semibold">3 Hosts</p>
+                  <p className="text-[10px] text-[var(--muted-foreground)]">
+                    OpenSSH CVE-2024-6387
+                  </p>
+                </div>
+              </div>
+
+              <div className="space-y-2 text-xs">
+                <p className="font-semibold text-[var(--foreground)]">
+                  Recent Suspicious Activity &amp; Resolution History
+                </p>
+                <div className="rounded-lg border border-[var(--border)] divide-y divide-[var(--border)]">
+                  <div className="flex items-center justify-between p-2.5">
+                    <span>
+                      <strong>payment-core-01</strong> — 48 Failed SSH root
+                      logins (198.51.100.44)
+                    </span>
+                    <StatusBadge variant="success">Contained</StatusBadge>
+                  </div>
+                  <div className="flex items-center justify-between p-2.5">
+                    <span>
+                      <strong>erp-win-srv02</strong> — Unexpected Administrator
+                      group modification
+                    </span>
+                    <StatusBadge variant="warning">Awaiting Approval</StatusBadge>
+                  </div>
+                  <div className="flex items-center justify-between p-2.5">
+                    <span>
+                      <strong>Monthly Executive Security Posture PDF</strong> —
+                      Generated for leadership
+                    </span>
+                    <StatusBadge variant="info">Download Ready</StatusBadge>
+                  </div>
+                </div>
+              </div>
+            </SurfaceCard>
+
+            {/* Right: 8-Question Incident Detail Screen */}
+            <SurfaceCard className="space-y-5 p-6 lg:col-span-6">
+              <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
+                <div>
+                  <h3 className="text-sm font-semibold">
+                    2. Plain-English Incident Detail Screen
+                  </h3>
+                  <p className="text-xs text-[var(--muted-foreground)]">
+                    Answers the 8 questions every business owner &amp; IT lead
+                    asks
+                  </p>
+                </div>
+                <StatusBadge variant="warning">INC-2026-0419</StatusBadge>
+              </div>
+
+              <dl className="grid gap-3 sm:grid-cols-2 text-xs">
+                <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] p-3">
+                  <dt className="font-semibold text-[var(--foreground)]">
+                    1. What happened?
+                  </dt>
+                  <dd className="mt-1 text-[var(--muted-foreground)]">
+                    Sustained SSH credential brute-force attack against root and
+                    admin accounts.
+                  </dd>
+                </div>
+                <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] p-3">
+                  <dt className="font-semibold text-[var(--foreground)]">
+                    2. Which asset was affected?
+                  </dt>
+                  <dd className="mt-1 font-mono text-[var(--muted-foreground)]">
+                    payment-core-01 (Ubuntu 24.04 • 10.10.2.15)
+                  </dd>
+                </div>
+                <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] p-3">
+                  <dt className="font-semibold text-[var(--foreground)]">
+                    3. How severe is it?
+                  </dt>
+                  <dd className="mt-1 text-[var(--warning)] font-semibold">
+                    HIGH Severity (Priority P2 — Active External Threat)
+                  </dd>
+                </div>
+                <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] p-3">
+                  <dt className="font-semibold text-[var(--foreground)]">
+                    4. Why was it detected?
+                  </dt>
+                  <dd className="mt-1 text-[var(--muted-foreground)]">
+                    Wazuh Rule 5712 triggered after 48 failed authentication
+                    events within 120 seconds.
+                  </dd>
+                </div>
+                <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] p-3">
+                  <dt className="font-semibold text-[var(--foreground)]">
+                    5. What evidence supports it?
+                  </dt>
+                  <dd className="mt-1 font-mono text-[11px] text-[var(--muted-foreground)]">
+                    /var/log/auth.log • Source IP 198.51.100.44 (Abuse Score 94%)
+                  </dd>
+                </div>
+                <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] p-3">
+                  <dt className="font-semibold text-[var(--foreground)]">
+                    6. What should the customer do?
+                  </dt>
+                  <dd className="mt-1 text-[var(--muted-foreground)]">
+                    Keep temporary firewall block active and disable password
+                    SSH authentication in favor of SSH keys.
+                  </dd>
+                </div>
+                <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] p-3">
+                  <dt className="font-semibold text-[var(--foreground)]">
+                    7. Has a response action run?
+                  </dt>
+                  <dd className="mt-1 text-[var(--success)] font-medium">
+                    Yes — Reversible 60-min firewall-drop applied via Shuffle
+                    SOAR.
+                  </dd>
+                </div>
+                <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] p-3">
+                  <dt className="font-semibold text-[var(--foreground)]">
+                    8. Who approved it?
+                  </dt>
+                  <dd className="mt-1 text-[var(--muted-foreground)]">
+                    Tier-2 Pre-Authorized Policy (Tier-3 host isolation awaits
+                    Tunde Bakare).
+                  </dd>
+                </div>
+              </dl>
+            </SurfaceCard>
+          </div>
+        </Container>
+      </section>
+
+      {/* 6. INTEGRATIONS ROADMAP PREVIEW */}
+      <section
+        className="py-16 sm:py-20"
+        aria-labelledby="integrations-preview-heading"
+      >
+        <Container className="space-y-10">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="max-w-3xl space-y-3">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+                Integrations &amp; Telemetry Sources
+              </p>
+              <h2
+                id="integrations-preview-heading"
+                className="text-2xl font-semibold tracking-tight sm:text-3xl"
+              >
+                Transparent integration status: what is live today and what is next
+              </h2>
+              <p className="text-sm text-[var(--muted-foreground)]">
+                We label every integration honestly so your IT team knows
+                exactly which data sources are supported in production right
+                now.
+              </p>
+            </div>
+            <Link
+              href="/integrations"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent)] hover:underline"
+            >
+              <span>Explore all 11 integrations</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {INTEGRATIONS_PREVIEW.map((item) => (
+              <SurfaceCard
+                key={item.name}
+                className="flex flex-col justify-between space-y-3"
+              >
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
+                    {item.category}
+                  </p>
+                  <h3 className="mt-1 text-sm font-semibold text-[var(--foreground)]">
+                    {item.name}
+                  </h3>
+                </div>
+                <div>
+                  <StatusBadge variant={item.variant}>
+                    {item.status}
+                  </StatusBadge>
+                </div>
+              </SurfaceCard>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* 7. WHO WE PROTECT (Prioritizing SMEs & IT Service Providers) */}
       <section className="py-16 sm:py-20" aria-labelledby="audience-heading">
         <Container className="space-y-10">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl space-y-3">
               <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
-                Solutions by Organization Type
+                Who We Protect
               </p>
               <h2
                 id="audience-heading"
                 className="text-2xl font-semibold tracking-tight sm:text-3xl"
               >
-                Tailored deployment models for SMEs, tech teams, and enterprises
+                Built for Nigerian &amp; African SMEs, tech teams, and the IT providers who support them
               </h2>
             </div>
             <Link
               href="/solutions"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent)] hover:underline"
             >
-              <span>View all industry solutions</span>
+              <span>View industry solutions</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
@@ -668,7 +1007,7 @@ export default function LandingPage(): React.JSX.Element {
                     href={seg.href}
                     className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)] hover:underline"
                   >
-                    <span>Explore architecture</span>
+                    <span>Explore solution</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                 </SurfaceCard>
@@ -678,7 +1017,7 @@ export default function LandingPage(): React.JSX.Element {
         </Container>
       </section>
 
-      {/* G. PRICING PREVIEW SECTION */}
+      {/* 8. PRICING PREVIEW SECTION (Essential, Growth, Managed + Enterprise Note) */}
       <section
         className="py-16 sm:py-20"
         aria-labelledby="pricing-preview-heading"
@@ -687,25 +1026,25 @@ export default function LandingPage(): React.JSX.Element {
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl space-y-3">
               <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
-                Transparent Subscriptions
+                Predictable Naira Pricing
               </p>
               <h2
                 id="pricing-preview-heading"
                 className="text-2xl font-semibold tracking-tight sm:text-3xl"
               >
-                Predictable pricing scaled by endpoint allowance
+                Clear packages with defined endpoint allowances, retention, and support boundaries
               </h2>
               <p className="text-sm text-[var(--muted-foreground)]">
-                Start with automated SIEM/SOAR monitoring on shared managed
-                infrastructure, or upgrade to human-assisted SOC review and
-                dedicated single-tenant environments.
+                Pay monthly or annually in Naira via Paystack. Every plan
+                clearly states what is automated, what retention is searchable
+                vs. archived, and when human analyst review is included.
               </p>
             </div>
             <Link
               href="/pricing"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent)] hover:underline"
             >
-              <span>Compare all plans &amp; retention tiers</span>
+              <span>See endpoint definitions &amp; full plan matrix</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
@@ -726,19 +1065,38 @@ export default function LandingPage(): React.JSX.Element {
                       {plan.name}
                     </h3>
                     {plan.highlighted && (
-                      <StatusBadge variant="info">Most Popular</StatusBadge>
+                      <StatusBadge variant="info">
+                        Recommended Focus Plan
+                      </StatusBadge>
                     )}
                   </div>
                   <p className="text-xs text-[var(--muted-foreground)]">
                     {plan.tagline}
                   </p>
-                  <div className="border-y border-[var(--border)] py-4">
+                  <div className="border-y border-[var(--border)] py-4 space-y-1">
                     <p className="font-mono text-2xl font-semibold tabular-nums text-[var(--foreground)]">
                       {plan.monthlyPriceNgn}
                     </p>
-                    <p className="mt-1 text-xs text-[var(--muted-foreground)]">
-                      {plan.endpointAllowance} • {plan.retentionPolicy}
+                    <p className="text-[11px] font-medium text-[var(--accent)]">
+                      {plan.effectivePerEndpointNgn}
                     </p>
+                    <p className="text-xs text-[var(--muted-foreground)]">
+                      {plan.endpointAllowance} • {plan.searchableRetention}
+                    </p>
+                  </div>
+                  <div className="rounded-lg bg-[var(--surface-muted)] p-2.5 text-[11px] text-[var(--muted-foreground)] space-y-1">
+                    <div>
+                      <strong className="text-[var(--foreground)]">
+                        Fair-Use Ingestion:{' '}
+                      </strong>
+                      {plan.fairUseIngestionAllowance}
+                    </div>
+                    <div>
+                      <strong className="text-[var(--foreground)]">
+                        Analyst Coverage:{' '}
+                      </strong>
+                      {plan.analystCoverageHours}
+                    </div>
                   </div>
                   <ul className="space-y-2.5 text-xs text-[var(--foreground)]">
                     {plan.features.map((feat) => (
@@ -766,38 +1124,106 @@ export default function LandingPage(): React.JSX.Element {
               </SurfaceCard>
             ))}
           </div>
+
+          {/* Enterprise Upgrade Banner */}
+          <SurfaceCard className="flex flex-col items-start justify-between gap-4 bg-[var(--surface-muted)] p-6 sm:flex-row sm:items-center">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <h3 className="text-base font-semibold">
+                  Need 250+ endpoints or a Dedicated Single-Tenant SIEM/SOAR Environment?
+                </h3>
+                <StatusBadge variant="info">Enterprise Custom</StatusBadge>
+              </div>
+              <p className="text-xs text-[var(--muted-foreground)]">
+                Our Enterprise tier provides isolated Wazuh Manager, Indexer,
+                and Shuffle instances, custom retention windows, and an agreed
+                contractual response SLA.
+              </p>
+            </div>
+            <Link
+              href="/contact?type=DEDICATED_ENTERPRISE"
+              className="inline-flex h-10 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 text-xs font-semibold text-[var(--foreground)] hover:bg-[var(--background)]"
+            >
+              Request Enterprise Quotation
+            </Link>
+          </SurfaceCard>
         </Container>
       </section>
 
-      {/* H. TRUST AND SECURITY SECTION */}
-      <section className="py-16 sm:py-20" aria-labelledby="trust-heading">
+      {/* 9. WHY LOGCLERK — Five Competitive Pillars */}
+      <section className="py-16 sm:py-20" aria-labelledby="why-logclerk-heading">
         <Container className="space-y-10">
           <div className="max-w-3xl space-y-3">
             <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
-              Trust &amp; Architecture Governance
+              Why Choose logClerk
             </p>
             <h2
-              id="trust-heading"
+              id="why-logclerk-heading"
               className="text-2xl font-semibold tracking-tight sm:text-3xl"
             >
-              Engineered for strict tenant isolation and verifiable control
+              Five reasons growing organizations choose logClerk over generic log hosting
             </h2>
-            <p className="text-sm text-[var(--muted-foreground)] sm:text-base">
-              Security is enforced at the architectural boundary. Privileged
-              SIEM and SOAR credentials never reach the browser, and every
-              administrative or automated action is recorded in an immutable
-              audit trail.
-            </p>
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+            {FIVE_COMPETITIVE_PILLARS.map((pillar) => (
+              <SurfaceCard key={pillar.number} className="space-y-2.5">
+                <span className="font-mono text-xs font-bold text-[var(--accent)]">
+                  PILLAR {pillar.number}
+                </span>
+                <h3 className="text-sm font-semibold text-[var(--foreground)]">
+                  {pillar.title}
+                </h3>
+                <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
+                  {pillar.description}
+                </p>
+              </SurfaceCard>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* 10. SECURITY, ARCHITECTURE & TRUST (With 5-Layer Isolation & NDPA Honesty) */}
+      <section className="py-16 sm:py-20" aria-labelledby="trust-heading">
+        <Container className="space-y-10">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="max-w-3xl space-y-3">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+                Security, Architecture &amp; Trust
+              </p>
+              <h2
+                id="trust-heading"
+                className="text-2xl font-semibold tracking-tight sm:text-3xl"
+              >
+                Verifiable security architecture powered by Wazuh SIEM, Shuffle SOAR, OpenSearch, and Vault
+              </h2>
+              <p className="text-sm text-[var(--muted-foreground)] sm:text-base">
+                For technical evaluators and security auditors: we publish our
+                exact five-layer tenant isolation model, tamper-evident audit
+                controls, and Nigeria Data Protection Act (NDPA) data-handling
+                responsibilities.
+              </p>
+            </div>
+            <Link
+              href="/security"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent)] hover:underline"
+            >
+              <span>Read full security &amp; architecture specification</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             <SurfaceCard className="space-y-2.5">
               <Lock className="h-5 w-5 text-[var(--accent)]" aria-hidden="true" />
-              <h3 className="text-sm font-semibold">Strict Tenant Isolation</h3>
+              <h3 className="text-sm font-semibold">
+                5-Layer Tenant Isolation
+              </h3>
               <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
-                Tenant context is derived strictly from authenticated
-                memberships and verified infrastructure mappings—never from
-                untrusted client payloads.
+                Enforced across (1) JWT + TenantGuard membership check, (2)
+                TenantScopedRepository DB filter, (3) Unique Wazuh agent groups,
+                (4) Isolated Vault secret paths, and (5) Signed SOAR execution
+                context.
               </p>
             </SurfaceCard>
 
@@ -807,12 +1233,12 @@ export default function LandingPage(): React.JSX.Element {
                 aria-hidden="true"
               />
               <h3 className="text-sm font-semibold">
-                MFA &amp; Granular RBAC
+                Tamper-Evident Audit Trail
               </h3>
               <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
-                TOTP Multi-Factor Authentication, short-lived access tokens with
-                refresh rotation, and role-specific permissions for Owners,
-                Security Managers, IT Admins, and Auditors.
+                Every login, MFA challenge, role update, endpoint enrollment,
+                and SOAR approval is recorded in an append-only audit ledger
+                with zero update or delete API endpoints.
               </p>
             </SurfaceCard>
 
@@ -822,12 +1248,13 @@ export default function LandingPage(): React.JSX.Element {
                 aria-hidden="true"
               />
               <h3 className="text-sm font-semibold">
-                No Arbitrary Remote Shell
+                Allowlisted SOAR &amp; Host Containment
               </h3>
               <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
-                logClerk prohibits arbitrary remote command execution. Only
-                allowlisted, parameterized Shuffle SOAR workflows can run, with
-                mandatory approval gates for high-impact actions.
+                Arbitrary remote shell commands are prohibited. Supported Windows
+                and Linux active responses (such as temporary IP blocks or host
+                route isolation) require policy authorization or explicit human
+                approval.
               </p>
             </SurfaceCard>
 
@@ -837,19 +1264,80 @@ export default function LandingPage(): React.JSX.Element {
                 aria-hidden="true"
               />
               <h3 className="text-sm font-semibold">
-                Data Minimization &amp; Privacy
+                NDPA Data Protection Controls
               </h3>
               <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
-                Aligned with Nigeria Data Protection Act (NDPA) principles:
-                application databases store normalized alert metadata while
-                secrets remain in dedicated Vault storage.
+                We implement data minimization, encrypted Vault secret storage,
+                DPA consent logging, and preserved evidence export to support
+                your Nigeria Data Protection Act (NDPA) governance obligations.
               </p>
             </SurfaceCard>
           </div>
         </Container>
       </section>
 
-      {/* I. FINAL CTA SECTION */}
+      {/* 11. PILOT EVIDENCE & CASE STUDY BENCHMARK */}
+      <section className="py-16 sm:py-20" aria-labelledby="evidence-heading">
+        <Container className="space-y-8">
+          <div className="max-w-3xl space-y-3">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+              Measured Pilot Outcomes
+            </p>
+            <h2
+              id="evidence-heading"
+              className="text-2xl font-semibold tracking-tight sm:text-3xl"
+            >
+              Validated in our multi-tenant SIEM &amp; SOAR pilot environment
+            </h2>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-3">
+            <SurfaceCard className="space-y-2">
+              <span className="font-mono text-2xl font-semibold text-[var(--accent)]">
+                48 → 1
+              </span>
+              <h3 className="text-sm font-semibold">
+                Alert Noise Reduction Ratio
+              </h3>
+              <p className="text-xs text-[var(--muted-foreground)]">
+                In tested SSH brute-force simulations, 48 rapid failed login
+                alerts from a single offending IP are correlated into 1
+                actionable incident with automated threat-intel enrichment.
+              </p>
+            </SurfaceCard>
+
+            <SurfaceCard className="space-y-2">
+              <span className="font-mono text-2xl font-semibold text-[var(--accent)]">
+                &lt; 10 Minutes
+              </span>
+              <h3 className="text-sm font-semibold">
+                First Endpoint Onboarding Time
+              </h3>
+              <p className="text-xs text-[var(--muted-foreground)]">
+                From organization registration and MFA verification to copying
+                your single-use Linux Bash or Windows PowerShell enrollment
+                command and receiving live telemetry.
+              </p>
+            </SurfaceCard>
+
+            <SurfaceCard className="space-y-2">
+              <span className="font-mono text-2xl font-semibold text-[var(--accent)]">
+                100% Isolated
+              </span>
+              <h3 className="text-sm font-semibold">
+                Adversarial Cross-Tenant Verification
+              </h3>
+              <p className="text-xs text-[var(--muted-foreground)]">
+                Every release passes automated adversarial tests verifying that
+                one customer tenant can never read, modify, or trigger workflows
+                in another customer’s environment.
+              </p>
+            </SurfaceCard>
+          </div>
+        </Container>
+      </section>
+
+      {/* 12. FINAL CTA SECTION */}
       <section className="py-16 sm:py-20" aria-labelledby="cta-heading">
         <Container>
           <SurfaceCard className="flex flex-col items-start justify-between gap-6 bg-[var(--surface-muted)] p-8 sm:p-10 lg:flex-row lg:items-center">
@@ -858,27 +1346,27 @@ export default function LandingPage(): React.JSX.Element {
                 id="cta-heading"
                 className="text-2xl font-semibold tracking-tight text-[var(--foreground)]"
               >
-                Ready to gain continuous visibility across your endpoints?
+                Ready to see your business security posture clearly?
               </h2>
               <p className="text-sm text-[var(--muted-foreground)]">
-                Create your organization on the logClerk SOC control plane or
-                speak with our engineering team about dedicated enterprise
-                deployments.
+                Book a free 30-minute security assessment with our engineers to
+                review your servers, endpoints, and log sources—or create a
+                self-service account right away.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
-              <a
-                href={`${baseSoc}/register`}
+              <Link
+                href="/contact?type=SECURITY_ASSESSMENT"
                 className="inline-flex h-11 items-center justify-center rounded-xl bg-[var(--primary)] px-6 text-sm font-semibold text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
               >
-                Get Started
-              </a>
-              <Link
-                href="/contact"
+                Get a Security Assessment
+              </Link>
+              <a
+                href={`${baseSoc}/register`}
                 className="inline-flex h-11 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] px-6 text-sm font-semibold text-[var(--foreground)] transition-colors hover:bg-[var(--surface-muted)]"
               >
-                Contact Sales
-              </Link>
+                Start Self-Service Onboarding
+              </a>
             </div>
           </SurfaceCard>
         </Container>

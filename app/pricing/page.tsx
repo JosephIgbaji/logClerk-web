@@ -1,7 +1,14 @@
 import type { Metadata } from 'next';
 import * as React from 'react';
 import Link from 'next/link';
-import { CheckCircle2, HelpCircle, ShieldCheck, Cpu } from 'lucide-react';
+import {
+  CheckCircle2,
+  Cpu,
+  Database,
+  HelpCircle,
+  ShieldCheck,
+  Users,
+} from 'lucide-react';
 import {
   Container,
   StatusBadge,
@@ -11,15 +18,22 @@ import { getWebEnv } from '@/lib/env';
 import { PRICING_PLANS } from '@/lib/pricing-data';
 
 export const metadata: Metadata = {
-  title: 'Pricing & Subscription Plans',
+  title: 'Pricing, Endpoint Definitions & Retention Tiers',
   description:
-    'Transparent subscription plans for logClerk Managed SIEM and SOAR. Compare endpoint allowances, retention policies, shared vs. dedicated infrastructure, and SOC support levels.',
+    'Transparent Naira subscription plans for logClerk Managed Security Operations. Compare Essential, Growth, Managed, and Enterprise tiers with explicit endpoint definitions, fair-use ingestion, and analyst coverage hours.',
   alternates: {
     canonical: '/pricing',
   },
 };
 
 const COMPARISON_ROWS = [
+  {
+    feature: 'Monthly Naira Subscription',
+    starter: '₦85,000 / mo',
+    business: '₦240,000 / mo',
+    professional: '₦580,000 / mo',
+    enterprise: 'Custom Quotation',
+  },
   {
     feature: 'Included Endpoint Allowance',
     starter: 'Up to 15 endpoints',
@@ -28,60 +42,60 @@ const COMPARISON_ROWS = [
     enterprise: '250+ (Custom quota)',
   },
   {
-    feature: 'Supported Operating Systems',
-    starter: 'Windows & Linux',
-    business: 'Windows & Linux',
-    professional: 'Windows & Linux',
-    enterprise: 'Windows, Linux & Custom Sources',
+    feature: 'Effective Price per Endpoint (Full Capacity)',
+    starter: '₦5,667 / endpoint',
+    business: '₦4,800 / endpoint',
+    professional: '₦3,867 / endpoint',
+    enterprise: 'Volume tiered',
+  },
+  {
+    feature: 'Fair-Use Monthly Log Ingestion',
+    starter: '25 GB / month',
+    business: '100 GB / month',
+    professional: '250 GB / month',
+    enterprise: '1 TB+ Dedicated Indexer',
+  },
+  {
+    feature: 'Searchable Hot Incident Retention',
+    starter: '30 Days searchable',
+    business: '90 Days searchable',
+    professional: '180 Days searchable',
+    enterprise: '365+ Days custom',
+  },
+  {
+    feature: 'Encrypted Cold Evidence Archive',
+    starter: '90 Days cold archive',
+    business: '180 Days cold archive',
+    professional: '365 Days cold archive',
+    enterprise: 'Multi-year custom S3',
   },
   {
     feature: 'Infrastructure Deployment Model',
     starter: 'Shared Managed Pool',
     business: 'Shared Managed Pool',
     professional: 'Shared Managed Pool',
-    enterprise: 'Dedicated Single-Tenant Pod',
+    enterprise: 'Dedicated Single-Tenant Stack',
   },
   {
-    feature: 'Alert & Incident Metadata Retention',
-    starter: '30 Days',
-    business: '90 Days',
-    professional: '180 Days',
-    enterprise: '365+ Days (Custom)',
-  },
-  {
-    feature: 'Wazuh SIEM Log & FIM Detection',
-    starter: 'Included',
-    business: 'Included',
-    professional: 'Included',
-    enterprise: 'Dedicated Manager & Indexer',
-  },
-  {
-    feature: 'Shuffle SOAR Automated Playbooks',
+    feature: 'Automated Response & Approval Gate',
     starter: 'Low-impact notifications',
     business: '3-Tier Policy Engine + Approvals',
-    professional: '3-Tier Policy Engine + Custom Thresholds',
-    enterprise: 'Dedicated Shuffle Instance & Custom Workflows',
+    professional: '3-Tier Policy Engine + Custom Policies',
+    enterprise: 'Dedicated Shuffle & Custom Playbooks',
   },
   {
-    feature: 'Human-Managed SOC Analyst Review',
+    feature: 'Human SOC Analyst Coverage Hours',
     starter: 'Self-service automated',
-    business: 'Self-service automated',
-    professional: 'Included (Escalation & Triage)',
-    enterprise: 'Dedicated SOC Analyst Coverage',
+    business: 'Self-service + Engineering Ticket Escalation',
+    professional: 'Mon–Sat 08:00–20:00 WAT + Critical On-Call',
+    enterprise: 'Agreed Contractual SLA & Dedicated Team',
   },
   {
-    feature: 'PDF & CSV Compliance Reporting',
-    starter: 'Monthly summaries',
-    business: 'On-demand & Monthly',
-    professional: 'On-demand, Monthly & Evidence Exports',
-    enterprise: 'Custom Executive & Audit Exports',
-  },
-  {
-    feature: 'Support Level',
-    starter: 'Standard Email (Business Hours)',
-    business: 'Priority Email & Ticket',
-    professional: '24/7 Critical Incident Escalation',
-    enterprise: 'Dedicated Engineering Channel',
+    feature: 'Onboarding & Custom Integration Tuning',
+    starter: 'Self-service guided tokens',
+    business: 'Standard onboarding included',
+    professional: 'Assisted workshop & policy tuning',
+    enterprise: 'Scoped deployment & custom parser project',
   },
 ] as const;
 
@@ -94,32 +108,33 @@ export default function PricingPage(): React.JSX.Element {
       <section className="py-14 sm:py-20">
         <Container className="space-y-10">
           <div className="max-w-3xl space-y-3">
-            <StatusBadge variant="info">Subscription Plans</StatusBadge>
+            <StatusBadge variant="info">Transparent Naira Pricing</StatusBadge>
             <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-              Transparent cybersecurity pricing built for predictable scaling
+              Predictable cybersecurity packages with clear operational boundaries
             </h1>
             <p className="text-base text-[var(--muted-foreground)]">
-              Every plan includes authenticated Wazuh SIEM alert ingestion,
-              tenant-isolated dashboards, TOTP Multi-Factor Authentication, and
-              immutable audit logging. Payments are processed securely via
-              Paystack.
+              No surprise USD exchange fluctuations or hidden per-alert charges.
+              Every plan includes authenticated telemetry ingestion, TOTP
+              Multi-Factor Authentication, tamper-evident audit logging, and
+              Paystack billing.
             </p>
           </div>
 
-          {/* Explicit Distinction Between Automated Monitoring & Human-Managed SOC */}
+          {/* Explicit Distinction Between Automated Monitoring & Human-Assisted SOC */}
           <div className="grid gap-6 md:grid-cols-2">
             <SurfaceCard className="space-y-2 border-l-4 border-l-[var(--accent)]">
               <div className="flex items-center gap-2">
                 <Cpu className="h-4 w-4 text-[var(--accent)]" />
                 <h2 className="text-sm font-semibold">
-                  Automated Monitoring &amp; Policy SOAR (Starter &amp; Business)
+                  Automated Detection &amp; Policy SOAR (Essential &amp; Growth)
                 </h2>
               </div>
               <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
-                Designed for internal IT and security teams. logClerk automates
-                endpoint log collection, threat correlation, and policy-driven
-                Shuffle SOAR workflows while your team reviews alerts and
-                approves high-impact containment actions in the SOC console.
+                Built for internal IT teams and MSPs. logClerk continuously
+                collects endpoint logs, correlates suspicious activity into
+                plain-English incidents, and runs pre-approved low/moderate
+                response playbooks while routing high-impact containment to your
+                approval queue.
               </p>
             </SurfaceCard>
 
@@ -127,14 +142,14 @@ export default function PricingPage(): React.JSX.Element {
               <div className="flex items-center gap-2">
                 <ShieldCheck className="h-4 w-4 text-[var(--success)]" />
                 <h2 className="text-sm font-semibold">
-                  Human-Managed SOC Analyst Services (Professional &amp; Enterprise)
+                  Analyst-Assisted Security Operations (Managed &amp; Enterprise)
                 </h2>
               </div>
               <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
-                Combines full automated SIEM/SOAR orchestration with human SOC
-                analysts who investigate high-severity incidents across your
-                queue, provide contextual remediation guidance, and escalate
-                verified threats to your administrators.
+                Adds scheduled analyst-assisted incident reviews (Mon–Sat,
+                08:00–20:00 WAT plus critical incident escalation), custom
+                response policy tuning, and quarterly security posture reviews
+                for teams that want expert guidance alongside automation.
               </p>
             </SurfaceCard>
           </div>
@@ -144,7 +159,7 @@ export default function PricingPage(): React.JSX.Element {
             {PRICING_PLANS.map((plan) => {
               const href =
                 plan.ctaHrefType === 'contact_sales'
-                  ? '/contact?subject=Enterprise%20Deployment'
+                  ? '/contact?type=DEDICATED_ENTERPRISE'
                   : `${baseSoc}/register?plan=${plan.id}`;
 
               return (
@@ -169,11 +184,14 @@ export default function PricingPage(): React.JSX.Element {
                       {plan.tagline}
                     </p>
 
-                    <div className="border-y border-[var(--border)] py-3.5">
+                    <div className="border-y border-[var(--border)] py-3.5 space-y-1">
                       <p className="font-mono text-xl font-semibold tabular-nums">
                         {plan.monthlyPriceNgn}
                       </p>
-                      <p className="mt-1 text-[11px] text-[var(--muted-foreground)]">
+                      <p className="text-[11px] font-medium text-[var(--accent)]">
+                        {plan.effectivePerEndpointNgn}
+                      </p>
+                      <p className="text-[11px] text-[var(--muted-foreground)]">
                         {plan.annualBillingNote}
                       </p>
                     </div>
@@ -186,27 +204,33 @@ export default function PricingPage(): React.JSX.Element {
                         </span>
                       </div>
                       <div>
-                        <span className="font-semibold">Retention: </span>
+                        <span className="font-semibold">Fair-Use Data: </span>
                         <span className="text-[var(--muted-foreground)]">
-                          {plan.retentionPolicy}
+                          {plan.fairUseIngestionAllowance}
                         </span>
                       </div>
                       <div>
-                        <span className="font-semibold">Infrastructure: </span>
+                        <span className="font-semibold">Searchable: </span>
                         <span className="text-[var(--muted-foreground)]">
-                          {plan.deploymentModel}
+                          {plan.searchableRetention}
                         </span>
                       </div>
                       <div>
-                        <span className="font-semibold">Operations: </span>
+                        <span className="font-semibold">Cold Archive: </span>
                         <span className="text-[var(--muted-foreground)]">
-                          {plan.monitoringModel}
+                          {plan.archiveRetention}
                         </span>
                       </div>
                       <div>
-                        <span className="font-semibold">Support: </span>
+                        <span className="font-semibold">Analyst Hours: </span>
                         <span className="text-[var(--muted-foreground)]">
-                          {plan.supportLevel}
+                          {plan.analystCoverageHours}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="font-semibold">Onboarding: </span>
+                        <span className="text-[var(--muted-foreground)]">
+                          {plan.onboardingTerms}
                         </span>
                       </div>
                     </div>
@@ -250,6 +274,84 @@ export default function PricingPage(): React.JSX.Element {
         </Container>
       </section>
 
+      {/* Commercial Definitions: Endpoint vs Log Source, Fair-Use Allowance, Searchable vs Archive Retention, Onboarding */}
+      <section className="py-14 sm:py-20" aria-labelledby="definitions-heading">
+        <Container className="space-y-8">
+          <div className="max-w-3xl space-y-2">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+              Commercial Transparency
+            </p>
+            <h2
+              id="definitions-heading"
+              className="text-2xl font-semibold tracking-tight"
+            >
+              How we define endpoints, log volume, retention, and onboarding
+            </h2>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2">
+            <SurfaceCard className="space-y-2">
+              <div className="flex items-center gap-2 text-sm font-semibold">
+                <Cpu className="h-4 w-4 text-[var(--accent)]" />
+                <span>1. What counts as an Endpoint vs. a Log Source?</span>
+              </div>
+              <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
+                One <strong>Endpoint</strong> is any single Windows or Linux
+                server, virtual machine, or workstation running a Wazuh agent
+                (1 server = 1 endpoint slot; 1 workstation = 1 endpoint slot).
+                High-volume network appliances (such as perimeter syslog
+                collectors or Domain Controllers) are sized transparently during
+                onboarding so you never face surprise unit reclassification.
+              </p>
+            </SurfaceCard>
+
+            <SurfaceCard className="space-y-2">
+              <div className="flex items-center gap-2 text-sm font-semibold">
+                <Database className="h-4 w-4 text-[var(--accent)]" />
+                <span>2. Fair-Use Log Ingestion Allowance</span>
+              </div>
+              <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
+                Each tier includes a generous monthly fair-use ingestion
+                allowance (25 GB on Essential, 100 GB on Growth, 250 GB on
+                Managed). If a misconfigured application or noisy firewall spike
+                pushes you toward 80% of your allowance, logClerk sends an
+                automated threshold alert and helps you tune noisy rules before
+                any overage fee or throttling is applied.
+              </p>
+            </SurfaceCard>
+
+            <SurfaceCard className="space-y-2">
+              <div className="flex items-center gap-2 text-sm font-semibold">
+                <HelpCircle className="h-4 w-4 text-[var(--accent)]" />
+                <span>3. Searchable Retention vs. Encrypted Cold Archive</span>
+              </div>
+              <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
+                <strong>Searchable Retention</strong> (30 / 90 / 180 days) means
+                incidents, alerts, and evidence are live-indexed and
+                immediately queryable in your SOC dashboard.{' '}
+                <strong>Cold Archive Retention</strong> (90 / 180 / 365 days)
+                stores encrypted snapshot archives in S3/MinIO object storage
+                that can be exported or restored for compliance audits.
+              </p>
+            </SurfaceCard>
+
+            <SurfaceCard className="space-y-2">
+              <div className="flex items-center gap-2 text-sm font-semibold">
+                <Users className="h-4 w-4 text-[var(--accent)]" />
+                <span>4. Standard vs. Advanced Paid Onboarding</span>
+              </div>
+              <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
+                Standard guided onboarding (generating enrollment tokens and
+                deploying Windows/Linux agents) is included free in every plan.
+                For organizations requiring custom log decoders, complex network
+                syslog routing, or bespoke Shuffle SOAR playbooks, we scope a
+                transparent one-time onboarding package upfront.
+              </p>
+            </SurfaceCard>
+          </div>
+        </Container>
+      </section>
+
       {/* Feature Comparison Table */}
       <section className="py-14 sm:py-20" aria-labelledby="comparison-heading">
         <Container className="space-y-6">
@@ -257,17 +359,17 @@ export default function PricingPage(): React.JSX.Element {
             id="comparison-heading"
             className="text-2xl font-semibold tracking-tight"
           >
-            Plan Feature &amp; Entitlement Matrix
+            Complete Plan Feature &amp; Entitlement Matrix
           </h2>
           <div className="overflow-x-auto rounded-lg border border-[var(--border)] bg-[var(--surface)]">
             <table className="w-full border-collapse text-left text-xs">
               <thead>
                 <tr className="border-b border-[var(--border)] bg-[var(--surface-muted)]">
                   <th className="p-3.5 font-semibold">Capability</th>
-                  <th className="p-3.5 font-semibold">Starter</th>
-                  <th className="p-3.5 font-semibold">Business</th>
-                  <th className="p-3.5 font-semibold">Professional</th>
-                  <th className="p-3.5 font-semibold">Enterprise</th>
+                  <th className="p-3.5 font-semibold">Essential (Starter)</th>
+                  <th className="p-3.5 font-semibold">Growth (Business)</th>
+                  <th className="p-3.5 font-semibold">Managed (Professional)</th>
+                  <th className="p-3.5 font-semibold">Enterprise Dedicated</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--border)]">
@@ -296,22 +398,23 @@ export default function PricingPage(): React.JSX.Element {
         </Container>
       </section>
 
-      {/* Subscription & Retention Governance Note */}
+      {/* Evidence Preservation on Expiry Note */}
       <section className="py-12">
         <Container>
           <SurfaceCard className="space-y-3 bg-[var(--surface-muted)]">
             <div className="flex items-center gap-2">
-              <HelpCircle className="h-4 w-4 text-[var(--accent)]" />
+              <ShieldCheck className="h-4 w-4 text-[var(--accent)]" />
               <h2 className="text-sm font-semibold">
-                Subscription Enforcement &amp; Data Retention Policy
+                Zero-Loss Forensic Evidence Preservation Policy
               </h2>
             </div>
             <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
-              Endpoint allowances and retention windows are enforced by the
-              logClerk backend control plane. If a subscription enters a past-due
-              or expired state, logClerk applies a controlled grace period and
-              does not immediately destroy existing customer security evidence,
-              allowing administrators to export reports and incident records.
+              If your subscription enters a past-due, cancelled, or expired
+              state, logClerk pauses new endpoint enrollments after a grace
+              period but <strong>never automatically deletes</strong> your
+              historical security alerts, incidents, or audit logs during your
+              retention window—allowing you to export your forensic evidence at
+              any time.
             </p>
           </SurfaceCard>
         </Container>

@@ -1,13 +1,24 @@
 export interface PricingPlan {
   id: 'starter' | 'business' | 'professional' | 'enterprise';
   name: string;
+  commercialAlias: 'Essential' | 'Growth' | 'Managed' | 'Enterprise';
   tagline: string;
   monthlyPriceNgn: string;
+  effectivePerEndpointNgn: string;
   annualBillingNote: string;
   endpointAllowance: string;
+  fairUseIngestionAllowance: string;
+  searchableRetention: string;
+  archiveRetention: string;
   retentionPolicy: string;
-  deploymentModel: 'Shared Managed Infrastructure' | 'Dedicated Security Infrastructure';
-  monitoringModel: 'Automated SIEM + Policy SOAR' | 'Automated SIEM/SOAR + Managed SOC Analyst Queue';
+  deploymentModel:
+    | 'Shared Managed Infrastructure'
+    | 'Dedicated Security Infrastructure';
+  monitoringModel:
+    | 'Automated SIEM + Policy SOAR'
+    | 'Automated SIEM/SOAR + Managed SOC Analyst Queue';
+  analystCoverageHours: string;
+  onboardingTerms: string;
   supportLevel: string;
   highlighted?: boolean;
   ctaLabel: string;
@@ -18,91 +29,130 @@ export interface PricingPlan {
 export const PRICING_PLANS: PricingPlan[] = [
   {
     id: 'starter',
-    name: 'Starter',
-    tagline: 'Essential endpoint visibility and automated threat detection for small teams.',
+    name: 'Essential (Starter)',
+    commercialAlias: 'Essential',
+    tagline:
+      'For small businesses that need clear security visibility, early warning, and monthly executive reports.',
     monthlyPriceNgn: '₦85,000 / mo',
-    annualBillingNote: 'Billed monthly or annually via Paystack',
+    effectivePerEndpointNgn: '₦5,667 / endpoint at full 15-unit capacity',
+    annualBillingNote: 'Billed monthly or annually in Naira via Paystack',
     endpointAllowance: 'Up to 15 Windows or Linux endpoints',
-    retentionPolicy: '30-day hot alert & incident metadata retention',
+    fairUseIngestionAllowance: 'Up to 25 GB / month fair-use log ingestion',
+    searchableRetention: '30-day searchable incident & alert retention',
+    archiveRetention: '90-day encrypted cold evidence archive',
+    retentionPolicy: '30-day searchable + 90-day archive retention',
     deploymentModel: 'Shared Managed Infrastructure',
     monitoringModel: 'Automated SIEM + Policy SOAR',
-    supportLevel: 'Standard email support (Business hours WAT)',
-    ctaLabel: 'Start with Starter',
+    analystCoverageHours:
+      'Self-service automated detection (No live human SOC analyst triage included)',
+    onboardingTerms: 'Self-service guided token onboarding included',
+    supportLevel: 'Standard email support (Mon–Fri, 08:00–17:00 WAT)',
+    ctaLabel: 'Start with Essential',
     ctaHrefType: 'soc_register',
     features: [
-      'Up to 15 enrolled Windows & Linux endpoints',
-      'Continuous Wazuh SIEM log & file integrity monitoring',
-      'Normalized security alert triage dashboard',
-      'Low-impact automated incident creation & email alerts',
-      'Monthly PDF & CSV security posture summary reports',
-      'Tenant-isolated access control & mandatory audit logging',
+      'Up to 15 enrolled Windows & Linux servers or workstations',
+      'Continuous automated security event & file integrity monitoring',
+      'Critical security email notifications & clear incident dashboard',
+      'Low-impact automated incident creation & IP enrichment',
+      'Monthly PDF & CSV executive security posture report',
+      '30-day searchable incident retention (90-day cold archive)',
     ],
   },
   {
     id: 'business',
-    name: 'Business',
-    tagline: 'Full SIEM correlation and policy-controlled SOAR response for growing organizations.',
+    name: 'Growth (Business)',
+    commercialAlias: 'Growth',
+    tagline:
+      'Recommended focus plan for growing businesses needing multi-signal correlation and approval-based containment.',
     monthlyPriceNgn: '₦240,000 / mo',
-    annualBillingNote: 'Billed monthly or annually via Paystack',
+    effectivePerEndpointNgn: '₦4,800 / endpoint at full 50-unit capacity',
+    annualBillingNote: 'Billed monthly or annually in Naira via Paystack',
     endpointAllowance: 'Up to 50 Windows or Linux endpoints',
-    retentionPolicy: '90-day alert, incident & report retention',
+    fairUseIngestionAllowance: 'Up to 100 GB / month fair-use log ingestion',
+    searchableRetention: '90-day searchable incident & alert retention',
+    archiveRetention: '180-day encrypted cold evidence archive',
+    retentionPolicy: '90-day searchable + 180-day archive retention',
     deploymentModel: 'Shared Managed Infrastructure',
     monitoringModel: 'Automated SIEM + Policy SOAR',
-    supportLevel: 'Priority email & ticket support',
+    analystCoverageHours:
+      'Automated 24/7 rule detection + Business-hours engineering escalation support',
+    onboardingTerms:
+      'Standard onboarding included (Paid custom integration tuning optional)',
+    supportLevel: 'Priority email & ticket support (Mon–Fri, 08:00–18:00 WAT)',
     highlighted: true,
-    ctaLabel: 'Start with Business',
+    ctaLabel: 'Start with Growth',
     ctaHrefType: 'soc_register',
     features: [
       'Up to 50 enrolled Windows & Linux endpoints',
-      'Multi-signal incident correlation & vulnerability visibility',
-      'Shuffle SOAR automated playbooks (Brute-force, Malware, FIM)',
-      '3-tier response policy engine with human approval queue',
-      'Granular team RBAC (Owner, Admin, Security Manager, Auditor)',
-      '90-day searchable retention & downloadable compliance exports',
+      'Everything in Essential plus multi-signal incident correlation',
+      'CVE vulnerability & endpoint configuration health reporting',
+      'Tested SOAR playbooks (Brute-force block, Malware triage, FIM)',
+      'Approval-based containment gate for high-impact actions',
+      '90-day searchable incident retention & team RBAC roles',
     ],
   },
   {
     id: 'professional',
-    name: 'Professional',
-    tagline: 'Advanced automated response plus human SOC analyst review for critical operations.',
+    name: 'Managed (Professional)',
+    commercialAlias: 'Managed',
+    tagline:
+      'For organizations needing scheduled analyst-assisted incident reviews, escalation guidance, and custom policies.',
     monthlyPriceNgn: '₦580,000 / mo',
-    annualBillingNote: 'Billed monthly or annually via Paystack',
+    effectivePerEndpointNgn: '₦3,867 / endpoint at full 150-unit capacity',
+    annualBillingNote: 'Billed monthly or annually in Naira via Paystack',
     endpointAllowance: 'Up to 150 Windows or Linux endpoints',
-    retentionPolicy: '180-day alert, incident & evidence retention',
+    fairUseIngestionAllowance: 'Up to 250 GB / month fair-use log ingestion',
+    searchableRetention: '180-day searchable incident & alert retention',
+    archiveRetention: '365-day encrypted cold evidence archive',
+    retentionPolicy: '180-day searchable + 365-day archive retention',
     deploymentModel: 'Shared Managed Infrastructure',
     monitoringModel: 'Automated SIEM/SOAR + Managed SOC Analyst Queue',
-    supportLevel: '24/7 critical incident escalation & SOC analyst review',
-    ctaLabel: 'Start with Professional',
+    analystCoverageHours:
+      'Analyst-assisted triage (Mon–Sat, 08:00–20:00 WAT) + On-call Critical incident escalation',
+    onboardingTerms:
+      'Assisted onboarding workshop & policy tuning included',
+    supportLevel: 'Priority SOC escalation channel & quarterly posture review',
+    ctaLabel: 'Start with Managed',
     ctaHrefType: 'soc_register',
     features: [
       'Up to 150 enrolled Windows & Linux endpoints',
-      'Human-assisted SOC analyst triage & escalation workspace',
-      'Custom response policy thresholds & approval workflows',
-      'Endpoint group segmentation & vulnerability tracking',
-      '180-day retention with encrypted evidence storage',
-      'Dedicated onboarding session & quarterly posture review',
+      'Everything in Growth plus scheduled analyst-assisted incident reviews',
+      'Direct incident escalation & remediation guidance from SOC engineers',
+      'Custom response policy thresholds & endpoint group segmentation',
+      'Quarterly executive security posture review session',
+      '180-day searchable retention + 365-day encrypted evidence archive',
     ],
   },
   {
     id: 'enterprise',
-    name: 'Enterprise',
-    tagline: 'Single-tenant dedicated Wazuh & Shuffle infrastructure for regulated institutions.',
-    monthlyPriceNgn: 'Custom Pricing',
-    annualBillingNote: 'Annual contract with custom capacity allocation',
-    endpointAllowance: '250+ endpoints with custom resource quotas',
-    retentionPolicy: '365-day+ custom retention & dedicated snapshots',
+    name: 'Enterprise Dedicated',
+    commercialAlias: 'Enterprise',
+    tagline:
+      'Dedicated single-tenant SIEM/SOAR environment, custom integrations, and agreed SLA for regulated institutions.',
+    monthlyPriceNgn: 'Custom Quotation',
+    effectivePerEndpointNgn: 'Custom volume tiering (250+ endpoints & log sources)',
+    annualBillingNote: 'Annual contract with custom capacity & SLA schedule',
+    endpointAllowance: '250+ endpoints, servers & custom network log sources',
+    fairUseIngestionAllowance: '1 TB+ / month custom dedicated indexer capacity',
+    searchableRetention: '365-day+ custom searchable retention',
+    archiveRetention: 'Multi-year customer-controlled S3 archive snapshots',
+    retentionPolicy: '365-day+ custom searchable & multi-year archive',
     deploymentModel: 'Dedicated Security Infrastructure',
     monitoringModel: 'Automated SIEM/SOAR + Managed SOC Analyst Queue',
-    supportLevel: 'Dedicated security engineering channel & custom SLA',
-    ctaLabel: 'Contact Enterprise Sales',
+    analystCoverageHours:
+      'Agreed contractual SLA coverage & dedicated security engineering team',
+    onboardingTerms:
+      'Scoped enterprise deployment, custom parser & playbook onboarding project',
+    supportLevel: 'Dedicated Technical Account Manager & custom SLA',
+    ctaLabel: 'Request Enterprise Quotation',
     ctaHrefType: 'contact_sales',
     features: [
-      'Dedicated Wazuh Manager, Wazuh Indexer & Shuffle SOAR instances',
+      'Dedicated single-tenant Wazuh Manager, Indexer & Shuffle SOAR stack',
       'Isolated per-customer Vault secret namespace & backup policy',
-      'Custom endpoint capacity, ingestion quotas & retention',
-      'Managed SOC analyst coverage with audited support access',
-      'Custom SOAR workflow integration & private network peering',
-      'Executive & regulatory reporting exports',
+      'Custom retention windows & network/firewall/cloud integrations',
+      'Custom security policies & agreed incident response SLA',
+      'Dedicated service, onboarding & support arrangements',
+      'Executive, board & regulatory audit evidence exports',
     ],
   },
 ];

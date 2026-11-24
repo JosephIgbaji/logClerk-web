@@ -25,25 +25,44 @@ export function SiteFooter({
               <span>logClerk</span>
             </Link>
             <p className="max-w-sm text-sm text-[var(--muted-foreground)]">
-              Managed cybersecurity, continuous threat detection, and policy-driven
-              automated incident response powered by Wazuh SIEM and Shuffle SOAR.
+              Managed Security Operations for growing businesses. Continuous
+              threat detection, understandable incident reporting, and
+              policy-controlled response—without the cost of building an
+              in-house SOC.
             </p>
             <p className="text-xs text-[var(--muted-foreground)]">
-              Built for organizations in Nigeria, across Africa, and globally.
+              Built for SMEs, technology teams, and IT service providers in
+              Nigeria and across Africa.
             </p>
           </div>
 
           <div className="space-y-2.5">
             <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--foreground)]">
-              Platform
+              Platform &amp; Partners
             </h2>
             <ul className="space-y-2 text-sm text-[var(--muted-foreground)]">
               <li>
                 <Link
-                  href="/#product"
+                  href="/#platform"
                   className="hover:text-[var(--foreground)] transition-colors"
                 >
-                  Capabilities
+                  How logClerk Protects You
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/integrations"
+                  className="hover:text-[var(--foreground)] transition-colors"
+                >
+                  Integrations Directory
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/partners"
+                  className="hover:text-[var(--foreground)] transition-colors"
+                >
+                  MSP &amp; IT Partners
                 </Link>
               </li>
               <li>
@@ -59,24 +78,8 @@ export function SiteFooter({
                   href="/pricing"
                   className="hover:text-[var(--foreground)] transition-colors"
                 >
-                  Pricing &amp; Plans
+                  Pricing &amp; Definitions
                 </Link>
-              </li>
-              <li>
-                <a
-                  href={`${baseSoc}/register`}
-                  className="hover:text-[var(--foreground)] transition-colors"
-                >
-                  Create Account
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`${baseSoc}/login`}
-                  className="hover:text-[var(--foreground)] transition-colors"
-                >
-                  SOC Control Plane Sign In
-                </a>
               </li>
             </ul>
           </div>
@@ -123,7 +126,7 @@ export function SiteFooter({
                   href="/resources"
                   className="hover:text-[var(--foreground)] transition-colors"
                 >
-                  Developer Resources
+                  Sample Reports &amp; Guides
                 </Link>
               </li>
             </ul>
@@ -131,15 +134,23 @@ export function SiteFooter({
 
           <div className="space-y-2.5">
             <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--foreground)]">
-              Trust, Legal &amp; Contact
+              Trust, Legal &amp; Access
             </h2>
             <ul className="space-y-2 text-sm text-[var(--muted-foreground)]">
+              <li>
+                <Link
+                  href="/contact?type=SECURITY_ASSESSMENT"
+                  className="font-semibold text-[var(--accent)] hover:underline"
+                >
+                  Get a Security Assessment
+                </Link>
+              </li>
               <li>
                 <Link
                   href="/security"
                   className="hover:text-[var(--foreground)] transition-colors"
                 >
-                  Security Architecture
+                  Security, NDPA &amp; Disclosure
                 </Link>
               </li>
               <li>
@@ -159,22 +170,26 @@ export function SiteFooter({
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/contact"
+                <a
+                  href={`${baseSoc}/login`}
                   className="hover:text-[var(--foreground)] transition-colors"
                 >
-                  Contact &amp; Sales Enquiry
-                </Link>
+                  SOC Control Plane Sign In →
+                </a>
               </li>
             </ul>
           </div>
         </div>
 
         <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-[var(--border)] pt-6 text-xs text-[var(--muted-foreground)] sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} logClerk Technologies. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} logClerk Technologies. All rights
+            reserved. Vulnerability disclosure:{' '}
+            <code className="font-mono">security@logclerk.dev</code>
+          </p>
           <div className="flex flex-wrap items-center gap-4">
             <a
-              href="https://github.com/logclerk"
+              href="https://github.com/JosephIgbaji/logClerk-web"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-[var(--foreground)] transition-colors"

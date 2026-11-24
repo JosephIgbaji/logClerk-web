@@ -27,19 +27,27 @@ describe('logClerk-web Layer 2 Public Website & Documentation', () => {
     expect(env.NEXT_PUBLIC_API_BASE_URL).toBe('http://localhost:4000/v1');
   });
 
-  it('provides all 4 subscription plans distinguishing automated vs human-managed SOC', () => {
+  it('provides all 4 subscription plans distinguishing automated vs human-managed SOC and commercial transparency fields', () => {
     expect(PRICING_PLANS.map((p) => p.id)).toEqual([
       'starter',
       'business',
       'professional',
       'enterprise',
     ]);
+    expect(PRICING_PLANS.map((p) => p.commercialAlias)).toEqual([
+      'Essential',
+      'Growth',
+      'Managed',
+      'Enterprise',
+    ]);
     const starter = PRICING_PLANS.find((p) => p.id === 'starter');
     const professional = PRICING_PLANS.find((p) => p.id === 'professional');
     expect(starter?.monitoringModel).toBe('Automated SIEM + Policy SOAR');
+    expect(starter?.fairUseIngestionAllowance).toContain('25 GB');
     expect(professional?.monitoringModel).toBe(
       'Automated SIEM/SOAR + Managed SOC Analyst Queue',
     );
+    expect(professional?.analystCoverageHours).toContain('WAT');
   });
 
   it('contains all 14 required documentation articles and supports search', () => {

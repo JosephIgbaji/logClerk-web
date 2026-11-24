@@ -13,7 +13,7 @@ export function ContactForm(): React.JSX.Element {
     fullName: '',
     workEmail: '',
     organizationName: '',
-    enquiryType: 'GENERAL_SALES',
+    enquiryType: 'SECURITY_ASSESSMENT',
     estimatedEndpoints: '16_50',
     message: '',
     websiteHoneypot: '',
@@ -242,13 +242,23 @@ export function ContactForm(): React.JSX.Element {
               }
               className="h-9 w-full rounded-md border border-[var(--input)] bg-[var(--surface)] px-3 text-xs text-[var(--foreground)]"
             >
-              <option value="GENERAL_SALES">General Sales &amp; Plans</option>
-              <option value="DEDICATED_ENTERPRISE">
-                Dedicated Enterprise Pod
+              <option value="SECURITY_ASSESSMENT">
+                Book a Free Security Assessment
               </option>
-              <option value="MANAGED_SOC">Managed SOC Analyst Services</option>
+              <option value="GENERAL_SALES">
+                General Sales &amp; Subscription Plans
+              </option>
+              <option value="MSP_PARTNER">
+                MSP / IT Service Provider Partnership
+              </option>
+              <option value="DEDICATED_ENTERPRISE">
+                Dedicated Enterprise Environment
+              </option>
+              <option value="MANAGED_SOC">
+                Managed SOC Analyst Services
+              </option>
               <option value="TECHNICAL_SUPPORT">
-                Technical Architecture Question
+                Technical Architecture or Disclosure
               </option>
             </select>
           </div>
