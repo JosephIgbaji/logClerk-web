@@ -101,7 +101,7 @@ export default function OpenGraphImage(): ImageResponse {
         >
           <span>Windows • Linux • Active Directory • Firewalls • Cloud</span>
           <span style={{ color: '#F4F6F8', fontWeight: 600 }}>
-            Predictable Naira Tiers from ₦85,000 / mo
+            Predictable Naira Tiers from NGN 85,000 / mo
           </span>
         </div>
       </div>
