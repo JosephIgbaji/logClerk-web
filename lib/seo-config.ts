@@ -28,6 +28,9 @@ export const CORE_SERVICE_SEO_KEYWORDS: string[] = [
   'NDPA 2023 security monitoring and audit logging',
   'fintech cybersecurity compliance Nigeria',
   'affordable SOC for small business in Naira',
+  'AI security analyst and threat hunting Nigeria',
+  'AI security copilot for SMEs and MSPs',
+  'human-approved AI incident response SOAR',
 ];
 
 export const COMPETITOR_ALTERNATIVE_SEO_KEYWORDS: string[] = [
@@ -114,9 +117,9 @@ export const COMPETITOR_COMPARISON_MATRIX: CompetitorComparisonRow[] = [
     pricingModel:
       'Predictable Naira (₦85,000 – ₦580,000/mo) via Paystack with clear endpoint & fair-use data tiers',
     whoMonitorsAndResponds:
-      'Continuous automated detection, correlated plain-English incidents, and 3-tier approval-gated SOAR containment (plus analyst-assisted reviews on Managed & Enterprise)',
+      'Continuous automated detection, AI-assisted incident triage & correlation, evidence-first investigations, and 3-tier approval-gated SOAR containment (plus analyst-assisted reviews on Managed & Enterprise)',
     logClerkAdvantage:
-      'Built specifically for Nigerian & African SMEs and MSPs with Naira billing, Wazuh + Shuffle orchestration out of the box, and 5-layer tenant isolation.',
+      'Built specifically for Nigerian & African SMEs and MSPs with Naira billing, Wazuh + Shuffle orchestration, tenant-scoped AI Security Copilot & bounded threat hunting, and 5-layer isolation.',
   },
   {
     provider: 'Wazuh Cloud (Hosted SIEM)',
@@ -180,6 +183,12 @@ export const LANDING_FAQ_ITEMS = [
     answer:
       'Yes. logClerk includes native multi-organization membership switching, 5-layer tenant isolation, partner role assignments, and downloadable monthly executive PDF reports so IT providers can deliver managed security operations to dozens of SME clients without ever mixing client data.',
   },
+  {
+    question:
+      'What do logClerk AI Security Copilot, AI Security Analyst, and AI Threat Hunting actually do?',
+    answer:
+      'The AI Security Analyst enriches prioritized incidents with evidence-first findings, hypotheses, limitations, and MITRE ATT&CK context; the tenant-scoped Security Copilot answers plain-English security questions using 9 read-only allowlisted tools; and AI Threat Hunting converts natural-language requests into bounded, validated security searches. Deterministic SIEM rules remain intact, and high-impact containment actions still require explicit human approval.',
+  },
 ];
 
 /**
@@ -237,14 +246,14 @@ export function buildGlobalJsonLdGraph() {
           'Windows Server, Windows 11, Ubuntu Linux, Debian, RHEL, Proxmox VE, Cloud Web',
         url: SITE_URL,
         description:
-          'Managed Security Operations service for growing businesses and MSPs. Continuous threat detection, plain-English incident correlation, and approval-gated automated response powered by Wazuh SIEM and Shuffle SOAR.',
+          'Managed Security Operations service for growing businesses and MSPs. Continuous threat detection, evidence-first AI security investigations, tenant-scoped Copilot Q&A, bounded threat hunting, and approval-gated automated response powered by Wazuh SIEM and Shuffle SOAR.',
         featureList: [
           'Continuous Windows and Linux endpoint & server security monitoring',
-          '48-to-1 alert noise reduction and plain-English incident correlation',
-          '3-tier policy-controlled Shuffle SOAR automated response with human approval gates',
-          'Active Directory, Proxmox VE, and RFC 5424 Syslog monitoring',
-          '5-layer multi-tenant isolation for SMEs and Managed Service Providers (MSPs)',
-          'Monthly executive PDF and CSV security posture and CVE vulnerability reports',
+          '48-to-1 alert noise reduction, AI alert triage & evidence-first incident investigations',
+          'Tenant-scoped AI Security Copilot & bounded natural-language Threat Hunting',
+          'Deterministic 8-dimension security posture advisor & 7 exportable AI security reports',
+          '3-tier policy-controlled Shuffle SOAR & human-approved AI response recommendations',
+          '5-layer multi-tenant isolation & private-hosted Enterprise AI model routing',
         ],
         offers: {
           '@type': 'AggregateOffer',

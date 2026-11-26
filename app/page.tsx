@@ -2,6 +2,7 @@ import * as React from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
+  Bot,
   Building2,
   CheckCircle2,
   ChevronRight,
@@ -9,6 +10,7 @@ import {
   Cloud,
   Code2,
   Cpu,
+  Crosshair,
   EyeOff,
   FileCheck,
   FileText,
@@ -23,6 +25,7 @@ import {
   Shield,
   ShieldAlert,
   ShieldCheck,
+  Sparkles,
   Users,
   Workflow,
 } from 'lucide-react';
@@ -1183,6 +1186,136 @@ export default function LandingPage(): React.JSX.Element {
                 </p>
               </SurfaceCard>
             ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* 9.5 AI-FIRST SECURITY OPERATIONS (Governed, Evidence-First & Human-Approved) */}
+      <section
+        id="ai-operations"
+        className="bg-[var(--surface-muted)]/35 py-16 sm:py-20"
+        aria-labelledby="ai-operations-heading"
+      >
+        <Container className="space-y-10">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="max-w-3xl space-y-3">
+              <StatusBadge variant="info">
+                Governed AI-First SOC Capabilities
+              </StatusBadge>
+              <h2
+                id="ai-operations-heading"
+                className="text-2xl font-semibold tracking-tight sm:text-3xl"
+              >
+                AI-assisted investigation, Copilot Q&amp;A, threat hunting, and
+                posture reporting — without losing human control
+              </h2>
+              <p className="text-sm text-[var(--muted-foreground)] sm:text-base">
+                logClerk augments deterministic Wazuh SIEM rules and Shuffle SOAR
+                with an evidence-first AI operations layer. Models never access
+                raw databases, host shells, or cross-tenant data, and never
+                isolate systems autonomously.
+              </p>
+            </div>
+            <Link
+              href="/docs/ai-security-analyst-and-copilot"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent)] hover:underline"
+            >
+              Read AI Architecture Docs{' '}
+              <ChevronRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <SurfaceCard className="space-y-2.5">
+              <div className="flex items-center gap-2 text-[var(--accent)]">
+                <Sparkles className="h-4 w-4" aria-hidden="true" />
+                <h3 className="text-sm font-semibold text-[var(--foreground)]">
+                  Evidence-First AI Security Analyst &amp; Alert Triage
+                </h3>
+              </div>
+              <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
+                Automatically investigates prioritized incidents and alerts
+                with source-linked evidence, clear findings, explicit
+                hypotheses, known limitations, and MITRE ATT&amp;CK context—never
+                suppressing deterministic SIEM rules.
+              </p>
+            </SurfaceCard>
+
+            <SurfaceCard className="space-y-2.5">
+              <div className="flex items-center gap-2 text-[var(--accent)]">
+                <Bot className="h-4 w-4" aria-hidden="true" />
+                <h3 className="text-sm font-semibold text-[var(--foreground)]">
+                  Tenant-Scoped AI Security Copilot
+                </h3>
+              </div>
+              <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
+                Ask plain-English questions across your endpoints and
+                incidents. Copilot separates observed facts from hypotheses and
+                operates strictly through 9 read-only allowlisted internal
+                tools bound to your tenant.
+              </p>
+            </SurfaceCard>
+
+            <SurfaceCard className="space-y-2.5">
+              <div className="flex items-center gap-2 text-[var(--accent)]">
+                <Crosshair className="h-4 w-4" aria-hidden="true" />
+                <h3 className="text-sm font-semibold text-[var(--foreground)]">
+                  Bounded AI Threat Hunting
+                </h3>
+              </div>
+              <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
+                Converts natural-language hunt goals into structured,
+                field-validated searches with enforced time-range and result
+                bounds—blocking arbitrary Indexer API queries—with JSON, CSV, and
+                Markdown exports.
+              </p>
+            </SurfaceCard>
+
+            <SurfaceCard className="space-y-2.5">
+              <div className="flex items-center gap-2 text-[var(--accent)]">
+                <Workflow className="h-4 w-4" aria-hidden="true" />
+                <h3 className="text-sm font-semibold text-[var(--foreground)]">
+                  AI-Assisted Incident Correlation
+                </h3>
+              </div>
+              <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
+                Evaluates alert sequences, asset criticality, IPs, accounts, and
+                evidence similarity to recommend merging related alerts or
+                linking incidents—always queued for human review on uncertain
+                cases.
+              </p>
+            </SurfaceCard>
+
+            <SurfaceCard className="space-y-2.5">
+              <div className="flex items-center gap-2 text-[var(--accent)]">
+                <FileText className="h-4 w-4" aria-hidden="true" />
+                <h3 className="text-sm font-semibold text-[var(--foreground)]">
+                  Deterministic Posture Advisor &amp; 7 AI Reports
+                </h3>
+              </div>
+              <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
+                Computes an 8-dimension security posture score from real
+                telemetry (coverage, CVEs, incidents, verified backups,
+                remediation), paired with 7 configurable executive and incident
+                reports. AI explains gaps without fabricating metrics or false
+                compliance claims.
+              </p>
+            </SurfaceCard>
+
+            <SurfaceCard className="space-y-2.5">
+              <div className="flex items-center gap-2 text-[var(--accent)]">
+                <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                <h3 className="text-sm font-semibold text-[var(--foreground)]">
+                  Approval-Gated Response &amp; Quality Evaluation
+                </h3>
+              </div>
+              <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
+                Policy-checked recommendations across 7 response types require
+                explicit human approval before Shuffle containment on
+                high-impact actions. Versioned datasets, release gates, and
+                strict PII/secret redaction prevent unreviewed model drift.
+              </p>
+            </SurfaceCard>
           </div>
         </Container>
       </section>

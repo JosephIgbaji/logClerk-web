@@ -174,11 +174,10 @@ export default function PricingPage(): React.JSX.Element {
               return (
                 <SurfaceCard
                   key={plan.id}
-                  className={`flex flex-col justify-between space-y-6 ${
-                    plan.highlighted
-                      ? 'border-[var(--accent)] ring-1 ring-[var(--accent)]'
-                      : ''
-                  }`}
+                  className={`flex flex-col justify-between space-y-6 ${plan.highlighted
+                    ? 'border-[var(--accent)] ring-1 ring-[var(--accent)]'
+                    : ''
+                    }`}
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between gap-2">
@@ -267,11 +266,10 @@ export default function PricingPage(): React.JSX.Element {
                   ) : (
                     <a
                       href={href}
-                      className={`inline-flex h-10 w-full items-center justify-center rounded-md px-4 text-xs font-semibold transition-opacity hover:opacity-90 ${
-                        plan.highlighted
-                          ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
-                          : 'border border-[var(--border)] bg-[var(--surface-muted)] text-[var(--foreground)]'
-                      }`}
+                      className={`inline-flex h-10 w-full items-center justify-center rounded-md px-4 text-xs font-semibold transition-opacity hover:opacity-90 ${plan.highlighted
+                        ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+                        : 'border border-[var(--border)] bg-[var(--surface-muted)] text-[var(--foreground)]'
+                        }`}
                     >
                       {plan.ctaLabel}
                     </a>

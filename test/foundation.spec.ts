@@ -57,7 +57,7 @@ describe('logClerk-web Layer 2 Public Website & Documentation', () => {
     expect(professional?.analystCoverageHours).toContain('WAT');
   });
 
-  it('contains all 14 required documentation articles and supports search', () => {
+  it('contains all 17 required documentation articles including AI guides and supports search', () => {
     const requiredSlugs = [
       'getting-started',
       'account-registration',
@@ -72,9 +72,12 @@ describe('logClerk-web Layer 2 Public Website & Documentation', () => {
       'subscription-management',
       'api-documentation',
       'integration-guides',
+      'ai-security-analyst-and-copilot',
+      'ai-threat-hunting-and-posture',
+      'ai-response-governance-and-evaluation',
       'faq',
     ];
-    expect(DOCS_ARTICLES).toHaveLength(14);
+    expect(DOCS_ARTICLES).toHaveLength(17);
     for (const slug of requiredSlugs) {
       expect(getDocBySlug(slug)).toBeDefined();
     }
@@ -82,6 +85,9 @@ describe('logClerk-web Layer 2 Public Website & Documentation', () => {
     const soarMatches = searchDocsCatalog('Shuffle SOAR');
     expect(soarMatches.length).toBeGreaterThan(0);
     expect(soarMatches.some((d) => d.slug === 'automated-response')).toBe(true);
+
+    const aiMatches = searchDocsCatalog('Copilot');
+    expect(aiMatches.some((d) => d.slug === 'ai-security-analyst-and-copilot')).toBe(true);
   });
 
   it('validates contact enquiries and rejects invalid emails or bot honeypots', () => {

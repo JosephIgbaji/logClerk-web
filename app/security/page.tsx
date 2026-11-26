@@ -46,7 +46,7 @@ export default function SecurityPage(): React.JSX.Element {
             1. Simplified End-to-End Security Architecture
           </h2>
           <pre className="overflow-x-auto rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4 font-mono text-[11px] leading-relaxed text-[var(--foreground)]">
-{`[Customer Windows / Linux Endpoints & Syslog Sources]
+            {`[Customer Windows / Linux Endpoints & Syslog Sources]
         │  (TLS Encrypted Telemetry + Short-Lived Single-Use Enrollment Token)
         ▼
 [Wazuh SIEM Manager & OpenSearch Indexer (Tenant Agent Group / Dedicated Pod)]
@@ -182,6 +182,54 @@ export default function SecurityPage(): React.JSX.Element {
               . We acknowledge receipt within 24 hours and publish remediation
               summaries for verified findings.
             </p>
+          </SurfaceCard>
+
+          <SurfaceCard className="space-y-3">
+            <h2 className="text-base font-semibold">
+              7. AI Governance, Prompt-Injection Defense &amp; Human Approval Gates
+            </h2>
+            <p className="text-sm leading-relaxed text-[var(--muted-foreground)]">
+              AI-assisted triage, investigations, Copilot Q&amp;A, threat
+              hunting, and response recommendations run through a fail-closed
+              control plane—never giving language models direct database,
+              Indexer API, host shell, Docker, or Vault credential access:
+            </p>
+            <ul className="space-y-1.5 text-sm text-[var(--muted-foreground)]">
+              <li>
+                •{' '}
+                <strong className="text-[var(--foreground)]">
+                  Allowlisted, Sealed Tool Execution:
+                </strong>{' '}
+                AI workflows may invoke only 9 strictly scoped read/advisory
+                tools bound to a server-verified tenant context. Cross-tenant
+                IDs and client-forged permission flags are rejected.
+              </li>
+              <li>
+                •{' '}
+                <strong className="text-[var(--foreground)]">
+                  Telemetry Isolation &amp; Egress Redaction:
+                </strong>{' '}
+                Endpoint logs are wrapped inside{' '}
+                <code className="font-mono text-xs text-[var(--foreground)]">
+                  &lt;untrusted_telemetry&gt;
+                </code>{' '}
+                delimiters to neutralize prompt-injection strings, while API
+                keys, Bearer tokens, private keys, and sensitive PII are
+                scrubbed before model inference.
+              </li>
+              <li>
+                •{' '}
+                <strong className="text-[var(--foreground)]">
+                  Human-Gated Containment &amp; Non-Mutating Evaluation:
+                </strong>{' '}
+                High-impact containment actions (such as endpoint isolation or
+                account disablement) require explicit human approval and valid
+                source evidence before Shuffle execution. Customer security logs
+                are never used for shared model training without explicit
+                written authorization, and Enterprise tenants may enforce
+                private-hosted model routing.
+              </li>
+            </ul>
           </SurfaceCard>
         </div>
       </Container>

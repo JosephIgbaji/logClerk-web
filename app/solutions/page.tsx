@@ -44,9 +44,9 @@ const SOLUTIONS_LIST = [
       'logClerk provides an instant, multi-tenant managed Wazuh and Shuffle environment. Enroll Windows and Linux endpoints in minutes using short-lived tokens and receive clear email notifications and monthly executive summaries.',
     capabilities: [
       'Guided Windows & Linux agent enrollment without manual SIEM server setup',
-      'Automated brute-force and unauthorized file change detection',
+      'Automated brute-force, unauthorized file change detection & AI alert triage',
       'Predictable NGN subscription billing via Paystack',
-      'Clear monthly PDF security posture summaries',
+      'Deterministic 8-dimension posture baseline & monthly PDF security summaries',
     ],
   },
   {
@@ -60,9 +60,9 @@ const SOLUTIONS_LIST = [
       'logClerk monitors SSH authentication logs, sudo escalations, critical file integrity (FIM), and installed package CVEs across Linux and Windows fleets, correlating related alerts into actionable incidents.',
     capabilities: [
       'Linux & Windows file integrity monitoring (FIM) on critical configuration paths',
-      'Package vulnerability (CVE) inventory per endpoint',
-      'Role-based access for Security Managers, IT Administrators, and Auditors',
-      '3-tier Shuffle SOAR automation with human approval gates for production servers',
+      'Package vulnerability (CVE) inventory & AI Security Analyst investigations',
+      'Tenant-scoped AI Security Copilot & bounded natural-language Threat Hunting',
+      '3-tier Shuffle SOAR & policy-gated AI response recommendations with human approval',
     ],
   },
   {
@@ -75,10 +75,10 @@ const SOLUTIONS_LIST = [
     solution:
       'logClerk enforces TOTP Multi-Factor Authentication, granular permission checks, and an append-only audit trail recording every login, role change, policy update, and incident containment action.',
     capabilities: [
-      'Immutable AuditLog for all administrative and SOAR response actions',
-      'Dedicated Auditor role with read-only access to reports and audit logs',
-      'Mandatory human approval workflow before high-impact endpoint isolation',
-      'Downloadable PDF & CSV incident and vulnerability reports',
+      'Immutable AuditLog & ai_decision_audit_logs for administrative and AI recommendations',
+      'Dedicated Auditor role with read-only access to reports, posture trends, and audit logs',
+      'Mandatory human approval workflow before high-impact endpoint isolation or response actions',
+      'Downloadable PDF, CSV, JSON, and Markdown incident, posture, and threat-hunt reports',
     ],
   },
   {
@@ -108,8 +108,8 @@ const SOLUTIONS_LIST = [
       'logClerk provisions dedicated Wazuh Manager, Wazuh Indexer, and Shuffle SOAR environments mapped exclusively to your organization, managed seamlessly through the centralized logClerk control plane.',
     capabilities: [
       'Dedicated Wazuh Manager, Wazuh Indexer & Shuffle SOAR instances',
-      'Customer-specific Vault secret paths and snapshot backup policies',
-      'Managed SOC Analyst workspace support with fully audited support access',
+      'Private-hosted AI model routing (RESTRICTED_PRIVATE_ONLY) & zero unconsented shared training',
+      'Managed SOC Analyst workspace support with fully audited support access & AI evaluation gates',
       'Custom endpoint allowances, log retention windows, and private network connectivity',
     ],
   },

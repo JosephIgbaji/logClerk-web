@@ -12,11 +12,11 @@ export interface PricingPlan {
   archiveRetention: string;
   retentionPolicy: string;
   deploymentModel:
-    | 'Shared Managed Infrastructure'
-    | 'Dedicated Security Infrastructure';
+  | 'Shared Managed Infrastructure'
+  | 'Dedicated Security Infrastructure';
   monitoringModel:
-    | 'Automated SIEM + Policy SOAR'
-    | 'Automated SIEM/SOAR + Managed SOC Analyst Queue';
+  | 'Automated SIEM + Policy SOAR'
+  | 'Automated SIEM/SOAR + Managed SOC Analyst Queue';
   analystCoverageHours: string;
   onboardingTerms: string;
   supportLevel: string;
@@ -55,6 +55,8 @@ export const PRICING_PLANS: PricingPlan[] = [
       'Critical security email notifications & clear incident dashboard',
       'Low-impact automated incident creation & IP enrichment',
       'Monthly PDF & CSV executive security posture report',
+      'AI alert triage summaries & 500k monthly AI tokens',
+      'Deterministic security posture baseline (8 telemetry dimensions)',
       '30-day searchable incident retention (90-day cold archive)',
     ],
   },
@@ -88,6 +90,8 @@ export const PRICING_PLANS: PricingPlan[] = [
       'CVE vulnerability & endpoint configuration health reporting',
       'Tested SOAR playbooks (Brute-force block, Malware triage, FIM)',
       'Approval-based containment gate for high-impact actions',
+      'AI Security Analyst investigations, advisory correlation & AI Copilot',
+      'Bounded natural-language Threat Hunting & 7 AI security reports (2.5M AI tokens/mo)',
       '90-day searchable incident retention & team RBAC roles',
     ],
   },
@@ -120,6 +124,8 @@ export const PRICING_PLANS: PricingPlan[] = [
       'Direct incident escalation & remediation guidance from SOC engineers',
       'Custom response policy thresholds & endpoint group segmentation',
       'Quarterly executive security posture review session',
+      'Full AI Response Recommendation & human-approval engine (10M AI tokens/mo)',
+      'Custom-threshold deterministic posture advisor & MITRE-mapped AI briefs',
       '180-day searchable retention + 365-day encrypted evidence archive',
     ],
   },
@@ -152,6 +158,8 @@ export const PRICING_PLANS: PricingPlan[] = [
       'Custom retention windows & network/firewall/cloud integrations',
       'Custom security policies & agreed incident response SLA',
       'Dedicated service, onboarding & support arrangements',
+      'Private-hosted AI model routing (RESTRICTED_PRIVATE_ONLY, 50M+ AI tokens/mo)',
+      'AI evaluation feedback governance & zero unconsented shared model training',
       'Executive, board & regulatory audit evidence exports',
     ],
   },

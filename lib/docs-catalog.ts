@@ -295,19 +295,86 @@ export const DOCS_ARTICLES: DocArticle[] = [
     ],
   },
   {
+    slug: 'ai-security-analyst-and-copilot',
+    title: 'AI Security Analyst, Alert Triage & Security Copilot',
+    category: 'Security Operations',
+    summary:
+      'How logClerk combines deterministic SIEM rules with evidence-first AI investigations, advisory incident correlation, and a tenant-scoped conversational Security Copilot.',
+    sections: [
+      {
+        heading: 'Evidence-first investigations without replacing SIEM rules',
+        body: 'Deterministic Wazuh correlation rules remain the foundation of threat detection. The AI Alert Triage and AI Security Analyst pipelines enrich prioritized alerts and incidents with validated evidence references, observed findings, explicit hypotheses, known limitations, and MITRE ATT&CK technique context—never suppressing raw security alerts.',
+      },
+      {
+        heading: 'AI-assisted incident correlation (advisory only)',
+        body: 'The correlation engine evaluates alert sequences, asset identity, account identity, event categories, verified criticality, and indicator similarity to recommend merging alerts, linking related incidents, or requesting human review. High-impact or uncertain relationships never trigger silent destructive merges.',
+      },
+      {
+        heading: 'Tenant-scoped Security Copilot',
+        body: 'Authorized team members can ask questions in plain English—such as "Which endpoints require attention?" or "Explain this incident." Copilot operates strictly through 9 allowlisted, read-only internal tools sealed per tenant, separates observed facts from hypotheses and recommendations, and links directly to source evidence.',
+      },
+    ],
+  },
+  {
+    slug: 'ai-threat-hunting-and-posture',
+    title: 'AI Threat Hunting, Deterministic Posture & 7 Security Reports',
+    category: 'Security Operations',
+    summary:
+      'Run natural-language threat hunts safely through validated query bounds, track an 8-dimension deterministic security posture score, and export executive reports.',
+    sections: [
+      {
+        heading: 'Bounded 11-step AI Threat Hunting',
+        body: 'When an analyst describes a hunt goal—such as unusual administrator logins or unexpected execution on a server—logClerk translates the request into a structured, tenant-scoped query with strict time-window and result-count limits. Arbitrary database queries, wildcards across tenants, and raw Indexer API access are blocked before execution. Findings export to JSON, CSV, and Markdown.',
+      },
+      {
+        heading: 'Deterministic Security Posture Advisor',
+        body: 'logClerk calculates your posture score deterministically from real telemetry inputs—monitoring coverage, vulnerability findings, active incidents, asset criticality, verified backup evidence, identity telemetry, and remediation status. AI explains score changes and prioritizes remediation steps, and is strictly blocked from inventing scores or claiming uncertified regulatory compliance.',
+      },
+      {
+        heading: 'Seven configurable AI security reports',
+        body: 'Generate Daily Security Briefings, Weekly Operations Summaries, Monthly Executive Reports, Incident Reports, Executive Summaries, Vulnerability Summaries, and AI Investigation Briefs—each backed by verifiable tenant records.',
+      },
+    ],
+  },
+  {
+    slug: 'ai-response-governance-and-evaluation',
+    title: 'AI Response Approval Engine & Quality Evaluation',
+    category: 'Security Operations',
+    summary:
+      'How AI-recommended containment actions pass through policy validation, human approval, Shuffle execution verification, and non-mutating quality evaluation.',
+    sections: [
+      {
+        heading: 'Controlled AI response recommendations (no blind auto-remediation)',
+        body: 'AI investigations may suggest one of 7 allowlisted response types (endpoint isolation, account review, account protection, IP blocking, malware remediation, configuration review, or vulnerability remediation). Every suggestion passes through tenant response policies, invalid-evidence checks, and expiry controls—and High-Impact actions strictly require explicit human approval before Shuffle executes.',
+      },
+      {
+        heading: 'Prompt-injection defense & zero unconsented training',
+        body: 'Untrusted endpoint telemetry is isolated inside structured delimiters and scrubbed of secrets, API keys, and sensitive PII before model inference. Enterprise plans support dedicated private model routing (RESTRICTED_PRIVATE_ONLY). Customer security logs are never used for shared model training without explicit written authorization.',
+      },
+      {
+        heading: 'Quality evaluation without automatic production drift',
+        body: 'Authorized analysts can rate AI investigations, copilot replies, and reports. Versioned evaluation datasets, 12 quality metrics, and pre-deployment release gates prevent regressions—and analyst feedback never silently alters live production model behavior without review.',
+      },
+    ],
+  },
+  {
     slug: 'faq',
     title: 'Frequently Asked Questions',
     category: 'Developers & Reference',
     summary:
-      'Answers to common questions about endpoint compatibility, multi-tenancy, SOAR approvals, and billing.',
+      'Answers to common questions about endpoint compatibility, multi-tenancy, AI governance, SOAR approvals, and billing.',
     sections: [
       {
         heading: 'Does logClerk replace antivirus or full kernel EDR?',
-        body: 'logClerk provides Wazuh-powered SIEM log monitoring, File Integrity Monitoring (FIM), vulnerability detection, and Shuffle SOAR automated response orchestration. While it detects and contains malware-related indicators and unauthorized file changes, we recommend running host antivirus alongside logClerk for defense-in-depth.',
+        body: 'logClerk provides Wazuh-powered SIEM log monitoring, File Integrity Monitoring (FIM), vulnerability detection, AI-assisted investigation/hunting, and Shuffle SOAR automated response orchestration. While it detects and helps contain malware-related indicators and unauthorized file changes, we recommend running host antivirus alongside logClerk for defense-in-depth.',
       },
       {
-        heading: 'Can an automated workflow isolate our production database without warning?',
-        body: 'No. By design, high-impact actions such as host isolation or privileged account disablement are classified as Tier 3 (High Impact) and require explicit human approval in the SOC console before Shuffle SOAR executes them.',
+        heading: 'Can AI or an automated workflow isolate our production database without warning?',
+        body: 'No. Neither the AI Security Analyst nor automated playbooks can execute unrestricted actions, run raw shell commands, or silently isolate high-impact systems. High-impact actions require explicit human approval in the SOC console with valid evidence before Shuffle SOAR executes and verifies the outcome.',
+      },
+      {
+        heading: 'Can the AI modify SIEM rules, bypass tenant boundaries, or train on our logs?',
+        body: 'No. AI only invokes allowlisted read/advisory tools sealed to your authorized tenant context, preserves deterministic detection rules, scrubs sensitive tokens/PII before inference, and never uses your data for shared model training without explicit agreement.',
       },
       {
         heading: 'How is our data isolated from other customers on Shared plans?',
