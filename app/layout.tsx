@@ -29,12 +29,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: SITE_NAME,
   title: {
-    default:
-      'logClerk — Managed Security Operations, SIEM & SOAR for Growing Businesses in Nigeria & Africa',
-    template: '%s | logClerk Managed SOC, SIEM & SOAR',
+    default: 'logClerk — Managed SIEM, SOAR & AI Security Operations',
+    template: '%s | logClerk',
   },
   description:
-    'Know when your business is under attack and what to do next. Continuous Windows & Linux security monitoring, plain-English incident correlation, and approval-gated Shuffle SOAR response—an affordable Naira alternative to Wazuh Cloud, Huntress, Blumira, and Arctic Wolf.',
+    'Continuous Windows & Linux security monitoring, plain-English AI investigations, bounded threat hunting, and approval-gated SOAR response.',
   keywords: ALL_GLOBAL_SEO_KEYWORDS,
   authors: [{ name: 'logClerk Security Engineering', url: SITE_URL }],
   creator: 'logClerk Technologies',
@@ -52,17 +51,15 @@ export const metadata: Metadata = {
     locale: 'en_NG',
     url: SITE_URL,
     siteName: SITE_NAME,
-    title:
-      'logClerk — Managed Security Operations (SIEM + SOAR) for Growing Businesses',
+    title: 'logClerk — Managed SIEM, SOAR & AI Security Operations',
     description:
-      'Continuous threat detection, 48-to-1 alert noise reduction, plain-English incident reports, and policy-controlled response for Nigerian & African SMEs and MSPs.',
+      'Continuous Windows & Linux security monitoring, plain-English AI investigations, bounded threat hunting, and approval-gated SOAR response.',
   },
   twitter: {
     card: 'summary_large_image',
-    title:
-      'logClerk — Managed Security Operations, SIEM & SOAR for Growing Businesses',
+    title: 'logClerk — Managed SIEM, SOAR & AI Security Operations',
     description:
-      'Continuous security monitoring, clear incident reports, and guided threat response in Naira — without the cost of building an in-house SOC.',
+      'Continuous Windows & Linux security monitoring, plain-English AI investigations, bounded threat hunting, and approval-gated SOAR response.',
   },
   robots: {
     index: true,

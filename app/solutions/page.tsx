@@ -18,10 +18,9 @@ import { getWebEnv } from '@/lib/env';
 import { buildPageMetadata } from '@/lib/seo-config';
 
 export const metadata: Metadata = buildPageMetadata({
-  title:
-    'Cybersecurity & Managed SOC Solutions for SMEs, FinTechs, Schools & Enterprises',
+  title: 'Managed SOC & AI Security Solutions by Industry',
   description:
-    'Managed SIEM threat detection and Shuffle SOAR incident response tailored for Nigerian and African SMEs, SaaS & FinTech engineering teams, microfinance banks, universities, and regulated enterprises.',
+    'Managed SIEM, AI Security Copilot, and approval-gated SOAR built for SMEs, SaaS & FinTech teams, financial institutions, schools, and enterprises.',
   canonicalPath: '/solutions',
   keywords: [
     'fintech cybersecurity compliance Nigeria',

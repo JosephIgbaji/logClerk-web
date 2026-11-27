@@ -59,6 +59,41 @@ export interface PageSeoInput {
 }
 
 /**
+ * Trims a dynamic page title so that with the root template (` | logClerk`,
+ * 11 characters) the rendered <title> never exceeds Bing's 65-character limit.
+ */
+export function clampMetaTitle(rawTitle: string, maxLength = 52): string {
+  const clean = rawTitle.trim();
+  if (clean.length <= maxLength) {
+    return clean;
+  }
+  const sliced = clean.slice(0, maxLength);
+  const lastSpace = sliced.lastIndexOf(' ');
+  const bounded = lastSpace > 18 ? sliced.slice(0, lastSpace) : sliced;
+  return bounded.replace(/(?:\s+&\s*\d+|[\s,&—:-]+)$/, '');
+}
+
+/**
+ * Ensures a dynamic meta description stays within Bing/Google's 70–155 char
+ * target window without cutting mid-word.
+ */
+export function clampMetaDescription(
+  rawDescription: string,
+  maxLength = 155,
+): string {
+  const clean = rawDescription.trim();
+  if (clean.length <= maxLength) {
+    return clean.length >= 70
+      ? clean
+      : `${clean} Operator documentation for logClerk Managed SIEM, SOAR & AI.`;
+  }
+  const sliced = clean.slice(0, maxLength - 3);
+  const lastSpace = sliced.lastIndexOf(' ');
+  const bounded = lastSpace > 60 ? sliced.slice(0, lastSpace) : sliced;
+  return `${bounded.replace(/[\s,;:-]+$/, '')}...`;
+}
+
+/**
  * Generates consistent, search-engine-optimized Next.js Metadata for any page,
  * combining page-specific intent keywords with core service and competitor keywords.
  */

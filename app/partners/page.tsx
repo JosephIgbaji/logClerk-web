@@ -18,10 +18,9 @@ import {
 import { buildPageMetadata } from '@/lib/seo-config';
 
 export const metadata: Metadata = buildPageMetadata({
-  title:
-    'MSP & IT Service Provider Cybersecurity Partner Programme (Multi-Tenant SOC)',
+  title: 'MSP & IT Provider Multi-Tenant SOC Partner Program',
   description:
-    'Security operations for Nigerian and African MSPs and IT consultants. Deliver multi-tenant SIEM & SOAR monitoring, isolated client dashboards, and co-branded monthly executive PDF security reports—an African Naira alternative to Huntress for MSPs.',
+    'Deliver multi-tenant Wazuh SIEM, AI triage, isolated client dashboards, and co-branded monthly PDF reports in Naira as an African MSP security partner.',
   canonicalPath: '/partners',
   keywords: [
     'MSP cybersecurity partner program Nigeria',

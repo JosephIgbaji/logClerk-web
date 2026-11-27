@@ -9,10 +9,9 @@ import {
 import { buildPageMetadata } from '@/lib/seo-config';
 
 export const metadata: Metadata = buildPageMetadata({
-  title:
-    'Security Architecture, 5-Layer Tenant Isolation & NDPA 2023 Data Protection',
+  title: 'Security Architecture & AI Trust Governance',
   description:
-    'Review logClerk’s end-to-end Wazuh SIEM and Shuffle SOAR architecture, 5-layer multi-tenant isolation model, tamper-evident audit logging, Nigeria Data Protection Act (NDPA 2023) technical safeguards, and vulnerability disclosure policy.',
+    'Explore 5-layer tenant isolation, tamper-evident audits, prompt-injection defense, human-approved containment, and NDPA 2023 data safeguards.',
   canonicalPath: '/security',
   keywords: [
     'NDPA 2023 cybersecurity compliance Nigeria',

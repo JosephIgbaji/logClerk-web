@@ -10,10 +10,9 @@ import {
 import { buildPageMetadata } from '@/lib/seo-config';
 
 export const metadata: Metadata = buildPageMetadata({
-  title:
-    'Cybersecurity Guides, SIEM/SOAR Playbooks & OpenAPI v1 Developer Resources',
+  title: 'Cybersecurity Guides & OpenAPI Resources',
   description:
-    'Technical guides, Windows & Linux Wazuh agent onboarding playbooks, Shuffle SOAR 3-tier response policy blueprints, and OpenAPI 3.1 REST API references for logClerk.',
+    'Technical guides, Windows & Linux Wazuh agent onboarding playbooks, Shuffle SOAR response blueprints, and OpenAPI 3.1 REST API references for logClerk.',
   canonicalPath: '/resources',
   keywords: [
     'Wazuh agent installation guide Windows Linux',

@@ -18,10 +18,9 @@ import {
 import { buildPageMetadata } from '@/lib/seo-config';
 
 export const metadata: Metadata = buildPageMetadata({
-  title:
-    'SIEM & SOAR Integrations: Windows, Linux, Active Directory, FortiGate & Microsoft 365',
+  title: 'SIEM & SOAR Integrations & Telemetry Sources',
   description:
-    'Explore what logClerk monitors across Windows and Linux servers, Active Directory Domain Controllers, Proxmox VE, Syslog, Fortinet FortiGate, Cisco ASA, Microsoft 365 / Entra ID, and AWS/Azure/GCP cloud logs.',
+    'See what logClerk monitors across Windows, Linux, Active Directory, Proxmox VE, Syslog, FortiGate firewalls, Microsoft 365, and cloud audit logs.',
   canonicalPath: '/integrations',
   keywords: [
     'FortiGate SIEM integration Nigeria',

@@ -11,6 +11,8 @@ import {
   ALL_GLOBAL_SEO_KEYWORDS,
   buildGlobalJsonLdGraph,
   buildPageMetadata,
+  clampMetaDescription,
+  clampMetaTitle,
   COMPETITOR_COMPARISON_MATRIX,
   LANDING_FAQ_ITEMS,
 } from '../lib/seo-config';
@@ -143,5 +145,22 @@ describe('logClerk-web Layer 2 Public Website & Documentation', () => {
     expect(jsonLd['@graph']).toHaveLength(5);
     expect(COMPETITOR_COMPARISON_MATRIX.length).toBeGreaterThanOrEqual(4);
     expect(LANDING_FAQ_ITEMS.length).toBeGreaterThanOrEqual(5);
+  });
+
+  it('keeps dynamic doc titles and meta descriptions within Bing/Google length bounds', () => {
+    for (const doc of DOCS_ARTICLES) {
+      const clampedTitle = clampMetaTitle(doc.title);
+      const renderedTitle = `${clampedTitle} | logClerk`;
+      expect(renderedTitle.length).toBeGreaterThanOrEqual(20);
+      expect(renderedTitle.length).toBeLessThanOrEqual(65);
+
+      const clampedDesc = clampMetaDescription(doc.summary);
+      expect(clampedDesc.length).toBeGreaterThanOrEqual(70);
+      expect(clampedDesc.length).toBeLessThanOrEqual(155);
+    }
+
+    expect(clampMetaDescription('Short summary.')).toHaveLength(
+      'Short summary. Operator documentation for logClerk Managed SIEM, SOAR & AI.'.length,
+    );
   });
 });

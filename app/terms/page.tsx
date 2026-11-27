@@ -8,9 +8,9 @@ import {
 import { buildPageMetadata } from '@/lib/seo-config';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Terms of Service & Managed Security Operations Agreement',
+  title: 'Terms of Service & Managed SOC Agreement',
   description:
-    'Terms governing the use of the logClerk Managed Security Operations (SIEM & SOAR) platform, endpoint agents, 3-tier SOAR automation policies, and Paystack subscription billing.',
+    'Terms governing the logClerk Managed SIEM, AI Security Operations & SOAR platform, endpoint agents, approval policies, and Paystack billing.',
   canonicalPath: '/terms',
   keywords: [
     'logClerk terms of service',

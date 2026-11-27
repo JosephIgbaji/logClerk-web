@@ -10,10 +10,9 @@ import {
 import { buildPageMetadata } from '@/lib/seo-config';
 
 export const metadata: Metadata = buildPageMetadata({
-  title:
-    'Book a Free Business Security Assessment & Managed SOC Consultation',
+  title: 'Free Security Assessment & SOC Consultation',
   description:
-    'Schedule a 30-minute security assessment with logClerk engineers to evaluate your Windows/Linux servers, Active Directory, firewalls, and incident response readiness—or enquire about MSP and Enterprise deployments.',
+    'Book a 30-minute assessment with logClerk engineers for Windows/Linux servers, Active Directory, MSP partnerships, or dedicated enterprise SIEM/SOAR.',
   canonicalPath: '/contact',
   keywords: [
     'free cybersecurity assessment Nigeria',

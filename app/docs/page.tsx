@@ -7,10 +7,9 @@ import { DOCS_ARTICLES } from '@/lib/docs-catalog';
 import { buildPageMetadata } from '@/lib/seo-config';
 
 export const metadata: Metadata = buildPageMetadata({
-  title:
-    'Documentation & Operator Knowledge Base (Wazuh SIEM, Shuffle SOAR & API)',
+  title: 'Operator Documentation & Knowledge Base',
   description:
-    'Complete 14-guide technical documentation for logClerk: account registration, TOTP MFA, Windows & Linux endpoint installation, alert triage, incident correlation, Shuffle SOAR approval policies, and REST API v1.',
+    '17 technical guides for logClerk: onboarding, TOTP MFA, endpoint agents, AI Security Analyst, Copilot, threat hunting, SOAR approvals, and REST API v1.',
   canonicalPath: '/docs',
   keywords: [
     'logClerk documentation',

@@ -19,10 +19,9 @@ import { PRICING_PLANS } from '@/lib/pricing-data';
 import { buildPageMetadata } from '@/lib/seo-config';
 
 export const metadata: Metadata = buildPageMetadata({
-  title:
-    'Managed SOC, SIEM & SOAR Pricing in Naira (₦85,000 – ₦580,000/mo)',
+  title: 'Managed SOC, SIEM & SOAR Pricing in Naira',
   description:
-    'Transparent Naira subscription plans for logClerk Managed Security Operations. Compare Essential (₦85k), Growth (₦240k), Managed (₦580k), and Enterprise tiers against Wazuh Cloud, Blumira, Huntress, and Troan Digital.',
+    'Compare logClerk Naira plans—Essential (₦85k), Growth (₦240k), Managed (₦580k), and Enterprise—with AI token budgets, endpoints, and SOAR gating.',
   canonicalPath: '/pricing',
   keywords: [
     'managed SOC pricing Nigeria',

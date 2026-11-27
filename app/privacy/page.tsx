@@ -8,10 +8,9 @@ import {
 import { buildPageMetadata } from '@/lib/seo-config';
 
 export const metadata: Metadata = buildPageMetadata({
-  title:
-    'Privacy Policy & Nigeria Data Protection Act (NDPA 2023) Governance',
+  title: 'Privacy Policy & NDPA 2023 Data Governance',
   description:
-    'How logClerk collects, processes, minimizes, and retains organizational and security telemetry data in alignment with the Nigeria Data Protection Act (NDPA 2023).',
+    'How logClerk collects, minimizes, redacts, and retains security telemetry and customer metadata in alignment with the Nigeria Data Protection Act.',
   canonicalPath: '/privacy',
   keywords: [
     'NDPA 2023 privacy policy Nigeria',
