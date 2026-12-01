@@ -38,8 +38,8 @@ export default function ContactPage(): React.JSX.Element {
             </h1>
             <p className="text-sm leading-relaxed text-[var(--muted-foreground)]">
               Whether you are evaluating logClerk for a 20-endpoint business or
-              planning a dedicated single-tenant Wazuh and Shuffle deployment
-              for an enterprise fleet, our engineers can walk you through the
+              planning a dedicated single-tenant SIEM and SOAR deployment for an
+              enterprise fleet, our engineers can walk you through the
               architecture.
             </p>
           </div>
@@ -51,8 +51,8 @@ export default function ContactPage(): React.JSX.Element {
                 <span>Enterprise &amp; Dedicated Pods</span>
               </div>
               <p className="text-xs text-[var(--muted-foreground)]">
-                Custom endpoint allowances, dedicated Wazuh Manager/Indexer
-                clusters, and custom retention policies.
+                Custom endpoint allowances, dedicated single-tenant SIEM &amp;
+                telemetry index clusters, and custom retention policies.
               </p>
             </SurfaceCard>
 

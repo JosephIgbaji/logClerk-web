@@ -13,8 +13,8 @@ export const metadata: Metadata = buildPageMetadata({
   canonicalPath: '/docs',
   keywords: [
     'logClerk documentation',
-    'how to install Wazuh agent on Ubuntu and Windows Server',
-    'how to configure Shuffle SOAR automated response',
+    'how to install endpoint agent on Ubuntu and Windows Server',
+    'how to configure 3-tier SOAR automated response',
     'incident correlation and triage guide',
   ],
 });

@@ -17,7 +17,7 @@ export const metadata: Metadata = buildPageMetadata({
     'NDPA 2023 cybersecurity compliance Nigeria',
     'multi-tenant SIEM security architecture',
     'tamper-evident security audit trail',
-    'Wazuh and Shuffle SOAR security governance',
+    'SIEM and SOAR security governance',
     'Approval-gated host containment',
   ],
 });
@@ -48,14 +48,14 @@ export default function SecurityPage(): React.JSX.Element {
             {`[Customer Windows / Linux Endpoints & Syslog Sources]
         │  (TLS Encrypted Telemetry + Short-Lived Single-Use Enrollment Token)
         ▼
-[Wazuh SIEM Manager & OpenSearch Indexer (Tenant Agent Group / Dedicated Pod)]
+[logClerk SIEM Ingestion & Isolated Telemetry Store (Tenant Group / Dedicated Pod)]
         │  (HMAC-SHA256 Signed Forwarder + 5-Minute Anti-Replay Nonce Window)
         ▼
 [logClerk Control Plane API (api.logclerk.dev/v1)]
    ├── Resolves tenant strictly from trusted server-side infrastructure registry
-   ├── Correlates raw alerts into tenant-scoped Incidents (TenantScopedRepository)
+   ├── Correlates raw alerts into tenant-scoped Incidents
    ├── Evaluates 3-Tier Customer Response Policy (Low / Moderate / High Impact)
-   └── Dispatches allowlisted Shuffle SOAR workflow (or holds for Human Approval)
+   └── Dispatches allowlisted SOAR workflow (or holds for Human Approval)
         │
         ▼
 [Customer SOC Portal (soc.logclerk.dev)] ──► TOTP MFA + Granular RBAC + PDF/CSV Reports`}
@@ -74,38 +74,38 @@ export default function SecurityPage(): React.JSX.Element {
             <ol className="list-decimal pl-5 space-y-1.5 text-xs text-[var(--muted-foreground)]">
               <li>
                 <strong className="text-[var(--foreground)]">
-                  Authenticated Membership Gate (`TenantGuard`):
+                  Authenticated Membership Gate:
                 </strong>{' '}
                 Verifies the user’s signed JWT and active organization
                 membership before any controller executes.
               </li>
               <li>
                 <strong className="text-[var(--foreground)]">
-                  Repository-Level Query Scoping (`TenantScopedRepository`):
+                  Repository-Level Query Scoping:
                 </strong>{' '}
                 Every database read, write, update, and delete requires a
-                verified `TenantContext` and overwrites any caller-supplied
-                `tenantId`.
+                verified tenant context and overwrites any caller-supplied
+                organization identifier.
               </li>
               <li>
                 <strong className="text-[var(--foreground)]">
                   Trusted Infrastructure Agent &amp; Group Binding:
                 </strong>{' '}
                 During alert ingestion, logClerk resolves the tenant from
-                server-side Wazuh agent/group bindings and ignores any external
-                webhook payload `tenantId`.
+                server-side agent/group bindings and ignores any external
+                webhook payload tenant claims.
               </li>
               <li>
                 <strong className="text-[var(--foreground)]">
-                  Encrypted Vault Secret Namespaces:
+                  Encrypted KMS-Backed Secret Namespaces:
                 </strong>{' '}
                 Integration and infrastructure credentials are stored as
-                AES-256-GCM versioned secrets referenced via `vault://` URIs
-                with cross-tenant access checks.
+                AES-256-GCM versioned secrets in an isolated secrets store with
+                strict cross-tenant access checks.
               </li>
               <li>
                 <strong className="text-[var(--foreground)]">
-                  Tenant-Bound Shuffle SOAR Execution Context:
+                  Tenant-Bound SOAR Execution Context:
                 </strong>{' '}
                 Workflow executions and signed webhook callbacks validate tenant
                 ownership and idempotency keys before updating incident state.
@@ -120,11 +120,11 @@ export default function SecurityPage(): React.JSX.Element {
             <p className="text-sm leading-relaxed text-[var(--muted-foreground)]">
               logClerk never permits customers or external webhooks to execute
               arbitrary shell commands on enrolled hosts. Only allowlisted
-              Wazuh active-response commands (such as `firewall-drop`,
-              `route-null`, `win_route-null`, and artifact quarantine on
-              supported Windows and Linux agents) and allowlisted Shuffle
-              workflows can run. High-impact containment actions always require
-              explicit customer or SOC approval before dispatch.
+              host containment actions (such as temporary IP blocking, network
+              route isolation, and artifact quarantine on supported Windows and
+              Linux agents) and vetted SOAR playbooks can run. High-impact
+              containment actions always require explicit customer or SOC
+              approval before dispatch.
             </p>
           </SurfaceCard>
 
@@ -191,7 +191,8 @@ export default function SecurityPage(): React.JSX.Element {
               AI-assisted triage, investigations, Copilot Q&amp;A, threat
               hunting, and response recommendations run through a fail-closed
               control plane—never giving language models direct database,
-              Indexer API, host shell, Docker, or Vault credential access:
+              telemetry index, host shell, container, or secret-store
+              credential access:
             </p>
             <ul className="space-y-1.5 text-sm text-[var(--muted-foreground)]">
               <li>
@@ -223,7 +224,7 @@ export default function SecurityPage(): React.JSX.Element {
                 </strong>{' '}
                 High-impact containment actions (such as endpoint isolation or
                 account disablement) require explicit human approval and valid
-                source evidence before Shuffle execution. Customer security logs
+                source evidence before execution. Customer security logs
                 are never used for shared model training without explicit
                 written authorization, and Enterprise tenants may enforce
                 private-hosted model routing.

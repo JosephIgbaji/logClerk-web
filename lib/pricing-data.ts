@@ -153,8 +153,8 @@ export const PRICING_PLANS: PricingPlan[] = [
     ctaLabel: 'Request Enterprise Quotation',
     ctaHrefType: 'contact_sales',
     features: [
-      'Dedicated single-tenant Wazuh Manager, Indexer & Shuffle SOAR stack',
-      'Isolated per-customer Vault secret namespace & backup policy',
+      'Dedicated single-tenant SIEM, isolated telemetry index & SOAR stack',
+      'Isolated per-customer KMS secret namespace & backup policy',
       'Custom retention windows & network/firewall/cloud integrations',
       'Custom security policies & agreed incident response SLA',
       'Dedicated service, onboarding & support arrangements',

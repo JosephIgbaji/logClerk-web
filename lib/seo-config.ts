@@ -19,8 +19,8 @@ export const CORE_SERVICE_SEO_KEYWORDS: string[] = [
   'SOC as a Service Africa',
   'managed SIEM and SOAR Nigeria',
   'Cybersecurity as a Service for SMEs',
-  'managed Wazuh SIEM service',
-  'managed Shuffle SOAR automation',
+  'managed SIEM security service',
+  'managed SOAR response automation',
   'Windows and Linux server security monitoring',
   '24/7 automated threat detection Nigeria',
   'SSH brute force and ransomware detection',
@@ -156,16 +156,16 @@ export const COMPETITOR_COMPARISON_MATRIX: CompetitorComparisonRow[] = [
     whoMonitorsAndResponds:
       'Continuous automated detection, AI-assisted incident triage & correlation, evidence-first investigations, and 3-tier approval-gated SOAR containment (plus analyst-assisted reviews on Managed & Enterprise)',
     logClerkAdvantage:
-      'Built specifically for Nigerian & African SMEs and MSPs with Naira billing, Wazuh + Shuffle orchestration, tenant-scoped AI Security Copilot & bounded threat hunting, and 5-layer isolation.',
+      'Built specifically for Nigerian & African SMEs and MSPs with Naira billing, integrated SIEM + policy SOAR orchestration, tenant-scoped AI Security Copilot & bounded threat hunting, and 5-layer isolation.',
   },
   {
     provider: 'Wazuh Cloud (Hosted SIEM)',
-    category: 'Hosted Wazuh Infrastructure Only',
+    category: 'Hosted Infrastructure Only',
     pricingModel: 'USD-billed cloud infrastructure (~$571+/mo for 100 agents)',
     whoMonitorsAndResponds:
       'Customer remains responsible for rule tuning, alert triage, investigation, and building external SOAR playbooks',
     logClerkAdvantage:
-      'logClerk adds correlated plain-English incident workflows, pre-built Shuffle SOAR containment playbooks, human approval gates, and Naira entry tiers starting at 15 endpoints.',
+      'logClerk adds correlated plain-English incident workflows, pre-built SOAR containment playbooks, human approval gates, and Naira entry tiers starting at 15 endpoints.',
   },
   {
     provider: 'Huntress / Blumira / Arctic Wolf',
@@ -192,9 +192,9 @@ export const COMPETITOR_COMPARISON_MATRIX: CompetitorComparisonRow[] = [
 export const LANDING_FAQ_ITEMS = [
   {
     question:
-      'How is logClerk different from Wazuh Cloud or self-hosting Wazuh?',
+      'How is logClerk different from raw self-hosted SIEM or Wazuh Cloud?',
     answer:
-      'Wazuh Cloud and self-hosted Wazuh provide raw SIEM infrastructure, leaving your team to manage rule tuning, noisy alert streams, and manual incident response. logClerk wraps Wazuh SIEM and Shuffle SOAR inside a multi-tenant security operations service that correlates raw alerts into plain-English incidents, enriches attacker IPs automatically, enforces human approval gates before high-impact containment, and generates monthly executive PDF reports—billed predictably in Naira.',
+      'Self-hosted SIEM stacks and raw infrastructure hosts leave your team to manage rule tuning, noisy alert streams, and manual incident response. logClerk delivers a complete multi-tenant security operations service that correlates raw alerts into plain-English incidents, enriches attacker IPs automatically, enforces human approval gates before high-impact containment, and generates monthly executive PDF reports—billed predictably in Naira.',
   },
   {
     question:
@@ -252,8 +252,8 @@ export function buildGlobalJsonLdGraph() {
           'Managed Security Operations Center (SOCaaS)',
           'Security Information and Event Management (SIEM)',
           'Security Orchestration, Automation and Response (SOAR)',
-          'Wazuh SIEM Management',
-          'Shuffle SOAR Automation',
+          'Managed SIEM Operations',
+          'Approval-Gated SOAR Automation',
           'Endpoint Security Monitoring',
           'Incident Response and Threat Containment',
           'Nigeria Data Protection Act (NDPA) Technical Safeguards',
@@ -283,13 +283,13 @@ export function buildGlobalJsonLdGraph() {
           'Windows Server, Windows 11, Ubuntu Linux, Debian, RHEL, Proxmox VE, Cloud Web',
         url: SITE_URL,
         description:
-          'Managed Security Operations service for growing businesses and MSPs. Continuous threat detection, evidence-first AI security investigations, tenant-scoped Copilot Q&A, bounded threat hunting, and approval-gated automated response powered by Wazuh SIEM and Shuffle SOAR.',
+          'Managed Security Operations service for growing businesses and MSPs. Continuous threat detection, evidence-first AI security investigations, tenant-scoped Copilot Q&A, bounded threat hunting, and approval-gated automated response.',
         featureList: [
           'Continuous Windows and Linux endpoint & server security monitoring',
           '48-to-1 alert noise reduction, AI alert triage & evidence-first incident investigations',
           'Tenant-scoped AI Security Copilot & bounded natural-language Threat Hunting',
           'Deterministic 8-dimension security posture advisor & 7 exportable AI security reports',
-          '3-tier policy-controlled Shuffle SOAR & human-approved AI response recommendations',
+          '3-tier policy-controlled SOAR & human-approved AI response recommendations',
           '5-layer multi-tenant isolation & private-hosted Enterprise AI model routing',
         ],
         offers: {
@@ -313,7 +313,7 @@ export function buildGlobalJsonLdGraph() {
               price: '240000',
               priceCurrency: 'NGN',
               description:
-                'Up to 50 Windows/Linux endpoints, 100 GB/mo fair-use ingestion, 90-day searchable retention, and approval-gated Shuffle SOAR playbooks.',
+                'Up to 50 Windows/Linux endpoints, 100 GB/mo fair-use ingestion, 90-day searchable retention, and approval-gated SOAR playbooks.',
             },
             {
               '@type': 'Offer',

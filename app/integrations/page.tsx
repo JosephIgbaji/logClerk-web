@@ -27,7 +27,7 @@ export const metadata: Metadata = buildPageMetadata({
     'Active Directory security monitoring Africa',
     'Microsoft 365 Entra ID SIEM monitoring',
     'Proxmox VE security log monitoring',
-    'Windows Server and Ubuntu Wazuh agent monitoring',
+    'Windows Server and Ubuntu security agent monitoring',
     'Cisco ASA syslog threat detection',
   ],
 });
@@ -55,7 +55,7 @@ export const INTEGRATIONS_CATALOG: IntegrationEntry[] = [
     name: 'Ubuntu, Debian & RHEL Linux Servers',
     category: 'Endpoints & Servers',
     status: 'AVAILABLE_NOW',
-    mechanism: 'Wazuh Agent v4.14 (DEB/RPM) + Short-Lived Enrollment Token',
+    mechanism: 'Linux Agent (DEB/RPM) + Short-Lived Enrollment Token',
     detectionsSummary:
       'SSH brute-force detection, sudo/PAM privilege escalation, file integrity monitoring (/etc, /bin), CVE package scanning, and CIS benchmark auditing.',
   },
@@ -63,7 +63,7 @@ export const INTEGRATIONS_CATALOG: IntegrationEntry[] = [
     name: 'Microsoft Windows Server & Windows 11/10',
     category: 'Endpoints & Servers',
     status: 'AVAILABLE_NOW',
-    mechanism: 'Wazuh Agent v4.14 (MSI) + PowerShell Enrollment',
+    mechanism: 'Windows Agent (MSI) + PowerShell Enrollment',
     detectionsSummary:
       'Windows Security EventChannel (4624/4625 logon failures, 4672 admin logon), registry & system file integrity, service creation, and software vulnerability inventory.',
   },
@@ -95,7 +95,7 @@ export const INTEGRATIONS_CATALOG: IntegrationEntry[] = [
     name: 'Cisco ASA & Firepower Threat Defense',
     category: 'Network & Firewalls',
     status: 'IN_DEVELOPMENT',
-    mechanism: 'Syslog Collector & Wazuh Decoder Ruleset',
+    mechanism: 'Syslog Collector & Structured Firewall Ruleset',
     detectionsSummary:
       'AnyConnect VPN brute-force attempts, ACL deny floods, and privilege level changes.',
   },

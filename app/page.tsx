@@ -138,7 +138,7 @@ const INCIDENT_WALKTHROUGH_STEPS = [
     title: 'Repeated failed SSH logins hit your Linux production server',
     detail:
       'At 02:14 WAT, an external IP (198.51.100.44) launches 48 rapid failed root and admin login attempts against payment-core-01.',
-    badge: 'Wazuh Rule 5712 • High Severity',
+    badge: 'Rule 5712 • High Severity',
   },
   {
     step: '02',
@@ -169,7 +169,7 @@ const INCIDENT_WALKTHROUGH_STEPS = [
     stage: 'Outcome Recorded',
     title: 'Tamper-evident timeline & monthly report updated',
     detail:
-      'The incident record logs the Shuffle SOAR execution result, who approved it, and includes the resolved incident in your monthly executive PDF report.',
+      'The incident record logs the SOAR execution result, who approved it, and includes the resolved incident in your monthly executive PDF report.',
     badge: 'Audited & Ready for Review',
   },
 ] as const;
@@ -287,7 +287,7 @@ const FIVE_COMPETITIVE_PILLARS = [
     number: '03',
     title: 'Actionable Intelligence, Not Log Noise',
     description:
-      'We translate cryptic Wazuh rule triggers into plain-English incident records with severity, supporting evidence, and clear recommended actions.',
+      'We translate raw security rule triggers into plain-English incident records with severity, supporting evidence, and clear recommended actions.',
   },
   {
     number: '04',
@@ -868,8 +868,8 @@ export default function LandingPage(): React.JSX.Element {
                     4. Why was it detected?
                   </dt>
                   <dd className="mt-1 text-[var(--muted-foreground)]">
-                    Wazuh Rule 5712 triggered after 48 failed authentication
-                    events within 120 seconds.
+                    Rule 5712 triggered after 48 failed authentication events
+                    within 120 seconds.
                   </dd>
                 </div>
                 <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] p-3">
@@ -894,8 +894,8 @@ export default function LandingPage(): React.JSX.Element {
                     7. Has a response action run?
                   </dt>
                   <dd className="mt-1 text-[var(--success)] font-medium">
-                    Yes — Reversible 60-min firewall-drop applied via Shuffle
-                    SOAR.
+                    Yes — Reversible 60-min IP block applied via policy
+                    automation.
                   </dd>
                 </div>
                 <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] p-3">
@@ -1145,9 +1145,9 @@ export default function LandingPage(): React.JSX.Element {
                 <StatusBadge variant="info">Enterprise Custom</StatusBadge>
               </div>
               <p className="text-xs text-[var(--muted-foreground)]">
-                Our Enterprise tier provides isolated Wazuh Manager, Indexer,
-                and Shuffle instances, custom retention windows, and an agreed
-                contractual response SLA.
+                Our Enterprise tier provides dedicated single-tenant SIEM and
+                SOAR pods, custom retention windows, and an agreed contractual
+                response SLA.
               </p>
             </div>
             <Link
@@ -1213,10 +1213,10 @@ export default function LandingPage(): React.JSX.Element {
                 posture reporting — without losing human control
               </h2>
               <p className="text-sm text-[var(--muted-foreground)] sm:text-base">
-                logClerk augments deterministic Wazuh SIEM rules and Shuffle SOAR
-                with an evidence-first AI operations layer. Models never access
-                raw databases, host shells, or cross-tenant data, and never
-                isolate systems autonomously.
+                logClerk augments deterministic SIEM correlation rules and SOAR
+                automation with an evidence-first AI operations layer. Models
+                never access raw databases, host shells, or cross-tenant data,
+                and never isolate systems autonomously.
               </p>
             </div>
             <Link
@@ -1314,7 +1314,7 @@ export default function LandingPage(): React.JSX.Element {
               </div>
               <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
                 Policy-checked recommendations across 7 response types require
-                explicit human approval before Shuffle containment on
+                explicit human approval before automated containment on
                 high-impact actions. Versioned datasets, release gates, and
                 strict PII/secret redaction prevent unreviewed model drift.
               </p>
@@ -1335,7 +1335,8 @@ export default function LandingPage(): React.JSX.Element {
                 id="trust-heading"
                 className="text-2xl font-semibold tracking-tight sm:text-3xl"
               >
-                Verifiable security architecture powered by Wazuh SIEM, Shuffle SOAR, OpenSearch, and Vault
+                Verifiable security architecture engineered for 5-layer isolation,
+                tamper-evident auditing, and approval-gated response
               </h2>
               <p className="text-sm text-[var(--muted-foreground)] sm:text-base">
                 For technical evaluators and security auditors: we publish our
@@ -1360,10 +1361,10 @@ export default function LandingPage(): React.JSX.Element {
                 5-Layer Tenant Isolation
               </h3>
               <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
-                Enforced across (1) JWT + TenantGuard membership check, (2)
-                TenantScopedRepository DB filter, (3) Unique Wazuh agent groups,
-                (4) Isolated Vault secret paths, and (5) Signed SOAR execution
-                context.
+                Enforced across (1) JWT + membership verification, (2)
+                repository-level tenant query scoping, (3) unique per-tenant
+                agent groups, (4) KMS-isolated secret namespaces, and (5)
+                signed SOAR execution context.
               </p>
             </SurfaceCard>
 
@@ -1407,9 +1408,10 @@ export default function LandingPage(): React.JSX.Element {
                 NDPA Data Protection Controls
               </h3>
               <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
-                We implement data minimization, encrypted Vault secret storage,
-                DPA consent logging, and preserved evidence export to support
-                your Nigeria Data Protection Act (NDPA) governance obligations.
+                We implement data minimization, encrypted KMS-backed secret
+                storage, DPA consent logging, and preserved evidence export to
+                support your Nigeria Data Protection Act (NDPA) governance
+                obligations.
               </p>
             </SurfaceCard>
           </div>

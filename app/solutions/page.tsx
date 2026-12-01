@@ -27,7 +27,7 @@ export const metadata: Metadata = buildPageMetadata({
     'microfinance bank SOC monitoring Nigeria',
     'SME ransomware and brute force protection Africa',
     'university and school network security monitoring',
-    'dedicated single-tenant Wazuh SIEM enterprise deployment',
+    'dedicated single-tenant SIEM enterprise deployment',
   ],
 });
 
@@ -40,7 +40,7 @@ const SOLUTIONS_LIST = [
     challenge:
       'SMEs face the same automated ransomware, phishing, and credential brute-force attacks as large corporations, but lack the budget to hire internal SIEM engineers.',
     solution:
-      'logClerk provides an instant, multi-tenant managed Wazuh and Shuffle environment. Enroll Windows and Linux endpoints in minutes using short-lived tokens and receive clear email notifications and monthly executive summaries.',
+      'logClerk provides an instant, multi-tenant managed SIEM, AI investigation, and SOAR platform. Enroll Windows and Linux endpoints in minutes using short-lived tokens and receive clear email notifications and monthly executive summaries.',
     capabilities: [
       'Guided Windows & Linux agent enrollment without manual SIEM server setup',
       'Automated brute-force, unauthorized file change detection & AI alert triage',
@@ -61,7 +61,7 @@ const SOLUTIONS_LIST = [
       'Linux & Windows file integrity monitoring (FIM) on critical configuration paths',
       'Package vulnerability (CVE) inventory & AI Security Analyst investigations',
       'Tenant-scoped AI Security Copilot & bounded natural-language Threat Hunting',
-      '3-tier Shuffle SOAR & policy-gated AI response recommendations with human approval',
+      '3-tier SOAR automation & policy-gated AI response recommendations with human approval',
     ],
   },
   {
@@ -104,9 +104,9 @@ const SOLUTIONS_LIST = [
     challenge:
       'Large enterprises and regulated institutions require dedicated SIEM/SOAR compute, isolated data indexes, and custom retention policies without losing the usability of a modern SaaS control plane.',
     solution:
-      'logClerk provisions dedicated Wazuh Manager, Wazuh Indexer, and Shuffle SOAR environments mapped exclusively to your organization, managed seamlessly through the centralized logClerk control plane.',
+      'logClerk provisions dedicated single-tenant SIEM, isolated telemetry indexes, and SOAR automation pods mapped exclusively to your organization, managed seamlessly through the centralized logClerk control plane.',
     capabilities: [
-      'Dedicated Wazuh Manager, Wazuh Indexer & Shuffle SOAR instances',
+      'Dedicated single-tenant SIEM, isolated telemetry index & SOAR instances',
       'Private-hosted AI model routing (RESTRICTED_PRIVATE_ONLY) & zero unconsented shared training',
       'Managed SOC Analyst workspace support with fully audited support access & AI evaluation gates',
       'Custom endpoint allowances, log retention windows, and private network connectivity',

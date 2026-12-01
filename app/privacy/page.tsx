@@ -40,10 +40,10 @@ export default function PrivacyPage(): React.JSX.Element {
             </h2>
             <p className="text-sm leading-relaxed text-[var(--muted-foreground)]">
               logClerk separates business metadata from raw security event
-              streams. Our primary application database (MongoDB) stores account
+              streams. Our primary control-plane metadata store holds account
               profiles, organization memberships, subscription records, and
-              normalized alert/incident metadata—never unnecessary raw sensitive
-              payloads or plaintext credentials.
+              normalized alert/incident summaries—never unnecessary raw
+              sensitive payloads or plaintext credentials.
             </p>
           </SurfaceCard>
 

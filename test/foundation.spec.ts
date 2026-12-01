@@ -86,7 +86,7 @@ describe('logClerk-web Layer 2 Public Website & Documentation', () => {
       expect(getDocBySlug(slug)).toBeDefined();
     }
 
-    const soarMatches = searchDocsCatalog('Shuffle SOAR');
+    const soarMatches = searchDocsCatalog('SOAR');
     expect(soarMatches.length).toBeGreaterThan(0);
     expect(soarMatches.some((d) => d.slug === 'automated-response')).toBe(true);
 
@@ -102,7 +102,7 @@ describe('logClerk-web Layer 2 Public Website & Documentation', () => {
       enquiryType: 'DEDICATED_ENTERPRISE',
       estimatedEndpoints: '150_PLUS',
       message:
-        'We need a dedicated Wazuh and Shuffle environment for 200 Linux servers.',
+        'We need a dedicated single-tenant SIEM and SOAR environment for 200 Linux servers.',
       websiteHoneypot: '',
     });
     expect(valid.success).toBe(true);

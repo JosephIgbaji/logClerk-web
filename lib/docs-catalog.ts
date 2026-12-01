@@ -30,7 +30,7 @@ export const DOCS_ARTICLES: DocArticle[] = [
     sections: [
       {
         heading: '1. Platform Overview',
-        body: 'logClerk is a multi-tenant Cybersecurity-as-a-Service (CaaS) platform that combines Wazuh SIEM (4.14.x) for continuous endpoint security monitoring with Shuffle SOAR for policy-governed automated incident response. All interactions happen through the centralized SOC control plane (soc.logclerk.dev) and REST API (api.logclerk.dev/v1).',
+        body: 'logClerk is a multi-tenant Cybersecurity-as-a-Service (CaaS) platform combining continuous SIEM monitoring, AI-assisted investigation, and policy-governed automated incident response (SOAR). All interactions happen through the centralized SOC control plane (soc.logclerk.dev) and REST API (api.logclerk.dev/v1).',
       },
       {
         heading: '2. Quickstart Checklist',
@@ -38,7 +38,7 @@ export const DOCS_ARTICLES: DocArticle[] = [
       },
       {
         heading: '3. Shared vs. Dedicated Deployment Models',
-        body: 'Starter, Business, and Professional plans operate on regional Shared Managed Infrastructure with strict 5-layer tenant isolation (TenantGuard, TenantScopedRepository, per-tenant agent groups, isolated indexer patterns, and Vault-scoped credentials). Enterprise customers receive dedicated single-tenant Wazuh Manager, Wazuh Indexer, and Shuffle SOAR instances.',
+        body: 'Starter, Business, and Professional plans operate on regional Shared Managed Infrastructure with strict 5-layer tenant isolation (membership verification, repository-level query scoping, per-tenant agent groups, isolated telemetry indexes, and KMS-isolated credentials). Enterprise customers receive dedicated single-tenant SIEM, isolated telemetry index, and SOAR pods.',
       },
     ],
   },
@@ -68,7 +68,7 @@ export const DOCS_ARTICLES: DocArticle[] = [
     title: 'Endpoint Installation Overview',
     category: 'Endpoint Management',
     summary:
-      'How short-lived, customer-specific enrollment tokens work and how endpoints authenticate with your assigned Wazuh environment.',
+      'How short-lived, customer-specific enrollment tokens work and how endpoint agents authenticate with your assigned logClerk ingestion gateway.',
     sections: [
       {
         heading: '1. Short-Lived Enrollment Credentials',
@@ -151,7 +151,7 @@ export const DOCS_ARTICLES: DocArticle[] = [
       },
       {
         heading: '3. Deactivating a Decommissioned Host',
-        body: 'When retiring a server or VM, use Endpoints → Deactivate in the SOC console. This revokes the agent key in Wazuh and frees your subscription endpoint allowance while preserving historical alert and incident records.',
+        body: 'When retiring a server or VM, use Endpoints → Deactivate in the SOC console. This revokes the endpoint agent key and frees your subscription endpoint allowance while preserving historical alert and incident records.',
       },
     ],
   },
@@ -160,11 +160,11 @@ export const DOCS_ARTICLES: DocArticle[] = [
     title: 'Security Alerts',
     category: 'Security Operations',
     summary:
-      'How logClerk authenticates, normalizes, deduplicates, and categorizes Wazuh SIEM alerts.',
+      'How logClerk authenticates, normalizes, deduplicates, and categorizes incoming SIEM alerts.',
     sections: [
       {
         heading: '1. Authenticated Ingestion & Normalization',
-        body: 'When Wazuh detects a rule match, it forwards the event to logClerk-api over an authenticated, replay-protected channel. logClerk normalizes the event into a structured SecurityAlert containing Alert ID, Rule ID, Description, Severity (LOW, MEDIUM, HIGH, CRITICAL), Endpoint ID, Hostname, Source/Destination IP, Category, Timestamp, and a controlled reference to the raw Wazuh Indexer event.',
+        body: 'When a detection rule matches, the telemetry collector forwards the event to logClerk over an authenticated, replay-protected channel. logClerk normalizes the event into a structured SecurityAlert containing Alert ID, Rule ID, Description, Severity (LOW, MEDIUM, HIGH, CRITICAL), Endpoint ID, Hostname, Source/Destination IP, Category, Timestamp, and a controlled reference to the isolated telemetry record.',
       },
       {
         heading: '2. Filtering & Triage',
@@ -189,7 +189,7 @@ export const DOCS_ARTICLES: DocArticle[] = [
       },
       {
         heading: '3. Timeline, Notes & Evidence',
-        body: 'Each incident maintains an immutable chronological timeline of correlated alerts, analyst investigation notes, Shuffle SOAR workflow executions, and encrypted evidence attachments.',
+        body: 'Each incident maintains an immutable chronological timeline of correlated alerts, analyst investigation notes, SOAR workflow executions, and encrypted evidence attachments.',
       },
     ],
   },
@@ -198,11 +198,11 @@ export const DOCS_ARTICLES: DocArticle[] = [
     title: 'Automated Response (SOAR)',
     category: 'Security Operations',
     summary:
-      'Configuring the 3-tier response policy engine, Shuffle SOAR playbooks, and mandatory human approvals.',
+      'Configuring the 3-tier response policy engine, SOAR playbooks, and mandatory human approvals.',
     sections: [
       {
         heading: '1. The 3-Tier Response Policy Engine',
-        body: 'logClerk enforces a strict policy layer between Wazuh detections and Shuffle SOAR executions: (1) LOW IMPACT actions (create incident, enrich source IP, notify administrator) execute automatically; (2) MODERATE IMPACT actions (temporary IP block, session revocation) follow your configured policy; (3) HIGH IMPACT actions (production server isolation, privileged account disabling) require explicit human approval.',
+        body: 'logClerk enforces a strict policy layer between threat detections and automated SOAR executions: (1) LOW IMPACT actions (create incident, enrich source IP, notify administrator) execute automatically; (2) MODERATE IMPACT actions (temporary IP block, session revocation) follow your configured policy; (3) HIGH IMPACT actions (production server isolation, privileged account disabling) require explicit human approval.',
       },
       {
         heading: '2. Core Validated Playbooks',
@@ -227,7 +227,7 @@ export const DOCS_ARTICLES: DocArticle[] = [
       },
       {
         heading: '2. Inviting & Removing Members',
-        body: 'Owners and Admins can invite colleagues via email with a designated role. Removing a member immediately revokes their active sessions and refresh tokens in Redis.',
+        body: 'Owners and Admins can invite colleagues via email with a designated role. Removing a member immediately invalidates their active sessions and refresh tokens.',
       },
     ],
   },
@@ -290,7 +290,7 @@ export const DOCS_ARTICLES: DocArticle[] = [
       },
       {
         heading: '2. Outbound Webhook Integrations',
-        body: 'Forward normalized incident updates to your internal ticketing or messaging webhooks. All integration secrets are stored as Vault references (vault://) and never exposed in plaintext after creation.',
+        body: 'Forward normalized incident updates to your internal ticketing or messaging webhooks. All integration secrets are encrypted in an isolated KMS-backed secrets store and never exposed in plaintext after creation.',
       },
     ],
   },
@@ -303,7 +303,7 @@ export const DOCS_ARTICLES: DocArticle[] = [
     sections: [
       {
         heading: 'Evidence-first investigations without replacing SIEM rules',
-        body: 'Deterministic Wazuh correlation rules remain the foundation of threat detection. The AI Alert Triage and AI Security Analyst pipelines enrich prioritized alerts and incidents with validated evidence references, observed findings, explicit hypotheses, known limitations, and MITRE ATT&CK technique context—never suppressing raw security alerts.',
+        body: 'Deterministic SIEM correlation rules remain the foundation of threat detection. The AI Alert Triage and AI Security Analyst pipelines enrich prioritized alerts and incidents with validated evidence references, observed findings, explicit hypotheses, known limitations, and MITRE ATT&CK technique context—never suppressing raw security alerts.',
       },
       {
         heading: 'AI-assisted incident correlation (advisory only)',
@@ -341,11 +341,11 @@ export const DOCS_ARTICLES: DocArticle[] = [
     title: 'AI Response Approval Engine & Quality Evaluation',
     category: 'Security Operations',
     summary:
-      'How AI-recommended containment actions pass through policy validation, human approval, Shuffle execution verification, and non-mutating quality evaluation.',
+      'How AI-recommended containment actions pass through policy validation, human approval, SOAR execution verification, and non-mutating quality evaluation.',
     sections: [
       {
         heading: 'Controlled AI response recommendations (no blind auto-remediation)',
-        body: 'AI investigations may suggest one of 7 allowlisted response types (endpoint isolation, account review, account protection, IP blocking, malware remediation, configuration review, or vulnerability remediation). Every suggestion passes through tenant response policies, invalid-evidence checks, and expiry controls—and High-Impact actions strictly require explicit human approval before Shuffle executes.',
+        body: 'AI investigations may suggest one of 7 allowlisted response types (endpoint isolation, account review, account protection, IP blocking, malware remediation, configuration review, or vulnerability remediation). Every suggestion passes through tenant response policies, invalid-evidence checks, and expiry controls—and High-Impact actions strictly require explicit human approval before containment executes.',
       },
       {
         heading: 'Prompt-injection defense & zero unconsented training',
@@ -366,11 +366,11 @@ export const DOCS_ARTICLES: DocArticle[] = [
     sections: [
       {
         heading: 'Does logClerk replace antivirus or full kernel EDR?',
-        body: 'logClerk provides Wazuh-powered SIEM log monitoring, File Integrity Monitoring (FIM), vulnerability detection, AI-assisted investigation/hunting, and Shuffle SOAR automated response orchestration. While it detects and helps contain malware-related indicators and unauthorized file changes, we recommend running host antivirus alongside logClerk for defense-in-depth.',
+        body: 'logClerk provides managed SIEM log monitoring, File Integrity Monitoring (FIM), vulnerability detection, AI-assisted investigation/hunting, and approval-gated SOAR response orchestration. While it detects and helps contain malware-related indicators and unauthorized file changes, we recommend running host antivirus alongside logClerk for defense-in-depth.',
       },
       {
         heading: 'Can AI or an automated workflow isolate our production database without warning?',
-        body: 'No. Neither the AI Security Analyst nor automated playbooks can execute unrestricted actions, run raw shell commands, or silently isolate high-impact systems. High-impact actions require explicit human approval in the SOC console with valid evidence before Shuffle SOAR executes and verifies the outcome.',
+        body: 'No. Neither the AI Security Analyst nor automated playbooks can execute unrestricted actions, run raw shell commands, or silently isolate high-impact systems. High-impact actions require explicit human approval in the SOC console with valid evidence before SOAR executes and verifies the outcome.',
       },
       {
         heading: 'Can the AI modify SIEM rules, bypass tenant boundaries, or train on our logs?',
@@ -378,7 +378,7 @@ export const DOCS_ARTICLES: DocArticle[] = [
       },
       {
         heading: 'How is our data isolated from other customers on Shared plans?',
-        body: 'Shared plans enforce 5 layers of isolation: TenantGuard membership validation, mandatory TenantScopedRepository query scoping, unique per-tenant Wazuh agent groups, isolated indexer patterns, and Vault-scoped credentials.',
+        body: 'Shared plans enforce 5 layers of isolation: membership gate validation, mandatory repository-level tenant query scoping, unique per-tenant endpoint agent groups, isolated telemetry index patterns, and KMS-isolated secret namespaces.',
       },
     ],
   },

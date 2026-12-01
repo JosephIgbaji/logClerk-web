@@ -12,11 +12,11 @@ import { buildPageMetadata } from '@/lib/seo-config';
 export const metadata: Metadata = buildPageMetadata({
   title: 'Cybersecurity Guides & OpenAPI Resources',
   description:
-    'Technical guides, Windows & Linux Wazuh agent onboarding playbooks, Shuffle SOAR response blueprints, and OpenAPI 3.1 REST API references for logClerk.',
+    'Technical guides, Windows & Linux agent onboarding playbooks, 3-tier SOAR response blueprints, and OpenAPI 3.1 REST API references for logClerk.',
   canonicalPath: '/resources',
   keywords: [
-    'Wazuh agent installation guide Windows Linux',
-    'Shuffle SOAR incident response playbooks',
+    'endpoint security agent installation guide Windows Linux',
+    '3-tier SOAR incident response playbooks',
     'cybersecurity posture report template',
     'SIEM REST API documentation',
   ],
@@ -51,7 +51,7 @@ const RESOURCE_CARDS = [
     title: '3-Tier SOAR Response Policy Architecture',
     category: 'Automation & SOAR',
     description:
-      'How logClerk classifies Low, Moderate, and High-impact Shuffle SOAR playbooks and enforces mandatory human approval.',
+      'How logClerk classifies Low, Moderate, and High-impact SOAR playbooks and enforces mandatory human approval.',
     href: '/docs/automated-response',
     icon: Shield,
   },
@@ -59,7 +59,7 @@ const RESOURCE_CARDS = [
     title: 'Security & Multi-Tenant Isolation Model',
     category: 'Trust & Governance',
     description:
-      'Deep dive into our 5-layer defense-in-depth tenancy model, Vault secret references, and data minimization practices.',
+      'Deep dive into our 5-layer defense-in-depth tenancy model, KMS secret isolation, and data minimization practices.',
     href: '/security',
     icon: FileCheck2,
   },

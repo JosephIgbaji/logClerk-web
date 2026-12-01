@@ -89,7 +89,7 @@ const COMPARISON_ROWS = [
     starter: 'Low-impact notifications',
     business: '3-Tier Policy Engine + Approvals',
     professional: '3-Tier Policy Engine + Custom Policies',
-    enterprise: 'Dedicated Shuffle & Custom Playbooks',
+    enterprise: 'Dedicated SOAR & Custom Playbooks',
   },
   {
     feature: 'Human SOC Analyst Coverage Hours',
@@ -303,11 +303,12 @@ export default function PricingPage(): React.JSX.Element {
               </div>
               <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
                 One <strong>Endpoint</strong> is any single Windows or Linux
-                server, virtual machine, or workstation running a Wazuh agent
-                (1 server = 1 endpoint slot; 1 workstation = 1 endpoint slot).
-                High-volume network appliances (such as perimeter syslog
-                collectors or Domain Controllers) are sized transparently during
-                onboarding so you never face surprise unit reclassification.
+                server, virtual machine, or workstation running the logClerk
+                security agent (1 server = 1 endpoint slot; 1 workstation = 1
+                endpoint slot). High-volume network appliances (such as
+                perimeter syslog collectors or Domain Controllers) are sized
+                transparently during onboarding so you never face surprise unit
+                reclassification.
               </p>
             </SurfaceCard>
 
@@ -350,8 +351,8 @@ export default function PricingPage(): React.JSX.Element {
                 Standard guided onboarding (generating enrollment tokens and
                 deploying Windows/Linux agents) is included free in every plan.
                 For organizations requiring custom log decoders, complex network
-                syslog routing, or bespoke Shuffle SOAR playbooks, we scope a
-                transparent one-time onboarding package upfront.
+                syslog routing, or bespoke automated response playbooks, we
+                scope a transparent one-time onboarding package upfront.
               </p>
             </SurfaceCard>
           </div>
