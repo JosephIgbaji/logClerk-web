@@ -37,7 +37,7 @@ export default function OpenGraphImage(): ImageResponse {
                 width: '44px',
                 height: '44px',
                 borderRadius: '10px',
-                backgroundColor: '#0284C7',
+                background: 'linear-gradient(135deg, #1D4ED8 0%, #DC2626 100%)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -55,12 +55,12 @@ export default function OpenGraphImage(): ImageResponse {
               padding: '8px 18px',
               borderRadius: '999px',
               backgroundColor: '#161A20',
-              border: '1px solid #262C34',
+              border: '1px solid #DC2626',
               fontSize: '18px',
-              color: '#38BDF8',
+              color: '#60A5FA',
             }}
           >
-            Managed Security Operations • SIEM + SOAR
+            Blue &amp; Red Team Operations • SIEM + SOAR
           </div>
         </div>
 

@@ -18,7 +18,7 @@ const PRIMARY_NAV_ITEMS = [
 ] as const;
 
 const MORE_MENU_ITEMS = [
-  { href: '/docs', label: 'Documentation & Guides (14)' },
+  { href: '/docs', label: 'Documentation & Guides (17)' },
   { href: '/docs/api-documentation', label: 'REST API Reference (/v1)' },
   { href: '/security', label: 'Security, Trust & NDPA' },
   { href: '/contact', label: 'Book a Security Assessment' },
@@ -48,18 +48,24 @@ export function SiteHeader({
           <svg
             viewBox="0 0 28 30"
             fill="none"
-            className="h-7 w-7 text-[var(--foreground)]"
+            className="h-7 w-7"
             aria-hidden="true"
           >
             <path
-              d="M14 2L4 6.2V14.5C4 21.1 8.26 26.95 14 28.8C19.74 26.95 24 21.1 24 14.5V6.2L14 2Z"
-              stroke="currentColor"
-              strokeWidth="2.4"
-              strokeLinejoin="round"
+              d="M14 2L4 6.2V14.5C4 21.1 8.26 26.95 14 28.8V2Z"
+              fill="var(--primary)"
             />
             <path
-              d="M14 3.5V27.2C9.2 25.45 5.6 20.3 5.6 14.5V7.3L14 3.5Z"
-              fill="currentColor"
+              d="M14 2L24 6.2V14.5C24 21.1 19.74 26.95 14 28.8V2Z"
+              fill="var(--secondary)"
+              fillOpacity="0.9"
+            />
+            <path
+              d="M14 2L4 6.2V14.5C4 21.1 8.26 26.95 14 28.8C19.74 26.95 24 21.1 24 14.5V6.2L14 2Z"
+              stroke="var(--foreground)"
+              strokeOpacity="0.2"
+              strokeWidth="1.4"
+              strokeLinejoin="round"
             />
           </svg>
           <span>logClerk</span>

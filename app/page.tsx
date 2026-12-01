@@ -334,9 +334,12 @@ export default function LandingPage(): React.JSX.Element {
             <div className="space-y-6 lg:col-span-6">
               {/* Positioning Pill */}
               <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5 shadow-2xs">
-                <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
+                <span className="inline-flex items-center gap-1" aria-hidden="true">
+                  <span className="h-2 w-2 rounded-full bg-[var(--primary)]" />
+                  <span className="h-2 w-2 rounded-full bg-[var(--secondary)]" />
+                </span>
                 <span className="text-xs font-semibold text-[var(--foreground)]">
-                  Managed Security Operations for Growing Businesses
+                  Blue &amp; Red Team Security Operations for Growing Businesses
                 </span>
               </div>
 

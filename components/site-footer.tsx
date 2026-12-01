@@ -1,6 +1,5 @@
 import * as React from 'react';
 import Link from 'next/link';
-import { ShieldCheck } from 'lucide-react';
 import { Container } from '@/components/ui/primitives';
 import { CONTACT_EMAIL, SECURITY_EMAIL } from '@/lib/seo-config';
 
@@ -20,9 +19,22 @@ export function SiteFooter({
               href="/"
               className="inline-flex items-center gap-2.5 text-base font-semibold tracking-tight text-[var(--foreground)]"
             >
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[var(--primary)] text-[var(--primary-foreground)]">
-                <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-              </span>
+              <svg
+                viewBox="0 0 28 30"
+                fill="none"
+                className="h-6 w-6 shrink-0"
+                aria-hidden="true"
+              >
+                <path
+                  d="M14 2L4 6.2V14.5C4 21.1 8.26 26.95 14 28.8V2Z"
+                  fill="var(--primary)"
+                />
+                <path
+                  d="M14 2L24 6.2V14.5C24 21.1 19.74 26.95 14 28.8V2Z"
+                  fill="var(--secondary)"
+                  fillOpacity="0.9"
+                />
+              </svg>
               <span>logClerk</span>
             </Link>
             <p className="max-w-sm text-sm text-[var(--muted-foreground)]">
