@@ -7,6 +7,7 @@ import {
   ContactEnquiryInput,
   ContactEnquirySchema,
 } from '@/lib/contact-schema';
+import { CONTACT_EMAIL } from '@/lib/seo-config';
 
 export function ContactForm(): React.JSX.Element {
   const [form, setForm] = React.useState<ContactEnquiryInput>({
@@ -75,7 +76,14 @@ export function ContactForm(): React.JSX.Element {
         </div>
         <p className="text-sm text-[var(--muted-foreground)]">
           Thank you for contacting logClerk. Your request has been validated and
-          logged under reference{' '}
+          routed to{' '}
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            className="font-mono font-semibold text-[var(--accent)] hover:underline"
+          >
+            {CONTACT_EMAIL}
+          </a>{' '}
+          under reference{' '}
           <code className="font-mono font-semibold text-[var(--foreground)]">
             {referenceId}
           </code>

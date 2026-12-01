@@ -2,6 +2,7 @@ import * as React from 'react';
 import Link from 'next/link';
 import { ShieldCheck } from 'lucide-react';
 import { Container } from '@/components/ui/primitives';
+import { CONTACT_EMAIL, SECURITY_EMAIL } from '@/lib/seo-config';
 
 export function SiteFooter({
   socConsoleUrl = 'https://soc.logclerk.dev',
@@ -182,11 +183,33 @@ export function SiteFooter({
         </div>
 
         <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-[var(--border)] pt-6 text-xs text-[var(--muted-foreground)] sm:flex-row sm:items-center">
-          <p>
-            © {new Date().getFullYear()} logClerk Technologies. All rights
-            reserved. Vulnerability disclosure:{' '}
-            <code className="font-mono">security@logclerk.dev</code>
-          </p>
+          <div className="space-y-1">
+            <p>
+              © {new Date().getFullYear()} logClerk Technologies. All rights
+              reserved.
+            </p>
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <span>
+                Contact Us:{' '}
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="font-mono text-[var(--foreground)] hover:underline"
+                >
+                  {CONTACT_EMAIL}
+                </a>
+              </span>
+              <span aria-hidden="true">•</span>
+              <span>
+                Vulnerability disclosure:{' '}
+                <a
+                  href={`mailto:${SECURITY_EMAIL}`}
+                  className="font-mono text-[var(--foreground)] hover:underline"
+                >
+                  {SECURITY_EMAIL}
+                </a>
+              </span>
+            </p>
+          </div>
           <div className="flex flex-wrap items-center gap-4">
             <a
               href="https://github.com/JosephIgbaji/logClerk-web"

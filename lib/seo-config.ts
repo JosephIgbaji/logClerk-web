@@ -11,6 +11,8 @@ import type { Metadata } from 'next';
 
 export const SITE_URL = 'https://logclerk.dev';
 export const SITE_NAME = 'logClerk';
+export const CONTACT_EMAIL = 'enquiry@logclerk.dev';
+export const SECURITY_EMAIL = 'security@logclerk.dev';
 
 export const CORE_SERVICE_SEO_KEYWORDS: string[] = [
   'managed security operations center Nigeria',
@@ -240,7 +242,7 @@ export function buildGlobalJsonLdGraph() {
         name: 'logClerk Technologies',
         alternateName: 'logClerk Managed Security Operations (SIEM & SOAR)',
         url: SITE_URL,
-        email: 'hello@logclerk.dev',
+        email: CONTACT_EMAIL,
         areaServed: [
           { '@type': 'Country', name: 'Nigeria' },
           { '@type': 'Continent', name: 'Africa' },

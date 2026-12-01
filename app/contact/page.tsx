@@ -7,7 +7,11 @@ import {
   StatusBadge,
   SurfaceCard,
 } from '@/components/ui/primitives';
-import { buildPageMetadata } from '@/lib/seo-config';
+import {
+  buildPageMetadata,
+  CONTACT_EMAIL,
+  SECURITY_EMAIL,
+} from '@/lib/seo-config';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Free Security Assessment & SOC Consultation',
@@ -60,18 +64,29 @@ export default function ContactPage(): React.JSX.Element {
               <p className="text-xs text-[var(--muted-foreground)]">
                 To report a security issue affecting logClerk infrastructure,
                 select Technical Architecture Question or email{' '}
-                <code className="font-mono">security@logclerk.dev</code>.
+                <a
+                  href={`mailto:${SECURITY_EMAIL}`}
+                  className="font-mono text-[var(--accent)] hover:underline"
+                >
+                  {SECURITY_EMAIL}
+                </a>
+                .
               </p>
             </SurfaceCard>
 
             <SurfaceCard className="space-y-1.5">
               <div className="flex items-center gap-2 text-sm font-semibold">
                 <Mail className="h-4 w-4 text-[var(--accent)]" />
-                <span>Direct Enquiries</span>
+                <span>Contact Us Directly</span>
               </div>
               <p className="text-xs text-[var(--muted-foreground)]">
-                General &amp; Sales:{' '}
-                <code className="font-mono">hello@logclerk.dev</code>
+                General, Sales &amp; Assessments:{' '}
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="font-mono font-semibold text-[var(--accent)] hover:underline"
+                >
+                  {CONTACT_EMAIL}
+                </a>
               </p>
             </SurfaceCard>
           </div>

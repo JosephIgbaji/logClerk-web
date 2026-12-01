@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { deliverContactEnquiry } from '../lib/contact-mailer';
 import { ContactEnquirySchema } from '../lib/contact-schema';
 import {
   DOCS_ARTICLES,
@@ -14,6 +15,7 @@ import {
   clampMetaDescription,
   clampMetaTitle,
   COMPETITOR_COMPARISON_MATRIX,
+  CONTACT_EMAIL,
   LANDING_FAQ_ITEMS,
 } from '../lib/seo-config';
 import { cn, SEMANTIC_DESIGN_TOKENS } from '../lib/utils';
@@ -162,5 +164,87 @@ describe('logClerk-web Layer 2 Public Website & Documentation', () => {
     expect(clampMetaDescription('Short summary.')).toHaveLength(
       'Short summary. Operator documentation for logClerk Managed SIEM, SOAR & AI.'.length,
     );
+  });
+
+  it('routes website enquiries to enquiry@logclerk.dev via SMTP or Resend with XSS-safe HTML escaping', async () => {
+    expect(CONTACT_EMAIL).toBe('enquiry@logclerk.dev');
+    const jsonLd = buildGlobalJsonLdGraph();
+    const org = jsonLd['@graph'][0] as { email?: string };
+    expect(org.email).toBe('enquiry@logclerk.dev');
+
+    let sentMail: Record<string, unknown> | undefined;
+    const smtpRes = await deliverContactEnquiry(
+      {
+        fullName: 'Adaeze <Okafor>',
+        workEmail: 'adaeze@fintech.ng',
+        organizationName: 'Fintech NG & Co',
+        enquiryType: 'SECURITY_ASSESSMENT',
+        estimatedEndpoints: '16_50',
+        message: 'We need endpoint monitoring and AI investigations for 40 servers.',
+      },
+      { referenceId: 'enq_1234', correlationId: 'corr_1234' },
+      {
+        env: {
+          SMTP_HOST: 'smtp.logclerk.dev',
+          SMTP_PORT: '465',
+          SMTP_USER: 'enquiry@logclerk.dev',
+          SMTP_PASS: 'app-password',
+        },
+        createSmtpTransport: () => ({
+          sendMail: async (mail) => {
+            sentMail = mail;
+            return { accepted: ['enquiry@logclerk.dev'] };
+          },
+        }),
+      },
+    );
+
+    expect(smtpRes.delivered).toBe(true);
+    expect(smtpRes.channel).toBe('SMTP');
+    expect(smtpRes.recipient).toBe('enquiry@logclerk.dev');
+    expect(sentMail?.to).toBe('enquiry@logclerk.dev');
+    expect(sentMail?.replyTo).toBe('adaeze@fintech.ng');
+    expect(String(sentMail?.html)).toContain('Adaeze &lt;Okafor&gt;');
+
+    let resendBody: Record<string, unknown> | undefined;
+    const resendRes = await deliverContactEnquiry(
+      {
+        fullName: 'Chidi Nwosu',
+        workEmail: 'chidi@fintech.ng',
+        organizationName: 'Fintech NG',
+        enquiryType: 'GENERAL_SALES',
+        estimatedEndpoints: '51_150',
+        message: 'Interested in Growth tier pricing and Copilot rollout timeline.',
+      },
+      { referenceId: 'enq_5678', correlationId: 'corr_5678' },
+      {
+        env: { RESEND_API_KEY: 're_test_123' },
+        fetchImpl: (async (_url, init) => {
+          resendBody = JSON.parse(String(init?.body)) as Record<string, unknown>;
+          return new Response(JSON.stringify({ id: 'email_1' }), { status: 200 });
+        }) as typeof fetch,
+      },
+    );
+
+    expect(resendRes.delivered).toBe(true);
+    expect(resendRes.channel).toBe('RESEND');
+    expect(resendBody?.to).toEqual(['enquiry@logclerk.dev']);
+    expect(resendBody?.reply_to).toBe('chidi@fintech.ng');
+
+    const unconfiguredRes = await deliverContactEnquiry(
+      {
+        fullName: 'Test User',
+        workEmail: 'test@company.ng',
+        organizationName: 'Test Org',
+        enquiryType: 'MANAGED_SOC',
+        estimatedEndpoints: '1_15',
+        message: 'Testing unconfigured transport fallback in development mode.',
+      },
+      { referenceId: 'enq_0000', correlationId: 'corr_0000' },
+      { env: {} },
+    );
+    expect(unconfiguredRes.delivered).toBe(false);
+    expect(unconfiguredRes.channel).toBe('DEV_SIMULATED');
+    expect(unconfiguredRes.recipient).toBe('enquiry@logclerk.dev');
   });
 });

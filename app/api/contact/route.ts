@@ -1,6 +1,8 @@
 import { randomUUID } from 'crypto';
 import { NextRequest, NextResponse } from 'next/server';
+import { deliverContactEnquiry } from '@/lib/contact-mailer';
 import { ContactEnquirySchema } from '@/lib/contact-schema';
+import { CONTACT_EMAIL } from '@/lib/seo-config';
 
 export async function POST(request: NextRequest): Promise<NextResponse> {
   const correlationId =
@@ -44,41 +46,54 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     );
   }
 
-  // Forward validated enquiry server-to-server to logClerk-api if reachable;
-  // never expose internal email or SMTP credentials to the browser.
-  const internalApiBase =
-    process.env.LOGCLERK_API_INTERNAL_URL ||
-    process.env.NEXT_PUBLIC_API_BASE_URL ||
-    'http://localhost:4000/v1';
+  const referenceId = `enq_${correlationId.slice(0, 8)}`;
 
-  let upstreamForwarded = false;
+  let delivery;
   try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 3000);
-    const res = await fetch(`${internalApiBase.replace(/\/$/, '')}/public/contact`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'X-Correlation-Id': correlationId,
-      },
-      body: JSON.stringify(parsed.data),
-      signal: controller.signal,
+    delivery = await deliverContactEnquiry(parsed.data, {
+      referenceId,
+      correlationId,
     });
-    clearTimeout(timer);
-    upstreamForwarded = res.ok;
   } catch {
-    upstreamForwarded = false;
+    return NextResponse.json(
+      {
+        success: false,
+        error: {
+          code: 'EMAIL_DELIVERY_FAILED',
+          message: `We could not deliver your message automatically right now. Please email us directly at ${CONTACT_EMAIL}.`,
+          statusCode: 502,
+        },
+        meta: { correlationId, timestamp: new Date().toISOString() },
+      },
+      { status: 502 },
+    );
+  }
+
+  if (!delivery.delivered && process.env.NODE_ENV === 'production') {
+    return NextResponse.json(
+      {
+        success: false,
+        error: {
+          code: 'EMAIL_TRANSPORT_UNCONFIGURED',
+          message: `Automated email transport is temporarily unavailable. Please email your enquiry directly to ${CONTACT_EMAIL}.`,
+          statusCode: 503,
+        },
+        meta: { correlationId, timestamp: new Date().toISOString() },
+      },
+      { status: 503 },
+    );
   }
 
   return NextResponse.json(
     {
       success: true,
       data: {
-        referenceId: `enq_${correlationId.slice(0, 8)}`,
+        referenceId,
         status: 'RECEIVED',
-        upstreamForwarded,
-        message:
-          'Your inquiry has been validated and recorded. Our security engineering team will respond via your work email.',
+        recipient: delivery.recipient,
+        deliveryChannel: delivery.channel,
+        upstreamForwarded: delivery.upstreamForwarded,
+        message: `Your inquiry has been validated and routed to ${delivery.recipient}. Our security engineering team will respond via your work email.`,
       },
       meta: {
         correlationId,
