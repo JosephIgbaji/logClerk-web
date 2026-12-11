@@ -10,6 +10,7 @@ import {
   Server,
   ShieldCheck,
 } from 'lucide-react';
+import { EditorialPageHero } from '@/components/editorial-page-hero';
 import {
   Container,
   StatusBadge,
@@ -154,20 +155,21 @@ function statusBadgeFor(status: IntegrationAvailability) {
 export default function IntegrationsPage(): React.JSX.Element {
   return (
     <div className="divide-y divide-[var(--border)]">
+      <EditorialPageHero
+        eyebrow="VISIBILITY BEYOND ENDPOINTS"
+        title="Integrations across servers,"
+        highlight="identity & perimeter."
+        description="Attackers do not stop at workstations. logClerk monitors Windows, Linux, Active Directory, and Proxmox/Syslog today while expanding verified connectors across firewalls, Microsoft 365 / Entra ID, and cloud audit streams."
+        metaItems={[
+          { label: 'Available Now', value: 'Win · Linux · AD · Proxmox' },
+          { label: 'In Development', value: 'FortiGate · Cisco · M365' },
+          { label: 'Planned', value: 'AWS · Azure · GCP Audit' },
+          { label: 'Status Policy', value: '100% Verified Before GA' },
+        ]}
+      />
+
       <section className="py-14 sm:py-20">
         <Container className="space-y-8">
-          <div className="max-w-3xl space-y-3">
-            <StatusBadge variant="info">Visibility Beyond Endpoints</StatusBadge>
-            <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-              Security integrations across your servers, network, and identity stack
-            </h1>
-            <p className="text-base text-[var(--muted-foreground)]">
-              Attackers do not stop at workstations. logClerk monitors Windows
-              and Linux servers today while expanding ingestion across network
-              firewalls, Microsoft 365 / Entra ID, and cloud infrastructure.
-            </p>
-          </div>
-
           {/* Transparency Notice */}
           <SurfaceCard className="border-l-4 border-l-[var(--accent)] bg-[var(--surface-muted)] p-4 text-xs text-[var(--muted-foreground)]">
             <strong className="text-[var(--foreground)]">
@@ -198,7 +200,9 @@ export default function IntegrationsPage(): React.JSX.Element {
             </SurfaceCard>
             <SurfaceCard className="space-y-2">
               <KeyRound className="h-5 w-5 text-[var(--accent)]" />
-              <h2 className="text-sm font-semibold">Identity &amp; Productivity</h2>
+              <h2 className="text-sm font-semibold">
+                Identity &amp; Productivity
+              </h2>
               <p className="text-xs text-[var(--muted-foreground)]">
                 Active Directory Domain Controllers available now; Microsoft 365
                 and Entra ID connectors in development.
@@ -206,7 +210,9 @@ export default function IntegrationsPage(): React.JSX.Element {
             </SurfaceCard>
             <SurfaceCard className="space-y-2">
               <Cloud className="h-5 w-5 text-[var(--accent)]" />
-              <h2 className="text-sm font-semibold">Virtualization &amp; Cloud</h2>
+              <h2 className="text-sm font-semibold">
+                Virtualization &amp; Cloud
+              </h2>
               <p className="text-xs text-[var(--muted-foreground)]">
                 Proxmox VE and Linux KVM available now; VMware ESXi, AWS
                 CloudTrail, Azure, and GCP on our roadmap.
@@ -261,7 +267,8 @@ export default function IntegrationsPage(): React.JSX.Element {
                 <span>Custom Environment Assessment</span>
               </div>
               <h2 className="text-xl font-semibold">
-                Need a specific firewall, identity, or on-premise application integrated?
+                Need a specific firewall, identity, or on-premise application
+                integrated?
               </h2>
               <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
                 Book a security assessment with our engineering team to review

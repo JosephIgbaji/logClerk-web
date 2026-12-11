@@ -9,6 +9,7 @@ import {
   Landmark,
   Layers,
 } from 'lucide-react';
+import { EditorialPageHero } from '@/components/editorial-page-hero';
 import {
   Container,
   StatusBadge,
@@ -120,19 +121,18 @@ export default function SolutionsPage(): React.JSX.Element {
 
   return (
     <div className="divide-y divide-[var(--border)]">
-      <section className="py-14 sm:py-20">
-        <Container className="space-y-4">
-          <StatusBadge variant="info">Industry Solutions</StatusBadge>
-          <h1 className="max-w-3xl text-3xl font-semibold tracking-tight sm:text-4xl">
-            Security monitoring and automated response adapted to your operational model
-          </h1>
-          <p className="max-w-2xl text-base text-[var(--muted-foreground)]">
-            Whether you manage 10 workstations in a growing business or 500
-            servers across a regulated enterprise, logClerk delivers the right
-            isolation and automation tier.
-          </p>
-        </Container>
-      </section>
+      <EditorialPageHero
+        eyebrow="INDUSTRY SOLUTIONS"
+        title="Security operations adapted to"
+        highlight="your operational model."
+        description="Whether you protect 10 workstations in a growing SME or 500 servers across a regulated financial institution, logClerk delivers the right isolation, AI triage, and approval-gated response tier."
+        metaItems={[
+          { label: 'SMEs & Retail', value: 'Instant Managed SIEM' },
+          { label: 'FinTech & SaaS', value: 'FIM + CVE + AI Copilot' },
+          { label: 'Financial Services', value: 'Audit Ledger + NDPA' },
+          { label: 'Regulated Enterprise', value: 'Dedicated Single-Tenant' },
+        ]}
+      />
 
       <section className="py-14 sm:py-20">
         <Container className="space-y-8">

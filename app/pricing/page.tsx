@@ -9,6 +9,7 @@ import {
   ShieldCheck,
   Users,
 } from 'lucide-react';
+import { EditorialPageHero } from '@/components/editorial-page-hero';
 import {
   Container,
   StatusBadge,
@@ -113,21 +114,24 @@ export default function PricingPage(): React.JSX.Element {
 
   return (
     <div className="divide-y divide-[var(--border)]">
+      <EditorialPageHero
+        eyebrow="TRANSPARENT NAIRA PRICING"
+        title="Predictable security tiers."
+        highlight="Zero USD surprises."
+        description="Every plan includes authenticated telemetry ingestion, TOTP Multi-Factor Authentication, tamper-evident audit logging, and Paystack billing—with clear operational boundaries between automated monitoring and analyst-assisted SOC."
+        metaItems={[
+          { label: 'Essential', value: '₦85,000 / mo · 15 Endpoints' },
+          {
+            label: 'Growth (Recommended)',
+            value: '₦240,000 / mo · 50 Endpoints',
+          },
+          { label: 'Managed SOC', value: '₦580,000 / mo · 150 Endpoints' },
+          { label: 'Enterprise', value: 'Dedicated Single-Tenant · 250+' },
+        ]}
+      />
+
       <section className="py-14 sm:py-20">
         <Container className="space-y-10">
-          <div className="max-w-3xl space-y-3">
-            <StatusBadge variant="info">Transparent Naira Pricing</StatusBadge>
-            <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-              Predictable cybersecurity packages with clear operational boundaries
-            </h1>
-            <p className="text-base text-[var(--muted-foreground)]">
-              No surprise USD exchange fluctuations or hidden per-alert charges.
-              Every plan includes authenticated telemetry ingestion, TOTP
-              Multi-Factor Authentication, tamper-evident audit logging, and
-              Paystack billing.
-            </p>
-          </div>
-
           {/* Explicit Distinction Between Automated Monitoring & Human-Assisted SOC */}
           <div className="grid gap-6 md:grid-cols-2">
             <SurfaceCard className="space-y-2 border-l-4 border-l-[var(--accent)]">
@@ -150,7 +154,8 @@ export default function PricingPage(): React.JSX.Element {
               <div className="flex items-center gap-2">
                 <ShieldCheck className="h-4 w-4 text-[var(--success)]" />
                 <h2 className="text-sm font-semibold">
-                  Analyst-Assisted Security Operations (Managed &amp; Enterprise)
+                  Analyst-Assisted Security Operations (Managed &amp;
+                  Enterprise)
                 </h2>
               </div>
               <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
@@ -173,10 +178,11 @@ export default function PricingPage(): React.JSX.Element {
               return (
                 <SurfaceCard
                   key={plan.id}
-                  className={`flex flex-col justify-between space-y-6 ${plan.highlighted
-                    ? 'border-[var(--accent)] ring-1 ring-[var(--accent)]'
-                    : ''
-                    }`}
+                  className={`flex flex-col justify-between space-y-6 ${
+                    plan.highlighted
+                      ? 'border-[var(--accent)] ring-1 ring-[var(--accent)]'
+                      : ''
+                  }`}
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between gap-2">
@@ -265,10 +271,11 @@ export default function PricingPage(): React.JSX.Element {
                   ) : (
                     <a
                       href={href}
-                      className={`inline-flex h-10 w-full items-center justify-center rounded-md px-4 text-xs font-semibold transition-opacity hover:opacity-90 ${plan.highlighted
-                        ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
-                        : 'border border-[var(--border)] bg-[var(--surface-muted)] text-[var(--foreground)]'
-                        }`}
+                      className={`inline-flex h-10 w-full items-center justify-center rounded-md px-4 text-xs font-semibold transition-opacity hover:opacity-90 ${
+                        plan.highlighted
+                          ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+                          : 'border border-[var(--border)] bg-[var(--surface-muted)] text-[var(--foreground)]'
+                      }`}
                     >
                       {plan.ctaLabel}
                     </a>
@@ -334,8 +341,8 @@ export default function PricingPage(): React.JSX.Element {
               </div>
               <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
                 <strong>Searchable Retention</strong> (30 / 90 / 180 days) means
-                incidents, alerts, and evidence are live-indexed and
-                immediately queryable in your SOC dashboard.{' '}
+                incidents, alerts, and evidence are live-indexed and immediately
+                queryable in your SOC dashboard.{' '}
                 <strong>Cold Archive Retention</strong> (90 / 180 / 365 days)
                 stores encrypted snapshot archives in S3/MinIO object storage
                 that can be exported or restored for compliance audits.
@@ -375,7 +382,9 @@ export default function PricingPage(): React.JSX.Element {
                   <th className="p-3.5 font-semibold">Capability</th>
                   <th className="p-3.5 font-semibold">Essential (Starter)</th>
                   <th className="p-3.5 font-semibold">Growth (Business)</th>
-                  <th className="p-3.5 font-semibold">Managed (Professional)</th>
+                  <th className="p-3.5 font-semibold">
+                    Managed (Professional)
+                  </th>
                   <th className="p-3.5 font-semibold">Enterprise Dedicated</th>
                 </tr>
               </thead>

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import { Boldonse, Elms_Sans, JetBrains_Mono } from 'next/font/google';
 import * as React from 'react';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
@@ -13,10 +13,19 @@ import {
 } from '@/lib/seo-config';
 import './globals.css';
 
-const fontSans = Inter({
+const fontDisplay = Boldonse({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-display',
+  display: 'swap',
+  adjustFontFallback: false,
+});
+
+const fontSans = Elms_Sans({
   subsets: ['latin'],
   variable: '--font-sans',
   display: 'swap',
+  adjustFontFallback: false,
 });
 
 const fontMono = JetBrains_Mono({
@@ -86,7 +95,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${fontSans.variable} ${fontMono.variable}`}
+      className={`${fontDisplay.variable} ${fontSans.variable} ${fontMono.variable}`}
     >
       <body className="min-h-screen flex flex-col bg-[var(--background)] text-[var(--foreground)]">
         <a

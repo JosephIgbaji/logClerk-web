@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import * as React from 'react';
 import Link from 'next/link';
 import { BookOpen, Code2, FileCheck2, Shield, Terminal } from 'lucide-react';
+import { EditorialPageHero } from '@/components/editorial-page-hero';
 import {
   Container,
   StatusBadge,
@@ -67,54 +68,59 @@ const RESOURCE_CARDS = [
 
 export default function ResourcesPage(): React.JSX.Element {
   return (
-    <section className="py-14 sm:py-20">
-      <Container className="space-y-10">
-        <div className="max-w-3xl space-y-3">
-          <StatusBadge variant="info">Resources &amp; Reference</StatusBadge>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            Technical guides, architecture blueprints, and operational references
-          </h1>
-          <p className="text-base text-[var(--muted-foreground)]">
-            Explore documentation and architectural specifications for IT
-            administrators, security managers, and developers integrating with
-            logClerk.
-          </p>
-        </div>
+    <div>
+      <EditorialPageHero
+        eyebrow="RESOURCES & REFERENCE"
+        title="Technical guides, blueprints &"
+        highlight="operational references."
+        description="Explore documentation, onboarding playbooks, 3-tier SOAR architecture blueprints, and OpenAPI 3.1 contracts for IT administrators, security managers, and developers."
+        metaItems={[
+          { label: 'Documentation', value: '17 Operator Guides' },
+          { label: 'REST API', value: 'OpenAPI 3.1 (/v1)' },
+          { label: 'SOAR Model', value: '3-Tier Approval Gates' },
+          { label: 'Trust Model', value: '5-Layer Isolation' },
+        ]}
+      />
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {RESOURCE_CARDS.map((card) => {
-            const Icon = card.icon;
-            return (
-              <SurfaceCard
-                key={card.title}
-                className="flex flex-col justify-between space-y-4"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <StatusBadge variant="neutral">{card.category}</StatusBadge>
-                    <Icon
-                      className="h-4 w-4 text-[var(--accent)]"
-                      aria-hidden="true"
-                    />
-                  </div>
-                  <h2 className="text-base font-semibold text-[var(--foreground)]">
-                    {card.title}
-                  </h2>
-                  <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
-                    {card.description}
-                  </p>
-                </div>
-                <Link
-                  href={card.href}
-                  className="text-xs font-semibold text-[var(--accent)] hover:underline"
+      <section className="py-14 sm:py-20">
+        <Container className="space-y-10">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {RESOURCE_CARDS.map((card) => {
+              const Icon = card.icon;
+              return (
+                <SurfaceCard
+                  key={card.title}
+                  className="flex flex-col justify-between space-y-4"
                 >
-                  Open Resource →
-                </Link>
-              </SurfaceCard>
-            );
-          })}
-        </div>
-      </Container>
-    </section>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <StatusBadge variant="neutral">
+                        {card.category}
+                      </StatusBadge>
+                      <Icon
+                        className="h-4 w-4 text-[var(--accent)]"
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <h2 className="text-base font-semibold text-[var(--foreground)]">
+                      {card.title}
+                    </h2>
+                    <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
+                      {card.description}
+                    </p>
+                  </div>
+                  <Link
+                    href={card.href}
+                    className="text-xs font-semibold text-[var(--accent)] hover:underline"
+                  >
+                    Open Resource →
+                  </Link>
+                </SurfaceCard>
+              );
+            })}
+          </div>
+        </Container>
+      </section>
+    </div>
   );
 }

@@ -10,6 +10,7 @@ import {
   ShieldCheck,
   Users,
 } from 'lucide-react';
+import { EditorialPageHero } from '@/components/editorial-page-hero';
 import {
   Container,
   StatusBadge,
@@ -73,38 +74,37 @@ const PARTNER_CAPABILITIES = [
 export default function PartnersPage(): React.JSX.Element {
   return (
     <div className="divide-y divide-[var(--border)]">
+      <EditorialPageHero
+        eyebrow="MSP & IT SERVICE PROVIDER PROGRAMME"
+        title="Security operations for the IT providers who"
+        highlight="protect businesses."
+        description="Many Nigerian and African SMEs rely on you to run their servers, networks, and workstations. Add continuous threat detection, guided incident response, and co-branded monthly PDF reports without building an in-house 24/7 SOC."
+        metaItems={[
+          { label: 'Multi-Tenancy', value: '5-Layer Client Isolation' },
+          { label: 'Client Reporting', value: 'Co-Branded Monthly PDFs' },
+          { label: 'Billing Currency', value: 'Predictable Naira Margin' },
+          { label: 'Onboarding', value: 'Single-Use Token Scripts' },
+        ]}
+        actions={
+          <>
+            <Link
+              href="/contact?type=MSP_PARTNER"
+              className="inline-flex h-11 items-center justify-center rounded-full bg-[#e5582c] px-6 text-xs font-semibold uppercase tracking-[0.08em] text-[#fffbfa] transition-colors hover:bg-[#cf4920]"
+            >
+              Apply for Partner Programme
+            </Link>
+            <Link
+              href="/pricing"
+              className="inline-flex h-11 items-center justify-center rounded-full border border-white/25 bg-white/[0.05] px-6 text-xs font-semibold uppercase tracking-[0.08em] text-[#fffbfa] transition-colors hover:bg-white/12"
+            >
+              Review Base Naira Tiers
+            </Link>
+          </>
+        }
+      />
+
       <section className="py-14 sm:py-20">
         <Container className="space-y-10">
-          <div className="max-w-3xl space-y-4">
-            <StatusBadge variant="info">
-              MSP &amp; IT Service Provider Programme
-            </StatusBadge>
-            <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
-              Security operations for the IT providers who protect businesses.
-            </h1>
-            <p className="text-base leading-relaxed text-[var(--muted-foreground)]">
-              Many Nigerian and African SMEs do not have an internal security
-              team—they rely on you to manage their servers, networks, and
-              workstations. logClerk lets you add continuous threat detection,
-              guided incident response, and monthly executive reporting to your
-              managed IT services without building your own 24/7 SOC.
-            </p>
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <Link
-                href="/contact?type=MSP_PARTNER"
-                className="inline-flex h-11 items-center justify-center rounded-xl bg-[var(--primary)] px-6 text-xs font-semibold text-[var(--primary-foreground)]"
-              >
-                Apply for the Partner Programme
-              </Link>
-              <Link
-                href="/pricing"
-                className="inline-flex h-11 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 text-xs font-semibold text-[var(--foreground)]"
-              >
-                Review Base Naira Tiers
-              </Link>
-            </div>
-          </div>
-
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {PARTNER_CAPABILITIES.map((cap) => {
               const Icon = cap.icon;
